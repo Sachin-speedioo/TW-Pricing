@@ -12,7 +12,7 @@ them (e.g. a mounted volume in a container):
   TWR_CORRECTIONS_FILE   correction factors CSV (make, model, age or mfg_year, location, correction_factor %)
                                                                                  (default DATA_DIR/corrections.csv); re-read when
                                                                                  the file changes, no restart needed
-  TWR_HP_FINANCED_CUT    rupees taken off a financed bike (hp_status 'financed'; cash = no cut)     (default 5000)
+  TWR_HP_FINANCED_CUT    rupees taken off a financed bike (hp_status 'financed'; cash = no cut)     (default 3000)
   TWR_NO_CUT_BELOW       no Day 1 / HP deduction when the price before them is below this (rupees) (default 10000)
 
 To serve another model, replace the model folder (scripts/export_app_bundle_cor15a.py writes it) and restart.
@@ -36,7 +36,7 @@ MODEL_DIR = _dir("TWR_MODEL_DIR", APP_DIR / "model")
 DATA_DIR = _dir("TWR_DATA_DIR", APP_DIR / "data")
 STATE_DIR = _dir("TWR_STATE_DIR", APP_DIR)
 TOKEN_MINUTES = int(os.environ.get("TWR_TOKEN_MINUTES", "480"))
-HP_FINANCED_CUT = abs(float(os.environ.get("TWR_HP_FINANCED_CUT", "5000")))   # ₹ off a financed (hypothecated) bike
+HP_FINANCED_CUT = abs(float(os.environ.get("TWR_HP_FINANCED_CUT", "3000")))   # ₹ off a financed (hypothecated) bike
 NO_CUT_BELOW = abs(float(os.environ.get("TWR_NO_CUT_BELOW", "10000")))        # ₹: below this price no Day 1 / HP deduction
 
 

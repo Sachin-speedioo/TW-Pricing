@@ -16,7 +16,7 @@ Price = model price x (1 + correction / 100) + Day 1 cut + HP cut
   Day 1 cut     Day 1 Logic.xlsx, Inter State rows only (bike city x registration passing x price band of the corrected price). The
                 Inter City rows (Mumbai <-> Pune, rest of Maharashtra) are not taken off: the model learned that passing from past
                 purchases; their amount is returned as a reference (day1.sheet_amount). User's choice, 26 Nov 2026.
-  HP cut        hp_status 'cash' -> 0; 'financed' (bought on a loan, hypothecation on the RC) -> −₹5,000 (user request 2 Dec 2026;
+  HP cut        hp_status 'cash' -> 0; 'financed' (bought on a loan, hypothecation on the RC) -> −₹3,000 (user request 2 Dec 2026, ₹5,000 -> ₹3,000 on 3 Dec;
                 TWR_HP_FINANCED_CUT). Flat, after the Day 1 cut; the Day 1 band still comes from the corrected price.
   no-cut rule   (user request 3 Dec 2026) the Day 1 and HP deductions are not taken at all when the corrected price (to ₹100) is
                 below ₹10,000 (TWR_NO_CUT_BELOW), or when taking them would bring the price (to ₹100) to ₹0 or below. Only

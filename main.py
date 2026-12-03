@@ -16,7 +16,7 @@ Endpoints (all /api/* need 'Authorization: Bearer <token>' from POST /auth/token
   GET  /api/corrections               the correction factors in use (data/corrections.csv)
   POST /api/predict  bike -> predicted price (model price x (1 + correction %) + Day 1 Inter State cut + HP cut), +-Rs 5k band,
                      the 80 / 90 / 95% range, passing, Day 1 rule, correction, HP status, training reference, the model's inputs
-                     (registration_number -> RTO passing + Day 1 rule; hp_status 'cash' -> no cut, 'financed' -> -Rs 5,000;
+                     (registration_number -> RTO passing + Day 1 rule; hp_status 'cash' -> no cut, 'financed' -> -Rs 3,000;
                      no Day 1 / HP deduction when the price is below Rs 10,000 or the cuts would bring it to Rs 0 or below)
 """
 from __future__ import annotations

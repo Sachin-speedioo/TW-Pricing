@@ -19,7 +19,7 @@ Uses only the bundled files (app/model, app/data), so it also checks a copied / 
               the logic on a test file: price = round(model price x (1 + a / 100)) for the row's make + model + location + age
               (spelling, case and 'Bengaluru' ignored), no row -> unchanged, a changed file is re-read, a broken file is refused
               (previous table kept), mfg_year-keyed files; order breaks caused by the factors in use are reported, not failed
-7. HP + no-cut  cash and financed (−HP_FINANCED_CUT, ₹5,000) for local / Inter City / Inter State / no registration, plus the
+7. HP + no-cut  cash and financed (−HP_FINANCED_CUT, ₹3,000) for local / Inter City / Inter State / no registration, plus the
               oldest year with 4 owners (cheap bikes): the Day 1 band and sheet cut do not depend on the HP status; the price takes
               the Day 1 + HP cuts unless the no-cut rule drops them (corrected price below NO_CUT_BELOW ₹10,000, or the cuts would
               bring the price to ₹0 or below: then no deduction at all, a Day 1 addition kept), checked against the rule written

@@ -8,7 +8,7 @@ requirements and run.
 COR15A = an exact age from the manufacturing month and the pickup date, city as 4 inputs, the registration passing as 3 inputs,
 trained on 1-owner prices with a fixed 15% off per extra owner. On top of the model price come a **correction factor** by make +
 model + location + age (`data/corrections.csv`, see **Correction factors**), the Day 1 sheet's **Inter State** amount (from the
-registration number, `registration_number`), and **−₹5,000 for a financed bike** (`hp_status`: `cash` = no cut, `financed` =
+registration number, `registration_number`), and **−₹3,000 for a financed bike** (`hp_status`: `cash` = no cut, `financed` =
 hypothecation on the RC). Inter City passing is learned by the model; the sheet's Inter City amount is shown as a reference only.
 Neither the Day 1 nor the HP deduction is taken when the price before them is below ₹10,000, or when they would bring the price
 to ₹0 or below (**no-cut rule**, see **How a price is made**).
@@ -76,7 +76,7 @@ Nothing needs configuring: every path defaults to this folder. Environment varia
 | `TWR_JWT_SECRET` | `.jwt_secret` file | token signing secret |
 | `TWR_TOKEN_MINUTES` | 480 | login lifetime |
 | `TWR_CORRECTIONS_FILE` | `data/corrections.csv` | the correction factors CSV (e.g. `/state/corrections.csv` in a container, to edit it without rebuilding) |
-| `TWR_HP_FINANCED_CUT` | 5000 | rupees taken off a financed bike (`hp_status` `financed`) |
+| `TWR_HP_FINANCED_CUT` | 3000 | rupees taken off a financed bike (`hp_status` `financed`) |
 | `TWR_NO_CUT_BELOW` | 10000 | no Day 1 / HP deduction when the corrected price is below this many rupees (no-cut rule) |
 | `TWR_ADMIN_USER`, `TWR_ADMIN_PASSWORD` | `admin`, unset | create the first user at start-up when there are no users (servers / containers without a shell) |
 
@@ -262,7 +262,7 @@ Request (JSON):
 | `odometer_km` | number | yes | 0 – 2,000,000 |
 | `city` | string | yes | from `/api/cities`: where the bike is bought |
 | `registration_number` | string / null | no | e.g. `MH12AB1234`; only the state + RTO code is read (passing); null = local passing, no Day 1 cut |
-| `hp_status` | `"cash"` / `"financed"` | no (default `cash`) | how the bike was bought: `cash` = no cut; `financed` (on a loan, hypothecation / HP on the RC) = −₹5,000 (not taken under the no-cut rule). Case is ignored; null or blank = `cash`; anything else → 422 |
+| `hp_status` | `"cash"` / `"financed"` | no (default `cash`) | how the bike was bought: `cash` = no cut; `financed` (on a loan, hypothecation / HP on the RC) = −₹3,000 (not taken under the no-cut rule). Case is ignored; null or blank = `cash`; anything else → 422 |
 | `quote_date` | date | no (default today) | `YYYY-MM-DD`: the pickup / quote date; the bike's age is counted to it |
 
 ```bash
@@ -275,7 +275,7 @@ curl -X POST http://127.0.0.1:8000/api/predict \
 
 Response (shortened; `features` lists all 28 model inputs). This is a Bengaluru bike with a Mumbai registration, so the Day 1
 Inter State amount for the band of the model price (₹1.1L – ₹1.6L) is taken off. With `"hp_status": "financed"` every price
-below (predicted price, band, ranges) is ₹5,000 lower and `price_steps.hp_cut` is −5000; the Day 1 band does not change (a
+below (predicted price, band, ranges) is ₹3,000 lower and `price_steps.hp_cut` is −3000; the Day 1 band does not change (a
 cheap bike may instead get no cuts at all: see the no-cut rule):
 
 ```json
@@ -305,7 +305,7 @@ cheap bike may instead get no cuts at all: see the no-cut rule):
            "price_band": "₹1.1L – ₹1.6L", "covered": true, "sheet": "Inter State", "sheet_amount": -40000.0,
            "sheet_rule": "Inter State: bike in Bengaluru, Mumbai passing", "applies": "..."},
   "hp": {"status": "cash", "cut": 0.0, "cut_before_rule": 0.0,
-         "rule": "cash: no cut; financed (hypothecation on the RC): −₹5,000, after the Day 1 cut"},
+         "rule": "cash: no cut; financed (hypothecation on the RC): −₹3,000, after the Day 1 cut"},
   "cut_rule": {"cuts_dropped": false, "why": null, "no_cut_below_inr": 10000.0, "rule": "..."},
   "training_reference": {"median_price": 135076.0, "bikes": 57, "matched_on": "year + model"},
   "training_bikes_for_model": 652,
@@ -326,8 +326,8 @@ The same bike in Pune with its own `MH12…` registration gets `predicted_price`
 | `bike.vehicle_type` | `scooter` or `bike`, from the catalogue's body type |
 | `model_range` | the 90% range: about 9 in 10 real prices of such bikes fall inside (calibrated on COR15A's unseen test set, by age band); the Day 1 and HP cuts are added to it like to the price |
 | `model_ranges` | the 80 / 90 / 95% ranges |
-| `price_steps` | 1-owner price from the model → × 0.85 per extra owner = model price → × (1 + `correction_pct` / 100) = `corrected_price` → + Day 1 cut → + HP cut (`hp_cut`: 0 cash, −5,000 financed) = predicted price. `day1_cut` / `hp_cut` are the cuts taken (0 when the no-cut rule drops them) |
-| `hp` | `status` (`cash` / `financed`), the `cut` taken off, `cut_before_rule` (−5,000 for financed even when the no-cut rule drops it), and the rule |
+| `price_steps` | 1-owner price from the model → × 0.85 per extra owner = model price → × (1 + `correction_pct` / 100) = `corrected_price` → + Day 1 cut → + HP cut (`hp_cut`: 0 cash, −3,000 financed) = predicted price. `day1_cut` / `hp_cut` are the cuts taken (0 when the no-cut rule drops them) |
+| `hp` | `status` (`cash` / `financed`), the `cut` taken off, `cut_before_rule` (−3,000 for financed even when the no-cut rule drops it), and the rule |
 | `cut_rule` | the no-cut rule: `cuts_dropped` (true = no Day 1 / HP deduction taken), `why` (`below_min_price`: corrected price below `no_cut_below_inr`; `zero_or_below`: the cuts would bring the price to ₹0 or below; null), `no_cut_below_inr` |
 | `correction` | the correction row used: `applied`, `correction_pct`, `amount` (₹), make / model / location / age (or mfg year), `file_line`; `applied` false and 0% when no row matches |
 | `rto` | how the registration was read: RTO code, passing city / group, passing type, the model's 3 passing inputs, training bikes with that passing in that city, and the Day 1 sheet row |
@@ -426,7 +426,7 @@ Classic 350 priced in Pune in 2026 (age 6) gets +10%: model price ₹1,32,826 �
    - Inter City rows (Pune / Mumbai bikes with other Maharashtra passing) are not taken off: the model learned that passing
      from past purchases. Their amount is shown in `day1.sheet_amount`.
    - Passing with no row in the sheet: no cut.
-6. **HP cut**: `hp_status` `financed` (bike bought on a loan, hypothecation on the RC) → −₹5,000 (`TWR_HP_FINANCED_CUT`);
+6. **HP cut**: `hp_status` `financed` (bike bought on a loan, hypothecation on the RC) → −₹3,000 (`TWR_HP_FINANCED_CUT`, ₹5,000 until 3 Dec 2026);
    `cash` → none. A flat amount after the Day 1 cut; the Day 1 band is still picked from the corrected price.
 7. **No-cut rule** (3 Dec 2026): the Day 1 and HP deductions are not taken at all (neither of them) when
    - the corrected price, to ₹100 as shown, is below ₹10,000 (`TWR_NO_CUT_BELOW`), or
@@ -446,7 +446,7 @@ not affected.
 
 Known effect of the no-cut rule: because it drops all the cuts at once, more cuts can give a higher price. A 2012 Activa 3G in
 Pune with KA 01 passing (corrected price ₹11,100): bought in cash, the Day 1 −₹10,000 is taken → ₹1,100; financed, Day 1 +
-HP = −₹15,000 would go below ₹0, so nothing is taken → ₹11,100. Likewise a ₹10,100 bike cut to ₹100 sits below a ₹9,900 bike
+HP = −₹13,000 would go below ₹0, so nothing is taken → ₹11,100. Likewise a ₹10,100 bike cut to ₹100 sits below a ₹9,900 bike
 that is not cut.
 
 ## Check
@@ -469,7 +469,7 @@ factors; check 6 covers them. It checks that the API:
    files. It reports, but does not fail on, cases where the factors in use put an older bike above a newer one;
 7. prices cash and financed bikes (local, Inter City, Inter State, no registration, and cheap 4-owner bikes of the oldest
    year): the Day 1 band and sheet cut do not depend on the HP status; the price, Low, High and ±₹5k band take the Day 1 +
-   HP (−₹5,000) cuts unless the no-cut rule drops them, checked against the rule written out in the test and at its edges;
+   HP (−₹3,000) cuts unless the no-cut rule drops them, checked against the rule written out in the test and at its edges;
    no price is ₹0 or below; every branch of the rule (cuts taken, below ₹10k, ₹0 or below, Day 1 addition kept) is reached;
    only `cash` / `financed` are accepted (any case; blank = cash).
 
