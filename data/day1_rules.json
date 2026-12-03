@@ -1,0 +1,662 @@
+{
+  "source": "Day 1 Logic.xlsx",
+  "sha256": "58747dd24f63e11f6c76406daa7dd17ae7adaa7fa27c75cf3b805e9a04ccbbcc",
+  "read": "2026-11-26",
+  "bands_upper_inr": [
+    75000,
+    110000,
+    160000,
+    250000,
+    500000
+  ],
+  "band_labels": [
+    "Up to ₹75k",
+    "₹75k – ₹1.1L",
+    "₹1.1L – ₹1.6L",
+    "₹1.6L – ₹2.5L",
+    "₹2.5L – ₹5L",
+    "Above ₹5L"
+  ],
+  "band_rule": "band of the model price (before the cut); a price equal to a band's upper end is in that band",
+  "applied": "Inter State rows only (COR15A, as tested on 20 Nov); Inter City rows are returned as a reference and not taken off (the model learned passing within a state from past purchases)",
+  "mumbai_rto": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    46,
+    47,
+    48
+  ],
+  "pune_rto": [
+    12,
+    14
+  ],
+  "bengaluru_rto": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    41,
+    43,
+    50,
+    51,
+    52,
+    53,
+    57,
+    59,
+    60,
+    61
+  ],
+  "bengaluru_rto_note": "assumed list (urban + rural Bengaluru RTOs), not in the sheet",
+  "notes": [
+    "'-25l' read as −₹25k"
+  ],
+  "rows": [
+    {
+      "sheet": "Inter State",
+      "location": "Mumbai",
+      "passing": "Pune",
+      "key": null,
+      "cells": "(blank: see Inter City)",
+      "amounts": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "sheet": "Inter State",
+      "location": "Mumbai",
+      "passing": "Bengaluru",
+      "key": "Bengaluru",
+      "cells": "H8:O8",
+      "amounts": [
+        -15000.0,
+        -25000.0,
+        -35000.0,
+        -60000.0,
+        -80000.0,
+        -110000.0
+      ]
+    },
+    {
+      "sheet": "Inter State",
+      "location": "Mumbai",
+      "passing": "Delhi",
+      "key": "Delhi",
+      "cells": "H9:O9",
+      "amounts": [
+        -25000.0,
+        -35000.0,
+        -45000.0,
+        -65000.0,
+        -85000.0,
+        -130000.0
+      ]
+    },
+    {
+      "sheet": "Inter State",
+      "location": "Pune",
+      "passing": "Mumbai",
+      "key": null,
+      "cells": "(blank: see Inter City)",
+      "amounts": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "sheet": "Inter State",
+      "location": "Pune",
+      "passing": "Bengaluru",
+      "key": "Bengaluru",
+      "cells": "H11:O11",
+      "amounts": [
+        -10000.0,
+        -20000.0,
+        -30000.0,
+        -50000.0,
+        -70000.0,
+        -100000.0
+      ]
+    },
+    {
+      "sheet": "Inter State",
+      "location": "Pune",
+      "passing": "Delhi",
+      "key": "Delhi",
+      "cells": "H12:O12",
+      "amounts": [
+        -25000.0,
+        -35000.0,
+        -45000.0,
+        -65000.0,
+        -85000.0,
+        -130000.0
+      ]
+    },
+    {
+      "sheet": "Inter State",
+      "location": "Bengaluru",
+      "passing": "Mumbai",
+      "key": "Mumbai",
+      "cells": "H13:O13",
+      "amounts": [
+        -20000.0,
+        -30000.0,
+        -40000.0,
+        -65000.0,
+        -85000.0,
+        -120000.0
+      ]
+    },
+    {
+      "sheet": "Inter State",
+      "location": "Bengaluru",
+      "passing": "Pune",
+      "key": "Pune",
+      "cells": "H14:O14",
+      "amounts": [
+        -15000.0,
+        -25000.0,
+        -35000.0,
+        -55000.0,
+        -75000.0,
+        -110000.0
+      ]
+    },
+    {
+      "sheet": "Inter State",
+      "location": "Bengaluru",
+      "passing": "Delhi",
+      "key": "Delhi",
+      "cells": "H15:O15",
+      "amounts": [
+        -30000.0,
+        -40000.0,
+        -50000.0,
+        -70000.0,
+        -90000.0,
+        -150000.0
+      ]
+    },
+    {
+      "sheet": "Inter State",
+      "location": "Delhi",
+      "passing": "Mumbai",
+      "key": "Mumbai",
+      "cells": "H16:O16",
+      "amounts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sheet": "Inter State",
+      "location": "Delhi",
+      "passing": "Pune",
+      "key": "Pune",
+      "cells": "H17:O17",
+      "amounts": [
+        5000.0,
+        10000.0,
+        15000.0,
+        20000.0,
+        30000.0,
+        40000.0
+      ]
+    },
+    {
+      "sheet": "Inter State",
+      "location": "Delhi",
+      "passing": "Bengaluru",
+      "key": "Bengaluru",
+      "cells": "H18:O18",
+      "amounts": [
+        5000.0,
+        10000.0,
+        15000.0,
+        20000.0,
+        30000.0,
+        40000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Pune",
+      "passing": "MH 1 (Mumbai RTO)",
+      "key": "MH 1",
+      "cells": "H7:N7",
+      "amounts": [
+        -10000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0,
+        -35000.0,
+        -60000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Pune",
+      "passing": "MH 2 (Mumbai RTO)",
+      "key": "MH 2",
+      "cells": "H8:N8",
+      "amounts": [
+        -10000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0,
+        -35000.0,
+        -60000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Pune",
+      "passing": "MH 3 (Mumbai RTO)",
+      "key": "MH 3",
+      "cells": "H9:N9",
+      "amounts": [
+        -10000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0,
+        -35000.0,
+        -60000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Pune",
+      "passing": "MH 4 (Mumbai RTO)",
+      "key": "MH 4",
+      "cells": "H10:N10",
+      "amounts": [
+        -10000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0,
+        -35000.0,
+        -60000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Pune",
+      "passing": "MH 5 (Mumbai RTO)",
+      "key": "MH 5",
+      "cells": "H11:N11",
+      "amounts": [
+        -10000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0,
+        -35000.0,
+        -60000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Pune",
+      "passing": "MH 6 (Mumbai RTO)",
+      "key": "MH 6",
+      "cells": "H12:N12",
+      "amounts": [
+        -10000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0,
+        -35000.0,
+        -60000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Pune",
+      "passing": "MH 7 (Mumbai RTO)",
+      "key": "MH 7",
+      "cells": "H13:N13",
+      "amounts": [
+        -10000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0,
+        -35000.0,
+        -60000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Pune",
+      "passing": "MH 8 (Mumbai RTO)",
+      "key": "MH 8",
+      "cells": "H14:N14",
+      "amounts": [
+        -10000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0,
+        -35000.0,
+        -60000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Pune",
+      "passing": "MH 46 (Mumbai RTO)",
+      "key": "MH 46",
+      "cells": "H15:N15",
+      "amounts": [
+        -10000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0,
+        -35000.0,
+        -60000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Pune",
+      "passing": "MH 47 (Mumbai RTO)",
+      "key": "MH 47",
+      "cells": "H16:N16",
+      "amounts": [
+        -10000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0,
+        -35000.0,
+        -60000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Pune",
+      "passing": "MH 48 (Mumbai RTO)",
+      "key": "MH 48",
+      "cells": "H17:N17",
+      "amounts": [
+        -10000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0,
+        -35000.0,
+        -60000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Pune",
+      "passing": "MH 12 (Pune RTO)",
+      "key": "MH 12",
+      "cells": "H21:N21",
+      "amounts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Pune",
+      "passing": "MH 14 (Pune RTO)",
+      "key": "MH 14",
+      "cells": "H22:N22",
+      "amounts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Pune",
+      "passing": "Rest of Maharashtra",
+      "key": "Rest of Maharashtra",
+      "cells": "H24:N24",
+      "amounts": [
+        -5000.0,
+        -10000.0,
+        -15000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Mumbai",
+      "passing": "MH 1 (Mumbai RTO)",
+      "key": "MH 1",
+      "cells": "H31:N31",
+      "amounts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Mumbai",
+      "passing": "MH 2 (Mumbai RTO)",
+      "key": "MH 2",
+      "cells": "H32:N32",
+      "amounts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Mumbai",
+      "passing": "MH 3 (Mumbai RTO)",
+      "key": "MH 3",
+      "cells": "H33:N33",
+      "amounts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Mumbai",
+      "passing": "MH 4 (Mumbai RTO)",
+      "key": "MH 4",
+      "cells": "H34:N34",
+      "amounts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Mumbai",
+      "passing": "MH 5 (Mumbai RTO)",
+      "key": "MH 5",
+      "cells": "H35:N35",
+      "amounts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Mumbai",
+      "passing": "MH 6 (Mumbai RTO)",
+      "key": "MH 6",
+      "cells": "H36:N36",
+      "amounts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Mumbai",
+      "passing": "MH 7 (Mumbai RTO)",
+      "key": "MH 7",
+      "cells": "H37:N37",
+      "amounts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Mumbai",
+      "passing": "MH 8 (Mumbai RTO)",
+      "key": "MH 8",
+      "cells": "H38:N38",
+      "amounts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Mumbai",
+      "passing": "MH 46 (Mumbai RTO)",
+      "key": "MH 46",
+      "cells": "H39:N39",
+      "amounts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Mumbai",
+      "passing": "MH 47 (Mumbai RTO)",
+      "key": "MH 47",
+      "cells": "H40:N40",
+      "amounts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Mumbai",
+      "passing": "MH 48 (Mumbai RTO)",
+      "key": "MH 48",
+      "cells": "H41:N41",
+      "amounts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Mumbai",
+      "passing": "MH 12 (Pune RTO)",
+      "key": "MH 12",
+      "cells": "H45:N45",
+      "amounts": [
+        -5000.0,
+        -10000.0,
+        -15000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Mumbai",
+      "passing": "MH 14 (Pune RTO)",
+      "key": "MH 14",
+      "cells": "H46:N46",
+      "amounts": [
+        -5000.0,
+        -10000.0,
+        -15000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0
+      ]
+    },
+    {
+      "sheet": "Inter City",
+      "location": "Mumbai",
+      "passing": "Rest of Maharashtra",
+      "key": "Rest of Maharashtra",
+      "cells": "H48:N48",
+      "amounts": [
+        -5000.0,
+        -10000.0,
+        -15000.0,
+        -20000.0,
+        -25000.0,
+        -30000.0
+      ]
+    }
+  ]
+}

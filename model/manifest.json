@@ -1,25 +1,50 @@
 {
-  "name": "Pure MAXFIT + Optuna settings",
-  "model": "pure_optuna.cbm",
-  "model_config": "pure_optuna.json",
-  "ranges": "ranges.json",
-  "ranges_key": "Pure MAXFIT + Optuna settings",
+  "name": "COR15A",
+  "ranges_key": "COR15A",
   "price_band_inr": 5000,
+  "model": "COR15A_all.cbm",
+  "model_config": "COR15A_all.json",
+  "ranges": "ranges.json",
+  "description": "COR15 + exact age (trained 20 Nov 2026): one age in years from the manufacture date (15th of the mfg month, 1 July when not known) to the pickup / quote date; city as 4 inputs; registration passing as 3 inputs; trained on 1-owner prices, price x 0.85 per extra owner; Day 1 Logic.xlsx Inter State cut on top",
+  "owner_cut": 0.15,
+  "cities": [
+    "Mumbai",
+    "Pune",
+    "Bangalore",
+    "Delhi"
+  ],
+  "city_columns": [
+    "city_mumbai",
+    "city_pune",
+    "city_bangalore",
+    "city_delhi"
+  ],
+  "passing_columns": [
+    "pass_other_metro",
+    "pass_rest_of_state",
+    "pass_other_state"
+  ],
+  "age_feature": "age_exact",
+  "trained_on": "5,484 Speedioo bikes + scraped listings (scripts/cor15a_age.py)",
   "data": {
     "catalogue": "catalogue.csv",
     "popularity": "popularity.csv",
     "training_data": "training_data.csv",
-    "selftest_eval": "selftest_eval.csv"
+    "day1_rules": "day1_rules.json",
+    "selftest_eval": "selftest_eval.csv",
+    "corrections": "corrections.csv"
   },
-  "exported": "2026-11-02",
-  "source": "experiments/pure_data/models/pure_optuna (scripts/pure_data_model.py)",
+  "exported": "2026-11-26",
+  "source": "experiments/cor15a_age/models/COR15A_all (scripts/cor15a_age.py); bundled by scripts/export_app_bundle_cor15a.py",
   "sha256": {
-    "pure_optuna.cbm": "afc7db98168c8895525130ef7563fafdaf8e6c90e76a7a9b40f4d22d7e6bd8af",
-    "pure_optuna.json": "95cb8ee25c4f044108b4c8c627c66ebd6c3ea3f26bc5f9afa24cc9a83c90e21e",
-    "ranges.json": "e6a63f9509eaee92efb3af38590aebdda4610df17e5e34a51fca15a127ad06dc",
+    "COR15A_all.cbm": "0b25deb55d89a6756f31aa1c13db65f010042b33210a08d7d86792f8635a93e0",
+    "COR15A_all.json": "b36930d810154b93477aa24d2efb22fe73e211179808dbb14b7e285f06cf1090",
+    "ranges.json": "b236b9da969458a1fe4d972dc79eb4048d927277f1d8c1c1bd6d591de0935030",
     "catalogue.csv": "ae32a108917e869b568f498956a19b17a4f69b49df7e219bf550e1e23d62b70c",
     "popularity.csv": "4c5a4f223f8a520d44ea1f6c45f3e533c73a311982108ad3d937381a657fb365",
-    "training_data.csv": "3b8525fec106252a53a0ec045c99d43a141352c94962c1bc2fede0ba5471734c",
-    "selftest_eval.csv": "a76381d30fd76de833be6e64ab1209ae182f6f2e9f6491b7ae0a2e83e3e521bb"
-  }
+    "training_data.csv": "1a64c09a7139d007f30e54560bb2ee5f5aadce2886d0281e8c087ae2340f9306",
+    "day1_rules.json": "8354a39b4dd27405edf536fd9086fe117910c953f7463d18c1c73038a7a6458b",
+    "selftest_eval.csv": "95ea9e79215cc2aa3f02dcb563038c38506a2ab406838146e379f8d73858c705"
+  },
+  "corrections_note": "data/corrections.csv is business-edited (not in sha256): make, model, age, location, correction_factor (%); price x (1 + a/100)"
 }

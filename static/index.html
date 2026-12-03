@@ -28,24 +28,35 @@
   .link { background: none; color: var(--accent); width: auto; margin: 0; padding: 4px 8px; font-weight: 500; }
   .err { color: var(--err); font-size: 13px; min-height: 18px; margin-top: 8px; }
   .login { max-width: 360px; margin: 60px auto; }
-  .price { font-size: 38px; font-weight: 700; letter-spacing: -.5px; }
   .muted { color: var(--ink-2); font-size: 13px; }
-  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+  .kpis { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 12px; margin: 12px 0 6px; align-items: stretch; }
   @media (max-width: 560px) { .kpis { grid-template-columns: 1fr; } }
   .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
-  .kpi b { display: block; font-size: 18px; margin-top: 2px; }
+  .kpi b { display: block; font-size: 20px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .kpi.fair { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .kpi.fair b { font-size: 30px; letter-spacing: -.5px; color: var(--accent); }
+  .kpi.ref { margin-top: 14px; }
   .bar { position: relative; height: 34px; margin: 26px 0 30px; }
   .bar .r { position: absolute; top: 10px; height: 14px; background: var(--range); border-radius: 7px; left: 0; right: 0; }
   .bar .b { position: absolute; top: 10px; height: 14px; background: var(--band); }
   .bar .m { position: absolute; top: 4px; width: 2px; height: 26px; background: var(--accent); }
   .bar .t { position: absolute; font-size: 12px; color: var(--ink-2); white-space: nowrap; transform: translateX(-50%); }
-  .bar .t.top { top: -16px; } .bar .t.bot { top: 32px; }
+  .bar .t.top { top: -16px; } .bar .t.bot { top: 32px; } .bar .t.lo { transform: none; } .bar .t.hi { transform: translateX(-100%); }
   .warn { background: var(--warn-bg); color: var(--warn-ink); border-radius: 7px; padding: 8px 10px; font-size: 13px; margin-top: 8px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   td, th { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); }
-  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
-  details { margin-top: 14px; } summary { cursor: pointer; color: var(--accent); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .hidden { display: none; }
+  .hint { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+  .rto { border: 1px solid var(--line); border-left: 3px solid var(--line); border-radius: 7px; padding: 7px 10px; font-size: 13px; margin-top: 6px; }
+  .rto b { color: var(--ink); } .rto.cut { border-left-color: var(--err); } .rto.ok { border-left-color: var(--good); }
+  .rto.model { border-left-color: var(--accent); } .rto.bad { border-left-color: var(--warn-ink); background: var(--warn-bg); color: var(--warn-ink); }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .seg label { margin: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; cursor: pointer; color: var(--ink); font-size: 14px; }
+  .seg label small { display: block; color: var(--ink-2); font-size: 12px; }
+  .seg input:checked + label { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -68,13 +79,24 @@
   <!-- pricing -->
   <section id="appView" class="grid hidden">
     <form id="bikeForm" class="card">
-      <label for="year">Mfg year</label><select id="year" required></select>
+      <label for="reg">Registration number (Reg. No.)</label>
+      <input id="reg" maxlength="20" autocomplete="off" placeholder="e.g. MH12AB1234" style="text-transform:uppercase">
+      <div class="rto" id="regInfo" aria-live="polite"></div>
       <label for="make">Make</label><select id="make" required disabled></select>
       <label for="model">Model</label><select id="model" required disabled></select>
       <label for="variant">Variant</label><select id="variant" disabled></select>
       <div class="muted" id="availNote"></div>
+      <label for="month">Mfg month <span class="muted">(optional, from the RC / Vahan)</span></label>
+      <select id="month"></select>
+      <label for="year">Mfg year</label><select id="year" required disabled></select>
       <label for="owners">Owners</label>
       <select id="owners"><option value="1">1st owner</option><option value="2">2nd owner</option><option value="3">3rd owner</option><option value="4">4th owner or more</option></select>
+      <label id="hpLabel">HP status</label>
+      <div class="seg" role="radiogroup" aria-labelledby="hpLabel">
+        <input type="radio" name="hp" id="hpCash" value="cash" checked><label for="hpCash">Cash<small>no HP · no cut</small></label>
+        <input type="radio" name="hp" id="hpFin" value="financed"><label for="hpFin">Financed<small id="hpFinNote">HP on RC · −₹5,000</small></label>
+      </div>
+      <div class="hint" id="cutHint">No HP or Day 1 RTO cut when the price is below ₹10,000, or when the cuts would bring it to ₹0 or below.</div>
       <label for="odo">Odometer (km)</label><input id="odo" type="number" min="0" max="2000000" step="1" required placeholder="e.g. 18500">
       <label for="city">Location</label><select id="city" required></select>
       <button type="submit" id="go" disabled>Get price</button>
@@ -85,18 +107,17 @@
       <p class="muted" id="placeholder">Choose a bike and press <b>Get price</b>.</p>
       <div id="out" class="hidden">
         <div class="muted" id="bikeLine"></div>
-        <div class="price" id="pred"></div>
-        <div class="muted">Predicted procurement price</div>
         <div class="kpis">
-          <div class="kpi"><span class="muted">Price band (±₹5,000)</span><b id="band"></b></div>
-          <div class="kpi"><span class="muted">Model range, 90% (min - max)</span><b id="range"></b></div>
-          <div class="kpi"><span class="muted">Training median of similar bikes</span><b id="ref"></b><span class="muted" id="refNote"></span></div>
+          <div class="kpi"><span class="muted" id="lowLabel">Low</span><b id="low"></b></div>
+          <div class="kpi fair"><span class="muted">Fair value</span><b id="pred"></b></div>
+          <div class="kpi"><span class="muted" id="highLabel">High</span><b id="high"></b></div>
         </div>
+        <div class="muted" id="bandNote"></div>
+        <table id="steps" style="margin-top:12px"></table>
+        <div class="kpi ref"><span class="muted">Training median of similar bikes</span><b id="ref"></b><span class="muted" id="refNote"></span></div>
         <div class="bar" id="bar"></div>
-        <div class="muted">Grey bar = the model's 90% range (about 9 in 10 real prices fall inside); blue = ±₹5,000 around the price.</div>
+        <div class="muted" id="barNote"></div>
         <div id="warns"></div>
-        <details><summary>Other range levels</summary><table id="levels"></table></details>
-        <details><summary>Model inputs used (24 features)</summary><table id="feats"></table></details>
       </div>
     </div>
   </section>
@@ -137,59 +158,121 @@ $("loginForm").onsubmit = async e => {
 async function start() {
   try {
     const me = await api("/auth/me"); $("userName").textContent = me.username; show(true);
-    const [years, cities] = await Promise.all([api("/api/years"), api("/api/cities")]);
-    fill($("year"), years.map(y => [y, y]), "Choose mfg year");
+    const [makes, cities, health] = await Promise.all([api("/api/makes"), api("/api/cities"), api("/health")]);
+    reset("make", "model", "variant", "year");
+    fill($("make"), makes.map(m => [m, m]), "Choose make");
+    $("make").disabled = false;
     fill($("city"), cities.map(c => [c, c]));
+    if (health.hp_financed_cut_inr != null) $("hpFinNote").textContent = "HP on RC · −" + inr(health.hp_financed_cut_inr);
+    if (health.no_cut_below_inr != null) noCutBelow = health.no_cut_below_inr;
+    if (health.no_cut_below_inr != null) $("cutHint").textContent = `No HP or Day 1 RTO cut when the price is below ${inr(health.no_cut_below_inr)}, or when the cuts would bring it to ₹0 or below.`;
+    loadMonths(); rtoPreview();
   } catch (err) { show(false); }
 }
-function reset(...ids) { ids.forEach(id => { fill($(id), [], ""); $(id).disabled = true; }); $("go").disabled = true; $("availNote").textContent = ""; }
-// keep a choice when the list above it changes, if it is still on offer
-function restore(sel, keep) { if (keep && [...sel.options].some(o => o.value === keep)) { sel.value = keep; return true; } return false; }
-const yearQ = () => "year=" + encodeURIComponent($("year").value);
 
-// cascade: mfg year -> make -> model -> variant; each list shows only what was on sale in that mfg year
-async function loadMakes() {
-  const keep = $("make").value;
-  reset("make", "model", "variant");
-  if (!$("year").value) return;
-  const makes = await api("/api/makes?" + yearQ());
-  fill($("make"), makes.map(m => [m, m]), `Choose make (${makes.length} on sale in ${$("year").value})`);
-  $("make").disabled = false;
-  if (restore($("make"), keep)) await loadModels(true);
+// Reg. No. -> RTO passing of the bike in the chosen city (what the model and the Day 1 sheet see), shown as it is typed
+let rtoTimer = null, rtoSeq = 0, noCutBelow = 10000;
+const lc1 = s => s.charAt(0).toLowerCase() + s.slice(1);
+const kInr = v => Math.abs(v) >= 100000 ? "₹" + (Math.abs(v) / 100000).toLocaleString("en-IN", {maximumFractionDigits: 2}) + "L"
+                                     : "₹" + (Math.abs(v) / 1000).toLocaleString("en-IN", {maximumFractionDigits: 1}) + "k";
+function rtoPreview() {
+  clearTimeout(rtoTimer);
+  rtoTimer = setTimeout(async () => {
+    const reg = $("reg").value.trim(), city = $("city").value, box = $("regInfo"), seq = ++rtoSeq;
+    if (!reg) { box.className = "rto"; box.innerHTML = "No Reg. No.: priced as <b>local passing</b>, no Day 1 RTO cut."; return; }
+    if (!city) { box.className = "rto"; box.textContent = "Choose the location to see the RTO passing."; return; }
+    try {
+      const r = await api(`/api/rto?city=${encodeURIComponent(city)}&registration=${encodeURIComponent(reg)}`);
+      if (seq !== rtoSeq) return;
+      const row = r.day1_sheet_row, head = `<b>${esc(r.registration_rto || "")} · ${esc(r.passing)} passing</b> — `;
+      if (r.passing_type === "unknown") {
+        box.className = "rto bad";
+        box.textContent = "Reg. No. not understood: it should start with the state + RTO code, e.g. MH12AB1234. Priced as local passing, no Day 1 cut.";
+      } else if (r.passing_type === "local") {
+        box.className = "rto ok"; box.innerHTML = head + "local passing, no Day 1 RTO cut.";
+      } else if (row.applied) {
+        const a = Object.values(row.amounts_by_band || {}).filter(v => v != null);
+        const lo = Math.min(...a.map(Math.abs)), hi = Math.max(...a.map(Math.abs)), add = !a.some(v => v < 0), sg = add ? "+" : "−";
+        box.className = add ? "rto model" : "rto cut";     // an addition (Delhi bike, Pune / Bengaluru passing) is not a cut
+        box.innerHTML = head + `${esc(lc1(r.passing_label))}. <b>Day 1 Inter State ${add && hi ? "addition" : "cut"}</b> ` +
+          (hi === 0 ? "₹0 in the sheet." : lo === hi ? `${sg}${kInr(hi)}.` : `${sg}${kInr(lo)} to ${sg}${kInr(hi)}, by the price band of the bike.`) +
+          (add ? "" : ` Not taken when the price is below ${kInr(noCutBelow)} or the cuts would bring it to ₹0.`);
+      } else if (row.sheet === "Inter City") {
+        box.className = "rto model";
+        box.innerHTML = head + `${esc(lc1(r.passing_label))}. Priced by the model (learned from ${r.training_bikes_same_city_and_passing} past purchases); the Day 1 Inter City amount is not taken off.`;
+      } else {
+        box.className = "rto model";
+        box.innerHTML = head + `${esc(lc1(r.passing_label))}. No Day 1 rule: the model's passing input prices it (${r.training_bikes_same_city_and_passing} such training bikes in ${esc(city)}).`;
+      }
+    } catch (err) { if (seq === rtoSeq) { box.className = "rto bad"; box.textContent = err.message; } }
+  }, 250);
 }
-async function loadModels(keepChoice) {
-  const keep = keepChoice ? $("model").value : "";
-  reset("model", "variant");
+$("reg").oninput = rtoPreview;
+$("city").onchange = rtoPreview;
+
+function reset(...ids) { ids.forEach(id => { fill($(id), [], ""); $(id).disabled = true; }); $("go").disabled = true; }
+// keep a choice when its list is refilled, if it is still on offer
+function restore(sel, keep) { if (keep && [...sel.options].some(o => o.value === keep)) { sel.value = keep; return true; } return false; }
+const enc = encodeURIComponent;
+// show a failed dropdown call under the form instead of failing silently
+const guard = fn => async () => { $("formErr").textContent = ""; try { await fn(); } catch (err) { $("formErr").textContent = err.message; } };
+
+// cascade: make -> model -> variant -> mfg year; the year list holds only the years that model / variant was on sale
+async function loadModels() {
+  reset("model", "variant", "year"); $("availNote").textContent = "";
   if (!$("make").value) return;
-  const ms = await api("/api/models?make=" + encodeURIComponent($("make").value) + "&" + yearQ());
+  const ms = await api("/api/models?make=" + enc($("make").value));
   fill($("model"), ms.map(m => [m.model_key, m.model + (m.training_bikes ? ` (${m.training_bikes} training bikes)` : " (not in training data)")]), "Choose model");
   $("model").disabled = false;
-  if (restore($("model"), keep)) await loadVariants(true);
 }
-async function loadVariants(keepChoice) {
-  const keep = keepChoice ? $("variant").value : "";
-  reset("variant");
+async function loadVariants() {
+  reset("variant", "year"); $("availNote").textContent = "";
   if (!$("model").value) return;
-  const vs = await api("/api/variants?model_key=" + encodeURIComponent($("model").value) + "&" + yearQ());
-  const yr = v => `${v.available_from}-${v.available_to == null ? "now" : v.available_to}`;
+  const vs = await api("/api/variants?model_key=" + enc($("model").value));
+  const yr = v => `${v.available_from ?? v.year_start}-${v.available_to == null ? "now" : v.available_to}`;
   fill($("variant"), vs.map(v => [v.variant_id, `${v.variant} · ${yr(v)}${v.ex_showroom ? " · new " + inr(v.ex_showroom) : ""}`]), "Not sure (use base variant)");
-  restore($("variant"), keep);
-  $("variant").disabled = false; $("go").disabled = false;
-  $("availNote").textContent = `${vs.length} variant${vs.length === 1 ? "" : "s"} on sale in ${$("year").value} (launch - discontinuation year shown).`;
+  $("variant").disabled = false;
+  $("availNote").textContent = `${vs.length} variant${vs.length === 1 ? "" : "s"} (on sale from - to year shown).`;
+  await loadYears();
 }
-$("year").onchange = loadMakes;
-$("make").onchange = () => loadModels(false);
-$("model").onchange = () => loadVariants(false);
+async function loadYears() {
+  const keep = $("year").value;
+  if (!$("model").value) return;
+  const ys = await api("/api/years?model_key=" + enc($("model").value) + ($("variant").value ? "&variant_id=" + enc($("variant").value) : ""));
+  fill($("year"), ys.map(y => [y, y]), "Choose mfg year");
+  restore($("year"), keep);
+  $("year").disabled = false; $("go").disabled = false;
+  markFutureMonths();
+}
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function loadMonths() {
+  const keep = $("month").value;
+  fill($("month"), MONTHS.map((m, i) => [i + 1, `${m} (${String(i + 1).padStart(2, "0")})`]), "Not known (mid-year)");
+  restore($("month"), keep);
+}
+// the month comes before the year: in this year's bikes, months after the current one cannot be chosen
+const futureMonth = () => +$("year").value === new Date().getFullYear() && +$("month").value > new Date().getMonth() + 1;
+function markFutureMonths() {
+  const now = new Date(), thisYear = +$("year").value === now.getFullYear();
+  [...$("month").options].forEach(o => { if (o.value) o.disabled = thisYear && +o.value > now.getMonth() + 1; });
+}
+$("make").onchange = guard(loadModels);
+$("model").onchange = guard(loadVariants);
+$("variant").onchange = guard(loadYears);
+$("year").onchange = markFutureMonths;
 
 $("bikeForm").onsubmit = async e => {
   e.preventDefault(); $("formErr").textContent = "";
   const odo = $("odo").value.trim();
+  if (futureMonth()) { $("formErr").textContent = `Mfg month ${MONTHS[$("month").value - 1]} ${$("year").value} is after today: choose an earlier month or year.`; return; }
   if (odo === "") { $("formErr").textContent = "Enter the odometer reading (km)."; return; }
   $("go").disabled = true;
   try {
     const r = await api("/api/predict", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({
       make: $("make").value, model_key: $("model").value, variant_id: $("variant").value || null, mfg_year: +$("year").value,
-      owner_count: +$("owners").value, odometer_km: +odo, city: $("city").value})});
+      mfg_month: $("month").value ? +$("month").value : null, owner_count: +$("owners").value, odometer_km: +odo,
+      city: $("city").value, registration_number: $("reg").value.trim() || null,
+      hp_status: document.querySelector('input[name="hp"]:checked').value})});
     render(r);
   } catch (err) { $("formErr").textContent = err.message; }
   $("go").disabled = false;
@@ -199,28 +282,45 @@ function render(r) {
   $("modelName").textContent = "Model: " + r.model;
   $("placeholder").classList.add("hidden"); $("out").classList.remove("hidden");
   const b = r.bike;
-  $("bikeLine").textContent = `${b.make} ${b.model} · ${b.variant}${b.variant_basis === "matched_variant" ? "" : " (base variant)"} · ${b.mfg_year} · ` +
-    `${b.owner_count === 4 ? "4+" : b.owner_count} owner · ${b.odometer_km_entered == null ? "km not given" : b.odometer_km_entered.toLocaleString("en-IN") + " km"} · ${b.city}`;
-  $("pred").textContent = inr(r.predicted_price);
-  $("band").textContent = `${inr(r.price_band_5k.low)} – ${inr(r.price_band_5k.high)}`;
-  $("range").textContent = `${inr(r.model_range.low)} – ${inr(r.model_range.high)}`;
+  const mon = b.mfg_month ? MONTHS[b.mfg_month - 1] + " " : "";
+  $("bikeLine").textContent = `${b.make} ${b.model} · ${b.variant}${b.variant_basis === "matched_variant" ? "" : " (base variant)"} · ${mon}${b.mfg_year} · ` +
+    `${b.owner_count === 4 ? "4+" : b.owner_count} owner · ${b.odometer_km_entered == null ? "km not given" : b.odometer_km_entered.toLocaleString("en-IN") + " km"} · ${b.city}` +
+    ` · ${b.registration_rto ? b.registration_rto + " passing" : "no registration"} · ${b.hp_status === "financed" ? "financed (HP)" : "cash"}`;
+  // fair-value range: ±₹3,000 for scooters, ±₹5,000 for bikes
+  const scooter = b.vehicle_type === "scooter", band = scooter ? 3000 : 5000, fair = r.predicted_price;
+  const low = Math.max(0, fair - band), high = fair + band;
+  $("low").textContent = inr(low); $("pred").textContent = inr(fair); $("high").textContent = inr(high);
+  $("lowLabel").textContent = `Low (−${kInr(band)})`; $("highLabel").textContent = `High (+${kInr(band)})`;
+  $("bandNote").textContent = `Fair value ± ${inr(band)} (${scooter ? "scooter" : "bike"} range).`;
+  const s = r.price_steps, d = r.day1, c = r.correction, h = r.hp, sgn = v => (v < 0 ? "−" : v > 0 ? "+" : "") + inr(Math.abs(v));
+  const cr = r.cut_rule || {}, noCut = cr.why === "below_min_price" ? `price below ${inr(cr.no_cut_below_inr)}` : "the cuts would bring the price to ₹0 or below";
+  const rows = [
+    ["Model price", inr(s.model_price), ""],
+    c.applied ? [`Correction ${c.correction_pct > 0 ? "+" : ""}${c.correction_pct}%: ${c.make} ${c.model}, ${c.location}, ${c.keyed_by === "age" ? "age " + c.age : "mfg year " + c.mfg_year}`,
+                 inr(s.corrected_price), `${c.file} line ${c.file_line}: ${sgn(c.amount)}`]
+              : ["Correction: none for this make / model / location / age", "", ""],
+    [`Day 1 RTO cut: ${d.rule}`, sgn(d.cut), d.cut !== d.cut_before_rule ? `Sheet ${sgn(d.cut_before_rule)} (band ${d.price_band}) not taken: ${noCut}`
+                                             : d.cut ? `Band ${d.price_band}` : (d.sheet === "Inter City" && d.sheet_amount ? `Sheet's Inter City amount ${sgn(d.sheet_amount)} not taken off` : "")],
+    [h.status === "financed" ? "HP: financed (hypothecation on the RC)" : "HP: bought in cash, no cut", sgn(h.cut),
+     h.cut !== h.cut_before_rule ? `${sgn(h.cut_before_rule)} not taken: ${noCut}` : ""],
+    ["Fair value", inr(fair), ""]
+  ];
+  $("steps").innerHTML = rows.map(([k, v, n], j) => `<tr${j === rows.length - 1 ? ' style="font-weight:600"' : ""}><td>${esc(k)}${n ? `<div class="muted">${esc(n)}</div>` : ""}</td><td class="n">${v}</td></tr>`).join("") +
+    `<tr><td colspan="2" class="muted">Passing: ${esc(r.rto.passing_label)}${r.rto.registration_rto ? " (" + esc(r.rto.registration_rto) + ", " + esc(r.rto.passing) + ")" : ""}</td></tr>`;
   const t = r.training_reference;
   $("ref").textContent = inr(t.median_price);
   $("refNote").textContent = t.bikes ? ` ${t.bikes} bikes, ${t.matched_on}` : " no similar training bikes";
-  // range bar
-  const lo = Math.min(r.model_range.low, r.price_band_5k.low), hi = Math.max(r.model_range.high, r.price_band_5k.high);
+  // range bar: grey = the model's 90% range, blue = the fair-value range
+  const lo = Math.min(r.model_range.low, low), hi = Math.max(r.model_range.high, high);
   const x = v => (100 * (v - lo) / (hi - lo)).toFixed(2) + "%";
   $("bar").innerHTML = `<div class="r" style="left:${x(r.model_range.low)};right:calc(100% - ${x(r.model_range.high)})"></div>
-    <div class="b" style="left:${x(r.price_band_5k.low)};width:calc(${x(r.price_band_5k.high)} - ${x(r.price_band_5k.low)})"></div>
-    <div class="m" style="left:${x(r.predicted_price)}"></div>
-    <span class="t top" style="left:${x(r.predicted_price)}">${inr(r.predicted_price)}</span>
-    <span class="t bot" style="left:${x(r.model_range.low)}">min ${inr(r.model_range.low)}</span>
-    <span class="t bot" style="left:${x(r.model_range.high)}">max ${inr(r.model_range.high)}</span>`;
+    <div class="b" style="left:${x(low)};width:calc(${x(high)} - ${x(low)})"></div>
+    <div class="m" style="left:${x(fair)}"></div>
+    <span class="t top" style="left:${x(fair)}">${inr(fair)}</span>
+    <span class="t bot lo" style="left:${x(r.model_range.low)}">min ${inr(r.model_range.low)}</span>
+    <span class="t bot hi" style="left:${x(r.model_range.high)}">max ${inr(r.model_range.high)}</span>`;
+  $("barNote").textContent = `Grey bar = the model's 90% range (about 9 in 10 real prices fall inside); blue = ±${inr(band)} around the fair value.`;
   $("warns").innerHTML = r.warnings.map(w => `<div class="warn">${esc(w)}</div>`).join("");
-  $("levels").innerHTML = "<tr><th>Range level</th><th class='n'>Min</th><th class='n'>Max</th><th>Age band</th></tr>" +
-    Object.values(r.model_ranges).map(l => `<tr><td>${l.level_pct}%</td><td class="n">${inr(l.low)}</td><td class="n">${inr(l.high)}</td><td>${l.age_band}</td></tr>`).join("");
-  $("feats").innerHTML = Object.entries(r.features).map(([k, v]) =>
-    `<tr><td>${esc(k)}${r.monotonic_rules_in_model[k] ? (r.monotonic_rules_in_model[k] > 0 ? " ↑" : " ↓") : ""}</td><td class="n">${v == null ? "missing" : (typeof v === "number" ? (+v.toFixed(2)).toLocaleString("en-IN") : esc(v))}</td></tr>`).join("");
 }
 if (token) start(); else show(false);
 </script>

@@ -2,7 +2,7 @@
   "info": {
     "name": "TW Retail pricing API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Procurement price for a used two-wheeler (app/ FastAPI service, model **Pure MAXFIT + Optuna settings**, exported 2026-11-02).\n\n**Start**\n1. Import this collection and `TW_Retail_Pricing_API.postman_environment.json`; pick the environment *TW Retail pricing API - local*.\n2. In the environment, put the password in **Current value** of `password` (Current values are not shared or exported).\n3. Start the server (`python -m uvicorn app.main:app --port 8000`, or `docker compose up`) and send any request. The collection logs in by itself (collection pre-request script) and keeps the token for its lifetime.\n\n**Order** (as the web form): Mfg years → Makes → Models → Variants → Cities → Predict price. Copy the chosen values into the collection variables below; the defaults are a working example (Royal Enfield Classic 350, Standard, 2020, Pune).\n\n| Variable | Default | |\n|---|---|---|\n| `baseUrl` | `http://127.0.0.1:8000` | server address |\n| `username` | `admin` | login user |\n| `password` | `` | set it in the environment's Current value |\n| `token` | `` | set by the login (automatic) |\n| `tokenExpiresAt` | `` | set by the login (automatic) |\n| `mfg_year` | `2020` | from Mfg years |\n| `make` | `Royal Enfield` | from Makes |\n| `model_key` | `royalenfield|classic 350` | from Models (not the name) |\n| `variant_id` | `BW-V136` | from Variants |\n| `city` | `Pune` | from Cities |\n\nErrors: `401` = no / expired token or wrong login; `422` = bad input, the reason is in `detail`.\nRun the whole collection (Runner) to test a server: every request has tests, the error cases expect their error codes.\nBuilt by `scripts/build_postman_collection.py`; example responses are real responses of the app."
+    "description": "Procurement price for a used two-wheeler (app/ FastAPI service, model **COR15A**, exported 2026-11-26).\n\n**Start**\n1. Import this collection and `TW_Retail_Pricing_API.postman_environment.json`; pick the environment *TW Retail pricing API - local*.\n2. In the environment, put the password in **Current value** of `password` (Current values are not shared or exported).\n3. Start the server (`python -m uvicorn app.main:app --port 8000`, or `docker compose up`) and send any request. The collection logs in by itself (collection pre-request script) and keeps the token for its lifetime.\n\nPrice = COR15A model price + the Day 1 Logic.xlsx Inter State cut (registration passing); Inter City passing is learned by the model.\n\n**Order** (as the web form): Mfg years → Makes → Models → Variants → Cities → Predict price. Copy the chosen values into the collection variables below; the defaults are a working example (Royal Enfield Classic 350, Standard, Aug 2020, Pune, MH12 registration).\n\n| Variable | Default | |\n|---|---|---|\n| `baseUrl` | `http://127.0.0.1:8000` | server address, without /app (a trailing / is removed) |\n| `username` | `admin` | login user |\n| `password` | `` | set it in the environment's Current value |\n| `token` | `` | set by the login (automatic) |\n| `tokenExpiresAt` | `` | set by the login (automatic) |\n| `mfg_year` | `2020` | from Mfg years |\n| `mfg_month` | `8` | 1-12, from the RC / Vahan (optional) |\n| `make` | `Royal Enfield` | from Makes |\n| `model_key` | `royalenfield|classic 350` | from Models (not the name) |\n| `variant_id` | `BW-V136` | from Variants |\n| `city` | `Pune` | from Cities |\n| `registration_number` | `MH12AB1234` | the bike's registration: only the state + RTO code is read (optional) |\n| `hp_status` | `cash` | cash (no cut) or financed (−₹5,000; hypothecation on the RC) |\n\nErrors: `401` = no / expired token or wrong login; `422` = bad input, the reason is in `detail`.\nRun the whole collection (Runner) to test a server: every request has tests, the error cases expect their error codes.\nBuilt by `scripts/build_postman_collection.py`; example responses are real responses of the app."
   },
   "auth": {
     "type": "bearer",
@@ -20,6 +20,10 @@
       "script": {
         "type": "text/javascript",
         "exec": [
+          "// baseUrl ending in '/' would send '//auth/token' (404 Not Found): use it without the trailing '/'.",
+          "const baseUrl = String(pm.variables.get('baseUrl') || '').replace(/\\/+$/, '');",
+          "pm.variables.set('baseUrl', baseUrl);",
+          "",
           "// Logs in when there is no token or it has expired; the token goes into the collection variable 'token'.",
           "// Skipped for the login and health requests and for requests set to 'No Auth'.",
           "const path = pm.request.url.getPath();",
@@ -32,7 +36,7 @@
           "        console.warn('Set the password variable (environment, Current value) to log in automatically.');",
           "    } else {",
           "        pm.sendRequest({",
-          "            url: pm.variables.replaceIn('{{baseUrl}}/auth/token'),",
+          "            url: baseUrl + '/auth/token',",
           "            method: 'POST',",
           "            header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
           "            body: { mode: 'urlencoded', urlencoded: [",
@@ -86,6 +90,11 @@
       "type": "string"
     },
     {
+      "key": "mfg_month",
+      "value": "8",
+      "type": "string"
+    },
+    {
       "key": "make",
       "value": "Royal Enfield",
       "type": "string"
@@ -103,6 +112,16 @@
     {
       "key": "city",
       "value": "Pune",
+      "type": "string"
+    },
+    {
+      "key": "registration_number",
+      "value": "MH12AB1234",
+      "type": "string"
+    },
+    {
+      "key": "hp_status",
+      "value": "cash",
       "type": "string"
     }
   ],
@@ -169,7 +188,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"status\": \"ok\",\n  \"model\": \"Pure MAXFIT + Optuna settings\",\n  \"model_exported\": \"2026-11-02\",\n  \"price_band_inr\": 5000\n}"
+              "body": "{\n  \"status\": \"ok\",\n  \"model\": \"COR15A\",\n  \"model_exported\": \"2026-11-26\",\n  \"price_band_inr\": 5000,\n  \"hp_financed_cut_inr\": 5000.0,\n  \"no_cut_below_inr\": 10000.0\n}"
             }
           ]
         },
@@ -664,7 +683,7 @@
                 }
               ],
               "cookie": [],
-              "body": "[\n  {\n    \"model_key\": \"royalenfield|classic 350\",\n    \"model\": \"Classic 350\",\n    \"training_bikes\": 634\n  },\n  {\n    \"model_key\": \"royalenfield|bullet 350\",\n    \"model\": \"Bullet 350\",\n    \"training_bikes\": 123\n  },\n  {\n    \"model_key\": \"royalenfield|meteor 350\",\n    \"model\": \"Meteor 350\",\n    \"training_bikes\": 83\n  },\n  {\n    \"model_key\": \"royalenfield|interceptor 650\",\n    \"model\": \"Interceptor 650\",\n    \"training_bikes\": 62\n  },\n  {\n    \"model_key\": \"royalenfield|himalayan\",\n    \"model\": \"Himalayan\",\n    \"training_bikes\": 59\n  },\n  {\n    \"model_key\": \"royalenfield|continental gt 650\",\n    \"model\": \"Continental GT 650\",\n    \"training_bikes\": 43\n  },\n  {\n    \"model_key\": \"royalenfield|thunderbird 350\",\n    \"model\": \"Thunderbird 350\",\n    \"training_bikes\": 34\n  },\n  {\n    \"model_key\": \"royalenfield|thunderbird 350 x\",\n    \"model\": \"Thunderbird 350X\",\n    \"training_bikes\": 26\n  },\n  {\n    \"model_key\": \"royalenfield|classic 500\",\n    \"model\": \"Classic 500\",\n    \"training_bikes\": 16\n  },\n  {\n    \"model_key\": \"royalenfield|classic 350 signals\",\n    \"model\": \"Classic 350 Signals\",\n    \"training_bikes\": 7\n  },\n  {\n    \"model_key\": \"royalenfield|classic signals\",\n    \"model\": \"Classic Signals\",\n    \"training_bikes\": 6\n  },\n  {\n    \"model_key\": \"royalenfield|thunderbird 500\",\n    \"model\": \"Thunderbird 500\",\n    \"training_bikes\": 4\n  },\n  {\n    \"model_key\": \"royalenfield|bullet 500\",\n    \"model\": \"Bullet 500\",\n    \"training_bikes\": 3\n  },\n  {\n    \"model_key\": \"royalenfield|thunderbird 500 x\",\n    \"model\": \"Thunderbird 500X\",\n    \"training_bikes\": 3\n  },\n  {\n    \"model_key\": \"royalenfield|bullet trials 350\",\n    \"model\": \"Bullet Trials 350\",\n    \"training_bikes\": 1\n  },\n  {\n    \"model_key\": \"royalenfield|bullet trials 500\",\n    \"model\": \"Bullet Trials 500\",\n    \"training_bikes\": 0\n  },\n  {\n    \"model_key\": \"royalenfield|classic 500 pegasus\",\n    \"model\": \"Classic 500 Pegasus\",\n    \"training_bikes\": 0\n  },\n  {\n    \"model_key\": \"royalenfield|classic chrome\",\n    \"model\": \"Classic Chrome\",\n    \"training_bikes\": 0\n  },\n  {\n    \"model_key\": \"royalenfield|classic desert storm\",\n    \"model\": \"Classic Desert Storm\",\n    \"training_bikes\": 0\n  },\n  {\n    \"model_key\": \"royalenfield|classic gunmetal grey\",\n    \"model\": \"Classic Gunmetal Grey\",\n    \"training_bikes\": 0\n  },\n  {\n    \"model_key\": \"royalenfield|classic squadron blue\",\n    \"model\": \"Classic Squadron Blue\",\n    \"training_bikes\": 0\n  },\n  {\n    \"model_key\": \"royalenfield|classic stealth black\",\n    \"model\": \"Classic Stealth Black\",\n    \"training_bikes\": 0\n  }\n]"
+              "body": "[\n  {\n    \"model_key\": \"royalenfield|classic 350\",\n    \"model\": \"Classic 350\",\n    \"training_bikes\": 652\n  },\n  {\n    \"model_key\": \"royalenfield|bullet 350\",\n    \"model\": \"Bullet 350\",\n    \"training_bikes\": 129\n  },\n  {\n    \"model_key\": \"royalenfield|meteor 350\",\n    \"model\": \"Meteor 350\",\n    \"training_bikes\": 86\n  },\n  {\n    \"model_key\": \"royalenfield|interceptor 650\",\n    \"model\": \"Interceptor 650\",\n    \"training_bikes\": 64\n  },\n  {\n    \"model_key\": \"royalenfield|himalayan\",\n    \"model\": \"Himalayan\",\n    \"training_bikes\": 62\n  },\n  {\n    \"model_key\": \"royalenfield|continental gt 650\",\n    \"model\": \"Continental GT 650\",\n    \"training_bikes\": 44\n  },\n  {\n    \"model_key\": \"royalenfield|thunderbird 350\",\n    \"model\": \"Thunderbird 350\",\n    \"training_bikes\": 35\n  },\n  {\n    \"model_key\": \"royalenfield|thunderbird 350 x\",\n    \"model\": \"Thunderbird 350X\",\n    \"training_bikes\": 26\n  },\n  {\n    \"model_key\": \"royalenfield|classic 500\",\n    \"model\": \"Classic 500\",\n    \"training_bikes\": 16\n  },\n  {\n    \"model_key\": \"royalenfield|classic 350 signals\",\n    \"model\": \"Classic 350 Signals\",\n    \"training_bikes\": 7\n  },\n  {\n    \"model_key\": \"royalenfield|classic signals\",\n    \"model\": \"Classic Signals\",\n    \"training_bikes\": 7\n  },\n  {\n    \"model_key\": \"royalenfield|thunderbird 500\",\n    \"model\": \"Thunderbird 500\",\n    \"training_bikes\": 4\n  },\n  {\n    \"model_key\": \"royalenfield|bullet 500\",\n    \"model\": \"Bullet 500\",\n    \"training_bikes\": 3\n  },\n  {\n    \"model_key\": \"royalenfield|thunderbird 500 x\",\n    \"model\": \"Thunderbird 500X\",\n    \"training_bikes\": 3\n  },\n  {\n    \"model_key\": \"royalenfield|bullet trials 350\",\n    \"model\": \"Bullet Trials 350\",\n    \"training_bikes\": 1\n  },\n  {\n    \"model_key\": \"royalenfield|bullet trials 500\",\n    \"model\": \"Bullet Trials 500\",\n    \"training_bikes\": 0\n  },\n  {\n    \"model_key\": \"royalenfield|classic 500 pegasus\",\n    \"model\": \"Classic 500 Pegasus\",\n    \"training_bikes\": 0\n  },\n  {\n    \"model_key\": \"royalenfield|classic chrome\",\n    \"model\": \"Classic Chrome\",\n    \"training_bikes\": 0\n  },\n  {\n    \"model_key\": \"royalenfield|classic desert storm\",\n    \"model\": \"Classic Desert Storm\",\n    \"training_bikes\": 0\n  },\n  {\n    \"model_key\": \"royalenfield|classic gunmetal grey\",\n    \"model\": \"Classic Gunmetal Grey\",\n    \"training_bikes\": 0\n  },\n  {\n    \"model_key\": \"royalenfield|classic squadron blue\",\n    \"model\": \"Classic Squadron Blue\",\n    \"training_bikes\": 0\n  },\n  {\n    \"model_key\": \"royalenfield|classic stealth black\",\n    \"model\": \"Classic Stealth Black\",\n    \"training_bikes\": 0\n  }\n]"
             }
           ]
         },
@@ -779,7 +798,7 @@
                 "cities"
               ]
             },
-            "description": "The cities in the training data; /api/predict accepts only these."
+            "description": "The cities the model knows (city inputs); /api/predict accepts only these."
           },
           "response": [
             {
@@ -815,7 +834,216 @@
       ]
     },
     {
-      "name": "3. Price",
+      "name": "3. RTO passing and Day 1 rules",
+      "item": [
+        {
+          "name": "Registration passing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('passing type', () => pm.expect(pm.response.json().passing_type).to.be.oneOf(['local', 'other_metro', 'rest_of_state', 'other_state', 'unknown']));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rto?city={{city}}&registration={{registration_number}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rto"
+              ],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "{{city}}",
+                  "description": "required, from Cities"
+                },
+                {
+                  "key": "registration",
+                  "value": "{{registration_number}}",
+                  "description": "the bike's registration"
+                }
+              ]
+            },
+            "description": "How a registration is read for a bike in `city`: RTO code, passing city / group, passing type, the model's 3 passing inputs, how many training bikes had that passing, and the Day 1 Logic.xlsx row with its amount per price band (`applied` = taken off the price: Inter State rows only; Inter City passing is learned by the model)."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/rto?city={{city}}&registration={{registration_number}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "rto"
+                  ],
+                  "query": [
+                    {
+                      "key": "city",
+                      "value": "{{city}}",
+                      "description": "required, from Cities"
+                    },
+                    {
+                      "key": "registration",
+                      "value": "{{registration_number}}",
+                      "description": "the bike's registration"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"registration_rto\": \"MH 12\",\n  \"passing\": \"Pune\",\n  \"passing_type\": \"local\",\n  \"passing_label\": \"Local passing\",\n  \"passing_inputs\": {\n    \"pass_other_metro\": 0.0,\n    \"pass_rest_of_state\": 0.0,\n    \"pass_other_state\": 0.0\n  },\n  \"training_bikes_same_city_and_passing\": 2055,\n  \"day1_sheet_row\": {\n    \"sheet\": \"Inter City\",\n    \"rule\": \"Inter City: bike in Pune, MH 12 passing\",\n    \"applied\": false,\n    \"amounts_by_band\": {\n      \"Up to ₹75k\": 0.0,\n      \"₹75k – ₹1.1L\": 0.0,\n      \"₹1.1L – ₹1.6L\": 0.0,\n      \"₹1.6L – ₹2.5L\": 0.0,\n      \"₹2.5L – ₹5L\": 0.0,\n      \"Above ₹5L\": 0.0\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Day 1 rules",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Inter State rows applied, Inter City rows not', () => pm.response.json().rows.forEach(r => pm.expect(r.applied).to.eql(Boolean(r.key) && r.sheet === 'Inter State')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/day1-rules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "day1-rules"
+              ]
+            },
+            "description": "Day 1 Logic.xlsx as the API reads it: price bands, every Inter State / Inter City row with its amounts, the Mumbai / Pune RTO lists of the sheet and the assumed Bengaluru RTO list."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/day1-rules",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "day1-rules"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"source\": \"Day 1 Logic.xlsx\",\n  \"sha256\": \"58747dd24f63e11f6c76406daa7dd17ae7adaa7fa27c75cf3b805e9a04ccbbcc\",\n  \"read\": \"2026-11-26\",\n  \"bands_upper_inr\": [\n    75000,\n    110000,\n    160000,\n    250000,\n    500000\n  ],\n  \"band_labels\": [\n    \"Up to ₹75k\",\n    \"₹75k – ₹1.1L\",\n    \"₹1.1L – ₹1.6L\",\n    \"₹1.6L – ₹2.5L\",\n    \"₹2.5L – ₹5L\",\n    \"Above ₹5L\"\n  ],\n  \"band_rule\": \"band of the model price (before the cut); a price equal to a band's upper end is in that band\",\n  \"applied\": \"Inter State rows only (COR15A, as tested on 20 Nov); Inter City rows are returned as a reference and not taken off (the model learned passing within a state from past purchases)\",\n  \"mumbai_rto\": [\n    1,\n    2,\n    3,\n    4,\n    5,\n    6,\n    7,\n    8,\n    46,\n    47,\n    48\n  ],\n  \"pune_rto\": [\n    12,\n    14\n  ],\n  \"bengaluru_rto\": [\n    1,\n    2,\n    3,\n    4,\n    5,\n    41,\n    43,\n    50,\n    51,\n    52,\n    53,\n    57,\n    59,\n    60,\n    61\n  ],\n  \"bengaluru_rto_note\": \"assumed list (urban + rural Bengaluru RTOs), not in the sheet\",\n  \"notes\": [\n    \"'-25l' read as −₹25k\"\n  ],\n  \"rows\": [\n    {\n      \"sheet\": \"Inter State\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"Pune\",\n      \"key\": null,\n      \"cells\": \"(blank: see Inter City)\",\n      \"amounts\": [\n        null,\n        null,\n        null,\n        null,\n        null,\n        null\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter State\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"Bengaluru\",\n      \"key\": \"Bengaluru\",\n      \"cells\": \"H8:O8\",\n      \"amounts\": [\n        -15000.0,\n        -25000.0,\n        -35000.0,\n        -60000.0,\n        -80000.0,\n        -110000.0\n      ],\n      \"applied\": true\n    },\n    {\n      \"sheet\": \"Inter State\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"Delhi\",\n      \"key\": \"Delhi\",\n      \"cells\": \"H9:O9\",\n      \"amounts\": [\n        -25000.0,\n        -35000.0,\n        -45000.0,\n        -65000.0,\n        -85000.0,\n        -130000.0\n      ],\n      \"applied\": true\n    },\n    {\n      \"sheet\": \"Inter State\",\n      \"location\": \"Pune\",\n      \"passing\": \"Mumbai\",\n      \"key\": null,\n      \"cells\": \"(blank: see Inter City)\",\n      \"amounts\": [\n        null,\n        null,\n        null,\n        null,\n        null,\n        null\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter State\",\n      \"location\": \"Pune\",\n      \"passing\": \"Bengaluru\",\n      \"key\": \"Bengaluru\",\n      \"cells\": \"H11:O11\",\n      \"amounts\": [\n        -10000.0,\n        -20000.0,\n        -30000.0,\n        -50000.0,\n        -70000.0,\n        -100000.0\n      ],\n      \"applied\": true\n    },\n    {\n      \"sheet\": \"Inter State\",\n      \"location\": \"Pune\",\n      \"passing\": \"Delhi\",\n      \"key\": \"Delhi\",\n      \"cells\": \"H12:O12\",\n      \"amounts\": [\n        -25000.0,\n        -35000.0,\n        -45000.0,\n        -65000.0,\n        -85000.0,\n        -130000.0\n      ],\n      \"applied\": true\n    },\n    {\n      \"sheet\": \"Inter State\",\n      \"location\": \"Bengaluru\",\n      \"passing\": \"Mumbai\",\n      \"key\": \"Mumbai\",\n      \"cells\": \"H13:O13\",\n      \"amounts\": [\n        -20000.0,\n        -30000.0,\n        -40000.0,\n        -65000.0,\n        -85000.0,\n        -120000.0\n      ],\n      \"applied\": true\n    },\n    {\n      \"sheet\": \"Inter State\",\n      \"location\": \"Bengaluru\",\n      \"passing\": \"Pune\",\n      \"key\": \"Pune\",\n      \"cells\": \"H14:O14\",\n      \"amounts\": [\n        -15000.0,\n        -25000.0,\n        -35000.0,\n        -55000.0,\n        -75000.0,\n        -110000.0\n      ],\n      \"applied\": true\n    },\n    {\n      \"sheet\": \"Inter State\",\n      \"location\": \"Bengaluru\",\n      \"passing\": \"Delhi\",\n      \"key\": \"Delhi\",\n      \"cells\": \"H15:O15\",\n      \"amounts\": [\n        -30000.0,\n        -40000.0,\n        -50000.0,\n        -70000.0,\n        -90000.0,\n        -150000.0\n      ],\n      \"applied\": true\n    },\n    {\n      \"sheet\": \"Inter State\",\n      \"location\": \"Delhi\",\n      \"passing\": \"Mumbai\",\n      \"key\": \"Mumbai\",\n      \"cells\": \"H16:O16\",\n      \"amounts\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"applied\": true\n    },\n    {\n      \"sheet\": \"Inter State\",\n      \"location\": \"Delhi\",\n      \"passing\": \"Pune\",\n      \"key\": \"Pune\",\n      \"cells\": \"H17:O17\",\n      \"amounts\": [\n        5000.0,\n        10000.0,\n        15000.0,\n        20000.0,\n        30000.0,\n        40000.0\n      ],\n      \"applied\": true\n    },\n    {\n      \"sheet\": \"Inter State\",\n      \"location\": \"Delhi\",\n      \"passing\": \"Bengaluru\",\n      \"key\": \"Bengaluru\",\n      \"cells\": \"H18:O18\",\n      \"amounts\": [\n        5000.0,\n        10000.0,\n        15000.0,\n        20000.0,\n        30000.0,\n        40000.0\n      ],\n      \"applied\": true\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Pune\",\n      \"passing\": \"MH 1 (Mumbai RTO)\",\n      \"key\": \"MH 1\",\n      \"cells\": \"H7:N7\",\n      \"amounts\": [\n        -10000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0,\n        -35000.0,\n        -60000.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Pune\",\n      \"passing\": \"MH 2 (Mumbai RTO)\",\n      \"key\": \"MH 2\",\n      \"cells\": \"H8:N8\",\n      \"amounts\": [\n        -10000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0,\n        -35000.0,\n        -60000.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Pune\",\n      \"passing\": \"MH 3 (Mumbai RTO)\",\n      \"key\": \"MH 3\",\n      \"cells\": \"H9:N9\",\n      \"amounts\": [\n        -10000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0,\n        -35000.0,\n        -60000.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Pune\",\n      \"passing\": \"MH 4 (Mumbai RTO)\",\n      \"key\": \"MH 4\",\n      \"cells\": \"H10:N10\",\n      \"amounts\": [\n        -10000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0,\n        -35000.0,\n        -60000.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Pune\",\n      \"passing\": \"MH 5 (Mumbai RTO)\",\n      \"key\": \"MH 5\",\n      \"cells\": \"H11:N11\",\n      \"amounts\": [\n        -10000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0,\n        -35000.0,\n        -60000.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Pune\",\n      \"passing\": \"MH 6 (Mumbai RTO)\",\n      \"key\": \"MH 6\",\n      \"cells\": \"H12:N12\",\n      \"amounts\": [\n        -10000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0,\n        -35000.0,\n        -60000.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Pune\",\n      \"passing\": \"MH 7 (Mumbai RTO)\",\n      \"key\": \"MH 7\",\n      \"cells\": \"H13:N13\",\n      \"amounts\": [\n        -10000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0,\n        -35000.0,\n        -60000.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Pune\",\n      \"passing\": \"MH 8 (Mumbai RTO)\",\n      \"key\": \"MH 8\",\n      \"cells\": \"H14:N14\",\n      \"amounts\": [\n        -10000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0,\n        -35000.0,\n        -60000.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Pune\",\n      \"passing\": \"MH 46 (Mumbai RTO)\",\n      \"key\": \"MH 46\",\n      \"cells\": \"H15:N15\",\n      \"amounts\": [\n        -10000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0,\n        -35000.0,\n        -60000.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Pune\",\n      \"passing\": \"MH 47 (Mumbai RTO)\",\n      \"key\": \"MH 47\",\n      \"cells\": \"H16:N16\",\n      \"amounts\": [\n        -10000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0,\n        -35000.0,\n        -60000.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Pune\",\n      \"passing\": \"MH 48 (Mumbai RTO)\",\n      \"key\": \"MH 48\",\n      \"cells\": \"H17:N17\",\n      \"amounts\": [\n        -10000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0,\n        -35000.0,\n        -60000.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Pune\",\n      \"passing\": \"MH 12 (Pune RTO)\",\n      \"key\": \"MH 12\",\n      \"cells\": \"H21:N21\",\n      \"amounts\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Pune\",\n      \"passing\": \"MH 14 (Pune RTO)\",\n      \"key\": \"MH 14\",\n      \"cells\": \"H22:N22\",\n      \"amounts\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Pune\",\n      \"passing\": \"Rest of Maharashtra\",\n      \"key\": \"Rest of Maharashtra\",\n      \"cells\": \"H24:N24\",\n      \"amounts\": [\n        -5000.0,\n        -10000.0,\n        -15000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"MH 1 (Mumbai RTO)\",\n      \"key\": \"MH 1\",\n      \"cells\": \"H31:N31\",\n      \"amounts\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"MH 2 (Mumbai RTO)\",\n      \"key\": \"MH 2\",\n      \"cells\": \"H32:N32\",\n      \"amounts\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"MH 3 (Mumbai RTO)\",\n      \"key\": \"MH 3\",\n      \"cells\": \"H33:N33\",\n      \"amounts\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"MH 4 (Mumbai RTO)\",\n      \"key\": \"MH 4\",\n      \"cells\": \"H34:N34\",\n      \"amounts\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"MH 5 (Mumbai RTO)\",\n      \"key\": \"MH 5\",\n      \"cells\": \"H35:N35\",\n      \"amounts\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"MH 6 (Mumbai RTO)\",\n      \"key\": \"MH 6\",\n      \"cells\": \"H36:N36\",\n      \"amounts\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"MH 7 (Mumbai RTO)\",\n      \"key\": \"MH 7\",\n      \"cells\": \"H37:N37\",\n      \"amounts\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"MH 8 (Mumbai RTO)\",\n      \"key\": \"MH 8\",\n      \"cells\": \"H38:N38\",\n      \"amounts\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"MH 46 (Mumbai RTO)\",\n      \"key\": \"MH 46\",\n      \"cells\": \"H39:N39\",\n      \"amounts\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"MH 47 (Mumbai RTO)\",\n      \"key\": \"MH 47\",\n      \"cells\": \"H40:N40\",\n      \"amounts\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"MH 48 (Mumbai RTO)\",\n      \"key\": \"MH 48\",\n      \"cells\": \"H41:N41\",\n      \"amounts\": [\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"MH 12 (Pune RTO)\",\n      \"key\": \"MH 12\",\n      \"cells\": \"H45:N45\",\n      \"amounts\": [\n        -5000.0,\n        -10000.0,\n        -15000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"MH 14 (Pune RTO)\",\n      \"key\": \"MH 14\",\n      \"cells\": \"H46:N46\",\n      \"amounts\": [\n        -5000.0,\n        -10000.0,\n        -15000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0\n      ],\n      \"applied\": false\n    },\n    {\n      \"sheet\": \"Inter City\",\n      \"location\": \"Mumbai\",\n      \"passing\": \"Rest of Maharashtra\",\n      \"key\": \"Rest of Maharashtra\",\n      \"cells\": \"H48:N48\",\n      \"amounts\": [\n        -5000.0,\n        -10000.0,\n        -15000.0,\n        -20000.0,\n        -25000.0,\n        -30000.0\n      ],\n      \"applied\": false\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Correction factors",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('file loaded without errors', () => pm.expect(pm.response.json().error).to.eql(null));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/corrections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "corrections"
+              ]
+            },
+            "description": "The correction factors in use (data/corrections.csv, or TWR_CORRECTIONS_FILE): columns make, model, age, location, correction_factor. Price = model price x (1 + correction_factor / 100) for the row of make + model + location + age (age = quote year - mfg year); no row = no correction. The file is re-read when it changes; `error` says why a changed file was refused (the previous table stays in use); `rows_matching_no_catalogue_model` lists rows that never apply."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/corrections",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "corrections"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"file\": \"C:\\\\Users\\\\svr10\\\\OneDrive\\\\Desktop\\\\TW Retail\\\\app\\\\data\\\\corrections.csv\",\n  \"exists\": true,\n  \"keyed_by\": \"make + model + location + age\",\n  \"age_rule\": \"age = quote year - mfg year (whole years)\",\n  \"formula\": \"price = model price x (1 + correction_factor / 100)\",\n  \"loaded_at\": \"2026-12-03T10:03:56\",\n  \"rows\": 33,\n  \"rows_matching_no_catalogue_model\": [],\n  \"error\": null,\n  \"table\": [\n    {\n      \"line\": 2,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 0,\n      \"location\": \"Mumbai\",\n      \"correction_pct\": -10.9315\n    },\n    {\n      \"line\": 3,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 1,\n      \"location\": \"Mumbai\",\n      \"correction_pct\": -13.8252\n    },\n    {\n      \"line\": 4,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 2,\n      \"location\": \"Mumbai\",\n      \"correction_pct\": -16.3091\n    },\n    {\n      \"line\": 5,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 3,\n      \"location\": \"Mumbai\",\n      \"correction_pct\": -19.0757\n    },\n    {\n      \"line\": 6,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 4,\n      \"location\": \"Mumbai\",\n      \"correction_pct\": -21.7759\n    },\n    {\n      \"line\": 7,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 5,\n      \"location\": \"Mumbai\",\n      \"correction_pct\": -24.5276\n    },\n    {\n      \"line\": 8,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 6,\n      \"location\": \"Mumbai\",\n      \"correction_pct\": -27.325\n    },\n    {\n      \"line\": 9,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 7,\n      \"location\": \"Mumbai\",\n      \"correction_pct\": -30.3895\n    },\n    {\n      \"line\": 10,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 8,\n      \"location\": \"Mumbai\",\n      \"correction_pct\": -33.5317\n    },\n    {\n      \"line\": 11,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 9,\n      \"location\": \"Mumbai\",\n      \"correction_pct\": -37.8956\n    },\n    {\n      \"line\": 12,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 10,\n      \"location\": \"Mumbai\",\n      \"correction_pct\": -41.2171\n    },\n    {\n      \"line\": 13,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 0,\n      \"location\": \"Pune\",\n      \"correction_pct\": -8.5961\n    },\n    {\n      \"line\": 14,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 1,\n      \"location\": \"Pune\",\n      \"correction_pct\": -11.2725\n    },\n    {\n      \"line\": 15,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 2,\n      \"location\": \"Pune\",\n      \"correction_pct\": -13.6658\n    },\n    {\n      \"line\": 16,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 3,\n      \"location\": \"Pune\",\n      \"correction_pct\": -16.3246\n    },\n    {\n      \"line\": 17,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 4,\n      \"location\": \"Pune\",\n      \"correction_pct\": -18.9297\n    },\n    {\n      \"line\": 18,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 5,\n      \"location\": \"Pune\",\n      \"correction_pct\": -21.6253\n    },\n    {\n      \"line\": 19,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 6,\n      \"location\": \"Pune\",\n      \"correction_pct\": -24.2704\n    },\n    {\n      \"line\": 20,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 7,\n      \"location\": \"Pune\",\n      \"correction_pct\": -27.2404\n    },\n    {\n      \"line\": 21,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 8,\n      \"location\": \"Pune\",\n      \"correction_pct\": -30.1692\n    },\n    {\n      \"line\": 22,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 9,\n      \"location\": \"Pune\",\n      \"correction_pct\": -33.996\n    },\n    {\n      \"line\": 23,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 10,\n      \"location\": \"Pune\",\n      \"correction_pct\": -37.1774\n    },\n    {\n      \"line\": 24,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 0,\n      \"location\": \"Bangalore\",\n      \"correction_pct\": -7.7399\n    },\n    {\n      \"line\": 25,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 1,\n      \"location\": \"Bangalore\",\n      \"correction_pct\": -10.4318\n    },\n    {\n      \"line\": 26,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 2,\n      \"location\": \"Bangalore\",\n      \"correction_pct\": -12.8133\n    },\n    {\n      \"line\": 27,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 3,\n      \"location\": \"Bangalore\",\n      \"correction_pct\": -15.4641\n    },\n    {\n      \"line\": 28,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 4,\n      \"location\": \"Bangalore\",\n      \"correction_pct\": -18.056\n    },\n    {\n      \"line\": 29,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 5,\n      \"location\": \"Bangalore\",\n      \"correction_pct\": -20.6503\n    },\n    {\n      \"line\": 30,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 6,\n      \"location\": \"Bangalore\",\n      \"correction_pct\": -23.3387\n    },\n    {\n      \"line\": 31,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 7,\n      \"location\": \"Bangalore\",\n      \"correction_pct\": -26.2611\n    },\n    {\n      \"line\": 32,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 8,\n      \"location\": \"Bangalore\",\n      \"correction_pct\": -29.1764\n    },\n    {\n      \"line\": 33,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 9,\n      \"location\": \"Bangalore\",\n      \"correction_pct\": -33.612\n    },\n    {\n      \"line\": 34,\n      \"make\": \"TVS\",\n      \"model\": \"NTORQ 125\",\n      \"age\": 10,\n      \"location\": \"Bangalore\",\n      \"correction_pct\": -36.8878\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Price",
       "item": [
         {
           "name": "Predict price",
@@ -832,6 +1060,17 @@
                   "    pm.expect(j.predicted_price).to.be.within(j.model_range.low, j.model_range.high);",
                   "});",
                   "pm.test('±5k band around the price', () => pm.expect(j.price_band_5k.high - j.price_band_5k.low).to.eql(2 * j.price_band_5k.band_inr));",
+                  "pm.test('price = model price x (1 + correction %) + Day 1 cut + HP cut', () => {",
+                  "    pm.expect(Math.abs(j.price_steps.model_price * (1 + j.correction.correction_pct / 100) - j.price_steps.corrected_price)).to.be.at.most(100);",
+                  "    pm.expect(Math.abs(j.price_steps.corrected_price + j.day1.cut + j.hp.cut - j.predicted_price)).to.be.at.most(100);",
+                  "    if (j.hp.status === 'financed') pm.expect(j.hp.cut_before_rule).to.be.below(0); else pm.expect(j.hp.cut_before_rule).to.eql(0);",
+                  "});",
+                  "pm.test('no-cut rule: all deductions or none, price above ₹0', () => {",
+                  "    pm.expect(j.predicted_price).to.be.above(0);",
+                  "    if (j.cut_rule.cuts_dropped) { pm.expect(j.hp.cut).to.eql(0); pm.expect(j.day1.cut).to.be.at.least(0); }",
+                  "    else { pm.expect(j.hp.cut).to.eql(j.hp.cut_before_rule); pm.expect(j.day1.cut).to.eql(j.day1.cut_before_rule); }",
+                  "    if (j.price_steps.corrected_price < j.cut_rule.no_cut_below_inr) pm.expect(j.predicted_price).to.be.at.least(j.price_steps.corrected_price);",
+                  "});",
                   "if (j.warnings && j.warnings.length) console.log('warnings:', j.warnings);"
                 ]
               }
@@ -857,14 +1096,14 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\"\n}",
+              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"{{hp_status}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "description": "Price for a used bike, as of today.\n\n| Field | Required | Notes |\n|---|---|---|\n| `make` | yes | from Makes |\n| `model_key` | yes | from Models; must belong to `make` |\n| `variant_id` | no | from Variants; null = not known → the model's cheapest variant for that year (as in training) |\n| `mfg_year` | yes | up to the quote year; within the variant's catalogue years |\n| `owner_count` | no (1) | 1-4; 4 = 4 or more |\n| `odometer_km` | yes | 0 - 2,000,000 |\n| `city` | yes | from Cities |\n| `quote_date` | no (today) | YYYY-MM-DD |\n\nReturns `predicted_price` (rounded to ₹100), `price_band_5k` (± ₹5,000), `model_range` (90%) and `model_ranges` (80 / 90 / 95%), `training_reference` (median price of similar training bikes), the 24 `features` used, and `warnings`."
+            "description": "Price for a used bike, as of today.\n\n| Field | Required | Notes |\n|---|---|---|\n| `make` | yes | from Makes |\n| `model_key` | yes | from Models; must belong to `make` |\n| `variant_id` | no | from Variants; null = not known → the model's cheapest variant for that year (as in training) |\n| `mfg_year` | yes | up to the quote year; within the variant's catalogue years; the bike's age (model input, and the correction factor's age = quote year - mfg year) is counted from it |\n| `mfg_month` | no | 1-12 (RC / Vahan 'MM/YYYY'); null = not known → age from 1 July (as in training) |\n| `owner_count` | no (1) | 1-4; 4 = 4 or more; 15% off per extra owner |\n| `odometer_km` | yes | 0 - 2,000,000 |\n| `city` | yes | from Cities |\n| `registration_number` | no | e.g. MH12AB1234; only the state + RTO code is read; null = local passing, no Day 1 cut |\n| `hp_status` | no (cash) | `cash` = no cut; `financed` (bought on a loan, hypothecation / HP on the RC) = −₹5,000; case ignored |\n| `quote_date` | no (today) | YYYY-MM-DD: pickup / quote date, the bike's age is counted to it |\n\nNo-cut rule: neither the Day 1 nor the HP deduction is taken when the corrected price is below ₹10,000, or when they would bring the price to ₹0 or below (`cut_rule`).\n\nReturns `predicted_price` (model price x (1 + correction %) + Day 1 Inter State cut + HP cut, rounded to ₹100), `price_band_5k` (± ₹5,000), `model_range` (90%) and `model_ranges` (80 / 90 / 95%), `price_steps` (1-owner price → owner cut → model price → correction → Day 1 cut → HP cut), `correction` (the corrections.csv row used, if any), `rto` (passing), `day1` (rule, band, cut; the sheet's Inter City amount as a reference), `hp` (status, cut), `cut_rule` (whether the no-cut rule dropped the deductions, and why), `training_reference`, the 28 model inputs in `features`, and `warnings`."
           },
           "response": [
             {
@@ -889,7 +1128,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\"\n}",
+                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"{{hp_status}}\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -907,12 +1146,12 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"model\": \"Pure MAXFIT + Optuna settings\",\n  \"quote_date\": \"2026-11-04\",\n  \"bike\": {\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"variant\": \"Standard\",\n    \"variant_id\": \"BW-V136\",\n    \"variant_basis\": \"matched_variant\",\n    \"mfg_year\": 2020,\n    \"owner_count\": 1,\n    \"odometer_km_entered\": 18000.0,\n    \"city\": \"Pune\"\n  },\n  \"predicted_price\": 135800.0,\n  \"price_band_5k\": {\n    \"low\": 130800.0,\n    \"high\": 140800.0,\n    \"band_inr\": 5000\n  },\n  \"model_range\": {\n    \"low\": 97500.0,\n    \"high\": 189300.0,\n    \"level_pct\": 90,\n    \"age_band\": \"6-9 yrs\"\n  },\n  \"model_ranges\": {\n    \"80\": {\n      \"low\": 107500.0,\n      \"high\": 171700.0,\n      \"level_pct\": 80,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"90\": {\n      \"low\": 97500.0,\n      \"high\": 189300.0,\n      \"level_pct\": 90,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"95\": {\n      \"low\": 84700.0,\n      \"high\": 218000.0,\n      \"level_pct\": 95,\n      \"age_band\": \"6-9 yrs\"\n    }\n  },\n  \"training_reference\": {\n    \"median_price\": 131080.44444444444,\n    \"bikes\": 56,\n    \"matched_on\": \"year + model\"\n  },\n  \"training_bikes_for_model\": 634,\n  \"features\": {\n    \"v_ex_showroom\": 138644.0,\n    \"m_exsh_median\": 193865.0,\n    \"m_exsh_min\": 138644.0,\n    \"m_exsh_max\": 224755.0,\n    \"v_engine_cc\": 346.0,\n    \"v_power_bhp\": 20.0,\n    \"v_mileage_kmpl\": 37.0,\n    \"vehicle_age\": 6.3333333333332575,\n    \"mfg_year\": 2020.0,\n    \"owner_count\": 1.0,\n    \"odometer_km\": 18000.0,\n    \"model_years_on_market\": 17,\n    \"years_since_discontinued\": 5.0,\n    \"v_year_start\": 2009,\n    \"make\": \"Royal Enfield\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"m2w_model_id\": \"BW-M78\",\n    \"category\": \"Bike\",\n    \"city\": \"Pune\",\n    \"v_segment\": \"CRUISER\",\n    \"v_status\": \"Discontinued\",\n    \"m_on_sale\": true,\n    \"variant_basis\": \"matched_variant\",\n    \"popularity_class\": \"High\"\n  },\n  \"monotonic_rules_in_model\": {\n    \"mfg_year\": 1,\n    \"owner_count\": -1,\n    \"m_exsh_median\": 1,\n    \"vehicle_age\": -1,\n    \"odometer_km\": -1,\n    \"v_ex_showroom\": 1\n  },\n  \"warnings\": []\n}"
+              "body": "{\n  \"model\": \"COR15A\",\n  \"quote_date\": \"2026-12-03\",\n  \"bike\": {\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"variant\": \"Standard\",\n    \"variant_id\": \"BW-V136\",\n    \"variant_basis\": \"matched_variant\",\n    \"mfg_year\": 2020,\n    \"mfg_month\": 8,\n    \"owner_count\": 1,\n    \"odometer_km_entered\": 18000.0,\n    \"city\": \"Pune\",\n    \"registration_number\": \"MH12AB1234\",\n    \"registration_rto\": \"MH 12\",\n    \"hp_status\": \"cash\"\n  },\n  \"predicted_price\": 132800.0,\n  \"price_band_5k\": {\n    \"low\": 127800.0,\n    \"high\": 137800.0,\n    \"band_inr\": 5000\n  },\n  \"model_range\": {\n    \"low\": 95300.0,\n    \"high\": 185100.0,\n    \"level_pct\": 90,\n    \"age_band\": \"6-9 yrs\"\n  },\n  \"model_ranges\": {\n    \"80\": {\n      \"low\": 104700.0,\n      \"high\": 168400.0,\n      \"level_pct\": 80,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"90\": {\n      \"low\": 95300.0,\n      \"high\": 185100.0,\n      \"level_pct\": 90,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"95\": {\n      \"low\": 87700.0,\n      \"high\": 201300.0,\n      \"level_pct\": 95,\n      \"age_band\": \"6-9 yrs\"\n    }\n  },\n  \"price_steps\": {\n    \"one_owner_price\": 132800.0,\n    \"owner_multiplier\": 1.0,\n    \"model_price\": 132800.0,\n    \"correction_pct\": 0.0,\n    \"corrected_price\": 132800.0,\n    \"day1_cut\": 0.0,\n    \"hp_cut\": 0.0,\n    \"predicted_price\": 132800.0\n  },\n  \"correction\": {\n    \"applied\": false,\n    \"correction_pct\": 0.0,\n    \"amount\": 0.0,\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"location\": \"Pune\",\n    \"age\": 6,\n    \"mfg_year\": 2020,\n    \"keyed_by\": \"age\",\n    \"key\": null,\n    \"file_line\": null,\n    \"file\": \"corrections.csv\"\n  },\n  \"rto\": {\n    \"registration_rto\": \"MH 12\",\n    \"passing\": \"Pune\",\n    \"passing_type\": \"local\",\n    \"passing_label\": \"Local passing\",\n    \"passing_inputs\": {\n      \"pass_other_metro\": 0.0,\n      \"pass_rest_of_state\": 0.0,\n      \"pass_other_state\": 0.0\n    },\n    \"training_bikes_same_city_and_passing\": 2055,\n    \"day1_sheet_row\": {\n      \"sheet\": \"Inter City\",\n      \"rule\": \"Inter City: bike in Pune, MH 12 passing\",\n      \"applied\": false,\n      \"amounts_by_band\": {\n        \"Up to ₹75k\": 0.0,\n        \"₹75k – ₹1.1L\": 0.0,\n        \"₹1.1L – ₹1.6L\": 0.0,\n        \"₹1.6L – ₹2.5L\": 0.0,\n        \"₹2.5L – ₹5L\": 0.0,\n        \"Above ₹5L\": 0.0\n      }\n    }\n  },\n  \"day1\": {\n    \"cut\": 0.0,\n    \"cut_before_rule\": 0.0,\n    \"rule\": \"local passing (MH 12)\",\n    \"price_band\": \"₹1.1L – ₹1.6L\",\n    \"covered\": true,\n    \"sheet\": \"Inter City\",\n    \"sheet_amount\": 0.0,\n    \"sheet_rule\": \"Inter City: bike in Pune, MH 12 passing\",\n    \"applies\": \"Inter State rows of Day 1 Logic.xlsx; Inter City rows are learned by the model (sheet amount shown only)\"\n  },\n  \"hp\": {\n    \"status\": \"cash\",\n    \"cut\": 0.0,\n    \"cut_before_rule\": 0.0,\n    \"rule\": \"cash: no cut; financed (hypothecation on the RC): −₹5,000, after the Day 1 cut\"\n  },\n  \"cut_rule\": {\n    \"cuts_dropped\": false,\n    \"why\": null,\n    \"no_cut_below_inr\": 10000.0,\n    \"rule\": \"the Day 1 and HP deductions are not taken when the corrected price is below ₹10,000, or when they would bring the price to ₹0 or below (a Day 1 addition is kept)\"\n  },\n  \"training_reference\": {\n    \"median_price\": 135076.0,\n    \"bikes\": 57,\n    \"matched_on\": \"year + model\"\n  },\n  \"training_bikes_for_model\": 652,\n  \"features\": {\n    \"v_ex_showroom\": 138644.0,\n    \"m_exsh_median\": 193865.0,\n    \"m_exsh_min\": 138644.0,\n    \"m_exsh_max\": 224755.0,\n    \"v_engine_cc\": 346.0,\n    \"v_power_bhp\": 20.0,\n    \"v_mileage_kmpl\": 37.0,\n    \"age_exact\": 6.299794661190965,\n    \"odometer_km\": 18000.0,\n    \"model_years_on_market\": 17,\n    \"years_since_discontinued\": 5.0,\n    \"v_year_start\": 2009,\n    \"make\": \"Royal Enfield\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"m2w_model_id\": \"BW-M78\",\n    \"category\": \"Bike\",\n    \"v_segment\": \"CRUISER\",\n    \"v_status\": \"Discontinued\",\n    \"m_on_sale\": true,\n    \"variant_basis\": \"matched_variant\",\n    \"popularity_class\": \"High\",\n    \"city_mumbai\": 0.0,\n    \"city_pune\": 1.0,\n    \"city_bangalore\": 0.0,\n    \"city_delhi\": 0.0,\n    \"pass_other_metro\": 0.0,\n    \"pass_rest_of_state\": 0.0,\n    \"pass_other_state\": 0.0\n  },\n  \"monotonic_rules_in_model\": {\n    \"odometer_km\": -1,\n    \"m_exsh_median\": 1,\n    \"age_exact\": -1,\n    \"v_ex_showroom\": 1\n  },\n  \"warnings\": []\n}"
             }
           ]
         },
         {
-          "name": "Predict price - variant not known",
+          "name": "Predict price - month and registration not known",
           "event": [
             {
               "listen": "test",
@@ -926,6 +1165,17 @@
                   "    pm.expect(j.predicted_price).to.be.within(j.model_range.low, j.model_range.high);",
                   "});",
                   "pm.test('±5k band around the price', () => pm.expect(j.price_band_5k.high - j.price_band_5k.low).to.eql(2 * j.price_band_5k.band_inr));",
+                  "pm.test('price = model price x (1 + correction %) + Day 1 cut + HP cut', () => {",
+                  "    pm.expect(Math.abs(j.price_steps.model_price * (1 + j.correction.correction_pct / 100) - j.price_steps.corrected_price)).to.be.at.most(100);",
+                  "    pm.expect(Math.abs(j.price_steps.corrected_price + j.day1.cut + j.hp.cut - j.predicted_price)).to.be.at.most(100);",
+                  "    if (j.hp.status === 'financed') pm.expect(j.hp.cut_before_rule).to.be.below(0); else pm.expect(j.hp.cut_before_rule).to.eql(0);",
+                  "});",
+                  "pm.test('no-cut rule: all deductions or none, price above ₹0', () => {",
+                  "    pm.expect(j.predicted_price).to.be.above(0);",
+                  "    if (j.cut_rule.cuts_dropped) { pm.expect(j.hp.cut).to.eql(0); pm.expect(j.day1.cut).to.be.at.least(0); }",
+                  "    else { pm.expect(j.hp.cut).to.eql(j.hp.cut_before_rule); pm.expect(j.day1.cut).to.eql(j.day1.cut_before_rule); }",
+                  "    if (j.price_steps.corrected_price < j.cut_rule.no_cut_below_inr) pm.expect(j.predicted_price).to.be.at.least(j.price_steps.corrected_price);",
+                  "});",
                   "if (j.warnings && j.warnings.length) console.log('warnings:', j.warnings);"
                 ]
               }
@@ -951,7 +1201,112 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": null,\n  \"mfg_year\": {{mfg_year}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\"\n}",
+              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": null,\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": null,\n  \"hp_status\": \"{{hp_status}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "`mfg_month` null: the age counts from 1 July of the mfg year; `registration_number` null: local passing, no Day 1 cut (both as in training). The response says so in `warnings`."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/predict",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "predict"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": null,\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": null,\n  \"hp_status\": \"{{hp_status}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"model\": \"COR15A\",\n  \"quote_date\": \"2026-12-03\",\n  \"bike\": {\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"variant\": \"Standard\",\n    \"variant_id\": \"BW-V136\",\n    \"variant_basis\": \"matched_variant\",\n    \"mfg_year\": 2020,\n    \"mfg_month\": null,\n    \"owner_count\": 1,\n    \"odometer_km_entered\": 18000.0,\n    \"city\": \"Pune\",\n    \"registration_number\": null,\n    \"registration_rto\": null,\n    \"hp_status\": \"cash\"\n  },\n  \"predicted_price\": 132800.0,\n  \"price_band_5k\": {\n    \"low\": 127800.0,\n    \"high\": 137800.0,\n    \"band_inr\": 5000\n  },\n  \"model_range\": {\n    \"low\": 95300.0,\n    \"high\": 185100.0,\n    \"level_pct\": 90,\n    \"age_band\": \"6-9 yrs\"\n  },\n  \"model_ranges\": {\n    \"80\": {\n      \"low\": 104700.0,\n      \"high\": 168400.0,\n      \"level_pct\": 80,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"90\": {\n      \"low\": 95300.0,\n      \"high\": 185100.0,\n      \"level_pct\": 90,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"95\": {\n      \"low\": 87600.0,\n      \"high\": 201300.0,\n      \"level_pct\": 95,\n      \"age_band\": \"6-9 yrs\"\n    }\n  },\n  \"price_steps\": {\n    \"one_owner_price\": 132800.0,\n    \"owner_multiplier\": 1.0,\n    \"model_price\": 132800.0,\n    \"correction_pct\": 0.0,\n    \"corrected_price\": 132800.0,\n    \"day1_cut\": 0.0,\n    \"hp_cut\": 0.0,\n    \"predicted_price\": 132800.0\n  },\n  \"correction\": {\n    \"applied\": false,\n    \"correction_pct\": 0.0,\n    \"amount\": 0.0,\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"location\": \"Pune\",\n    \"age\": 6,\n    \"mfg_year\": 2020,\n    \"keyed_by\": \"age\",\n    \"key\": null,\n    \"file_line\": null,\n    \"file\": \"corrections.csv\"\n  },\n  \"rto\": {\n    \"registration_rto\": null,\n    \"passing\": \"unknown (no registration)\",\n    \"passing_type\": \"unknown\",\n    \"passing_label\": \"No registration (priced as local)\",\n    \"passing_inputs\": {\n      \"pass_other_metro\": 0.0,\n      \"pass_rest_of_state\": 0.0,\n      \"pass_other_state\": 0.0\n    },\n    \"training_bikes_same_city_and_passing\": 0,\n    \"day1_sheet_row\": {\n      \"sheet\": null,\n      \"rule\": \"no Day 1 rule: bike in Pune, unknown (no registration) passing\",\n      \"applied\": false,\n      \"amounts_by_band\": null\n    }\n  },\n  \"day1\": {\n    \"cut\": 0.0,\n    \"cut_before_rule\": 0.0,\n    \"rule\": \"no Day 1 rule: bike in Pune, unknown (no registration) passing\",\n    \"price_band\": \"₹1.1L – ₹1.6L\",\n    \"covered\": false,\n    \"sheet\": null,\n    \"sheet_amount\": 0.0,\n    \"sheet_rule\": \"no Day 1 rule: bike in Pune, unknown (no registration) passing\",\n    \"applies\": \"Inter State rows of Day 1 Logic.xlsx; Inter City rows are learned by the model (sheet amount shown only)\"\n  },\n  \"hp\": {\n    \"status\": \"cash\",\n    \"cut\": 0.0,\n    \"cut_before_rule\": 0.0,\n    \"rule\": \"cash: no cut; financed (hypothecation on the RC): −₹5,000, after the Day 1 cut\"\n  },\n  \"cut_rule\": {\n    \"cuts_dropped\": false,\n    \"why\": null,\n    \"no_cut_below_inr\": 10000.0,\n    \"rule\": \"the Day 1 and HP deductions are not taken when the corrected price is below ₹10,000, or when they would bring the price to ₹0 or below (a Day 1 addition is kept)\"\n  },\n  \"training_reference\": {\n    \"median_price\": 135076.0,\n    \"bikes\": 57,\n    \"matched_on\": \"year + model\"\n  },\n  \"training_bikes_for_model\": 652,\n  \"features\": {\n    \"v_ex_showroom\": 138644.0,\n    \"m_exsh_median\": 193865.0,\n    \"m_exsh_min\": 138644.0,\n    \"m_exsh_max\": 224755.0,\n    \"v_engine_cc\": 346.0,\n    \"v_power_bhp\": 20.0,\n    \"v_mileage_kmpl\": 37.0,\n    \"age_exact\": 6.422997946611909,\n    \"odometer_km\": 18000.0,\n    \"model_years_on_market\": 17,\n    \"years_since_discontinued\": 5.0,\n    \"v_year_start\": 2009,\n    \"make\": \"Royal Enfield\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"m2w_model_id\": \"BW-M78\",\n    \"category\": \"Bike\",\n    \"v_segment\": \"CRUISER\",\n    \"v_status\": \"Discontinued\",\n    \"m_on_sale\": true,\n    \"variant_basis\": \"matched_variant\",\n    \"popularity_class\": \"High\",\n    \"city_mumbai\": 0.0,\n    \"city_pune\": 1.0,\n    \"city_bangalore\": 0.0,\n    \"city_delhi\": 0.0,\n    \"pass_other_metro\": 0.0,\n    \"pass_rest_of_state\": 0.0,\n    \"pass_other_state\": 0.0\n  },\n  \"monotonic_rules_in_model\": {\n    \"odometer_km\": -1,\n    \"m_exsh_median\": 1,\n    \"age_exact\": -1,\n    \"v_ex_showroom\": 1\n  },\n  \"warnings\": [\n    \"Mfg month not given: the age counts from 1 July 2020 (mid-year), as in training for bikes without a Vahan month; give the month for a closer price.\",\n    \"Registration not given: priced as local passing (as in training); no Day 1 cut.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Predict price - variant not known",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('price inside the 90% range', () => {",
+                  "    pm.expect(j.predicted_price).to.be.a('number');",
+                  "    pm.expect(j.predicted_price).to.be.within(j.model_range.low, j.model_range.high);",
+                  "});",
+                  "pm.test('±5k band around the price', () => pm.expect(j.price_band_5k.high - j.price_band_5k.low).to.eql(2 * j.price_band_5k.band_inr));",
+                  "pm.test('price = model price x (1 + correction %) + Day 1 cut + HP cut', () => {",
+                  "    pm.expect(Math.abs(j.price_steps.model_price * (1 + j.correction.correction_pct / 100) - j.price_steps.corrected_price)).to.be.at.most(100);",
+                  "    pm.expect(Math.abs(j.price_steps.corrected_price + j.day1.cut + j.hp.cut - j.predicted_price)).to.be.at.most(100);",
+                  "    if (j.hp.status === 'financed') pm.expect(j.hp.cut_before_rule).to.be.below(0); else pm.expect(j.hp.cut_before_rule).to.eql(0);",
+                  "});",
+                  "pm.test('no-cut rule: all deductions or none, price above ₹0', () => {",
+                  "    pm.expect(j.predicted_price).to.be.above(0);",
+                  "    if (j.cut_rule.cuts_dropped) { pm.expect(j.hp.cut).to.eql(0); pm.expect(j.day1.cut).to.be.at.least(0); }",
+                  "    else { pm.expect(j.hp.cut).to.eql(j.hp.cut_before_rule); pm.expect(j.day1.cut).to.eql(j.day1.cut_before_rule); }",
+                  "    if (j.price_steps.corrected_price < j.cut_rule.no_cut_below_inr) pm.expect(j.predicted_price).to.be.at.least(j.price_steps.corrected_price);",
+                  "});",
+                  "if (j.warnings && j.warnings.length) console.log('warnings:', j.warnings);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/predict",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "predict"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": null,\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"{{hp_status}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -983,7 +1338,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": null,\n  \"mfg_year\": {{mfg_year}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\"\n}",
+                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": null,\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"{{hp_status}}\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1001,7 +1356,537 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"model\": \"Pure MAXFIT + Optuna settings\",\n  \"quote_date\": \"2026-11-04\",\n  \"bike\": {\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"variant\": \"Redditch Edition - Single Disc\",\n    \"variant_id\": \"BW-V4542\",\n    \"variant_basis\": \"model_base_variant\",\n    \"mfg_year\": 2020,\n    \"owner_count\": 1,\n    \"odometer_km_entered\": 18000.0,\n    \"city\": \"Pune\"\n  },\n  \"predicted_price\": 137600.0,\n  \"price_band_5k\": {\n    \"low\": 132600.0,\n    \"high\": 142600.0,\n    \"band_inr\": 5000\n  },\n  \"model_range\": {\n    \"low\": 98700.0,\n    \"high\": 191700.0,\n    \"level_pct\": 90,\n    \"age_band\": \"6-9 yrs\"\n  },\n  \"model_ranges\": {\n    \"80\": {\n      \"low\": 108900.0,\n      \"high\": 173900.0,\n      \"level_pct\": 80,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"90\": {\n      \"low\": 98700.0,\n      \"high\": 191700.0,\n      \"level_pct\": 90,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"95\": {\n      \"low\": 85700.0,\n      \"high\": 220700.0,\n      \"level_pct\": 95,\n      \"age_band\": \"6-9 yrs\"\n    }\n  },\n  \"training_reference\": {\n    \"median_price\": 131080.44444444444,\n    \"bikes\": 56,\n    \"matched_on\": \"year + model\"\n  },\n  \"training_bikes_for_model\": 634,\n  \"features\": {\n    \"v_ex_showroom\": 138644.0,\n    \"m_exsh_median\": 193865.0,\n    \"m_exsh_min\": 138644.0,\n    \"m_exsh_max\": 224755.0,\n    \"v_engine_cc\": 346.0,\n    \"v_power_bhp\": 20.0,\n    \"v_mileage_kmpl\": 37.0,\n    \"vehicle_age\": 6.3333333333332575,\n    \"mfg_year\": 2020.0,\n    \"owner_count\": 1.0,\n    \"odometer_km\": 18000.0,\n    \"model_years_on_market\": 17,\n    \"years_since_discontinued\": 5.0,\n    \"v_year_start\": 2009,\n    \"make\": \"Royal Enfield\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"m2w_model_id\": \"BW-M78\",\n    \"category\": \"Bike\",\n    \"city\": \"Pune\",\n    \"v_segment\": \"CRUISER\",\n    \"v_status\": \"Discontinued\",\n    \"m_on_sale\": true,\n    \"variant_basis\": \"model_base_variant\",\n    \"popularity_class\": \"High\"\n  },\n  \"monotonic_rules_in_model\": {\n    \"mfg_year\": 1,\n    \"owner_count\": -1,\n    \"m_exsh_median\": 1,\n    \"vehicle_age\": -1,\n    \"odometer_km\": -1,\n    \"v_ex_showroom\": 1\n  },\n  \"warnings\": [\n    \"Variant not given: the model's base variant for 2020 is used ('Redditch Edition - Single Disc'), as in training.\"\n  ]\n}"
+              "body": "{\n  \"model\": \"COR15A\",\n  \"quote_date\": \"2026-12-03\",\n  \"bike\": {\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"variant\": \"Redditch Edition - Single Disc\",\n    \"variant_id\": \"BW-V4542\",\n    \"variant_basis\": \"model_base_variant\",\n    \"mfg_year\": 2020,\n    \"mfg_month\": 8,\n    \"owner_count\": 1,\n    \"odometer_km_entered\": 18000.0,\n    \"city\": \"Pune\",\n    \"registration_number\": \"MH12AB1234\",\n    \"registration_rto\": \"MH 12\",\n    \"hp_status\": \"cash\"\n  },\n  \"predicted_price\": 136300.0,\n  \"price_band_5k\": {\n    \"low\": 131300.0,\n    \"high\": 141300.0,\n    \"band_inr\": 5000\n  },\n  \"model_range\": {\n    \"low\": 97800.0,\n    \"high\": 189900.0,\n    \"level_pct\": 90,\n    \"age_band\": \"6-9 yrs\"\n  },\n  \"model_ranges\": {\n    \"80\": {\n      \"low\": 107500.0,\n      \"high\": 172800.0,\n      \"level_pct\": 80,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"90\": {\n      \"low\": 97800.0,\n      \"high\": 189900.0,\n      \"level_pct\": 90,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"95\": {\n      \"low\": 89900.0,\n      \"high\": 206500.0,\n      \"level_pct\": 95,\n      \"age_band\": \"6-9 yrs\"\n    }\n  },\n  \"price_steps\": {\n    \"one_owner_price\": 136300.0,\n    \"owner_multiplier\": 1.0,\n    \"model_price\": 136300.0,\n    \"correction_pct\": 0.0,\n    \"corrected_price\": 136300.0,\n    \"day1_cut\": 0.0,\n    \"hp_cut\": 0.0,\n    \"predicted_price\": 136300.0\n  },\n  \"correction\": {\n    \"applied\": false,\n    \"correction_pct\": 0.0,\n    \"amount\": 0.0,\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"location\": \"Pune\",\n    \"age\": 6,\n    \"mfg_year\": 2020,\n    \"keyed_by\": \"age\",\n    \"key\": null,\n    \"file_line\": null,\n    \"file\": \"corrections.csv\"\n  },\n  \"rto\": {\n    \"registration_rto\": \"MH 12\",\n    \"passing\": \"Pune\",\n    \"passing_type\": \"local\",\n    \"passing_label\": \"Local passing\",\n    \"passing_inputs\": {\n      \"pass_other_metro\": 0.0,\n      \"pass_rest_of_state\": 0.0,\n      \"pass_other_state\": 0.0\n    },\n    \"training_bikes_same_city_and_passing\": 2055,\n    \"day1_sheet_row\": {\n      \"sheet\": \"Inter City\",\n      \"rule\": \"Inter City: bike in Pune, MH 12 passing\",\n      \"applied\": false,\n      \"amounts_by_band\": {\n        \"Up to ₹75k\": 0.0,\n        \"₹75k – ₹1.1L\": 0.0,\n        \"₹1.1L – ₹1.6L\": 0.0,\n        \"₹1.6L – ₹2.5L\": 0.0,\n        \"₹2.5L – ₹5L\": 0.0,\n        \"Above ₹5L\": 0.0\n      }\n    }\n  },\n  \"day1\": {\n    \"cut\": 0.0,\n    \"cut_before_rule\": 0.0,\n    \"rule\": \"local passing (MH 12)\",\n    \"price_band\": \"₹1.1L – ₹1.6L\",\n    \"covered\": true,\n    \"sheet\": \"Inter City\",\n    \"sheet_amount\": 0.0,\n    \"sheet_rule\": \"Inter City: bike in Pune, MH 12 passing\",\n    \"applies\": \"Inter State rows of Day 1 Logic.xlsx; Inter City rows are learned by the model (sheet amount shown only)\"\n  },\n  \"hp\": {\n    \"status\": \"cash\",\n    \"cut\": 0.0,\n    \"cut_before_rule\": 0.0,\n    \"rule\": \"cash: no cut; financed (hypothecation on the RC): −₹5,000, after the Day 1 cut\"\n  },\n  \"cut_rule\": {\n    \"cuts_dropped\": false,\n    \"why\": null,\n    \"no_cut_below_inr\": 10000.0,\n    \"rule\": \"the Day 1 and HP deductions are not taken when the corrected price is below ₹10,000, or when they would bring the price to ₹0 or below (a Day 1 addition is kept)\"\n  },\n  \"training_reference\": {\n    \"median_price\": 135076.0,\n    \"bikes\": 57,\n    \"matched_on\": \"year + model\"\n  },\n  \"training_bikes_for_model\": 652,\n  \"features\": {\n    \"v_ex_showroom\": 138644.0,\n    \"m_exsh_median\": 193865.0,\n    \"m_exsh_min\": 138644.0,\n    \"m_exsh_max\": 224755.0,\n    \"v_engine_cc\": 346.0,\n    \"v_power_bhp\": 20.0,\n    \"v_mileage_kmpl\": 37.0,\n    \"age_exact\": 6.299794661190965,\n    \"odometer_km\": 18000.0,\n    \"model_years_on_market\": 17,\n    \"years_since_discontinued\": 5.0,\n    \"v_year_start\": 2009,\n    \"make\": \"Royal Enfield\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"m2w_model_id\": \"BW-M78\",\n    \"category\": \"Bike\",\n    \"v_segment\": \"CRUISER\",\n    \"v_status\": \"Discontinued\",\n    \"m_on_sale\": true,\n    \"variant_basis\": \"model_base_variant\",\n    \"popularity_class\": \"High\",\n    \"city_mumbai\": 0.0,\n    \"city_pune\": 1.0,\n    \"city_bangalore\": 0.0,\n    \"city_delhi\": 0.0,\n    \"pass_other_metro\": 0.0,\n    \"pass_rest_of_state\": 0.0,\n    \"pass_other_state\": 0.0\n  },\n  \"monotonic_rules_in_model\": {\n    \"odometer_km\": -1,\n    \"m_exsh_median\": 1,\n    \"age_exact\": -1,\n    \"v_ex_showroom\": 1\n  },\n  \"warnings\": [\n    \"Variant not given: the model's base variant for 2020 is used ('Redditch Edition - Single Disc'), as in training.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Predict price - other-state passing (Day 1 Inter State cut)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('price inside the 90% range', () => {",
+                  "    pm.expect(j.predicted_price).to.be.a('number');",
+                  "    pm.expect(j.predicted_price).to.be.within(j.model_range.low, j.model_range.high);",
+                  "});",
+                  "pm.test('±5k band around the price', () => pm.expect(j.price_band_5k.high - j.price_band_5k.low).to.eql(2 * j.price_band_5k.band_inr));",
+                  "pm.test('price = model price x (1 + correction %) + Day 1 cut + HP cut', () => {",
+                  "    pm.expect(Math.abs(j.price_steps.model_price * (1 + j.correction.correction_pct / 100) - j.price_steps.corrected_price)).to.be.at.most(100);",
+                  "    pm.expect(Math.abs(j.price_steps.corrected_price + j.day1.cut + j.hp.cut - j.predicted_price)).to.be.at.most(100);",
+                  "    if (j.hp.status === 'financed') pm.expect(j.hp.cut_before_rule).to.be.below(0); else pm.expect(j.hp.cut_before_rule).to.eql(0);",
+                  "});",
+                  "pm.test('no-cut rule: all deductions or none, price above ₹0', () => {",
+                  "    pm.expect(j.predicted_price).to.be.above(0);",
+                  "    if (j.cut_rule.cuts_dropped) { pm.expect(j.hp.cut).to.eql(0); pm.expect(j.day1.cut).to.be.at.least(0); }",
+                  "    else { pm.expect(j.hp.cut).to.eql(j.hp.cut_before_rule); pm.expect(j.day1.cut).to.eql(j.day1.cut_before_rule); }",
+                  "    if (j.price_steps.corrected_price < j.cut_rule.no_cut_below_inr) pm.expect(j.predicted_price).to.be.at.least(j.price_steps.corrected_price);",
+                  "});",
+                  "if (j.warnings && j.warnings.length) console.log('warnings:', j.warnings);",
+                  "pm.test('Inter State cut taken off', () => { pm.expect(j.day1.sheet).to.eql('Inter State'); pm.expect(j.day1.cut).to.be.below(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/predict",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "predict"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"Bangalore\",\n  \"registration_number\": \"MH02AB1234\",\n  \"hp_status\": \"{{hp_status}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "A Bengaluru bike with a Mumbai registration: the Day 1 Logic.xlsx Inter State amount for the band of the model price is taken off (`day1.cut`, `price_steps`)."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/predict",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "predict"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"Bangalore\",\n  \"registration_number\": \"MH02AB1234\",\n  \"hp_status\": \"{{hp_status}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"model\": \"COR15A\",\n  \"quote_date\": \"2026-12-03\",\n  \"bike\": {\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"variant\": \"Standard\",\n    \"variant_id\": \"BW-V136\",\n    \"variant_basis\": \"matched_variant\",\n    \"mfg_year\": 2020,\n    \"mfg_month\": 8,\n    \"owner_count\": 1,\n    \"odometer_km_entered\": 18000.0,\n    \"city\": \"Bangalore\",\n    \"registration_number\": \"MH02AB1234\",\n    \"registration_rto\": \"MH 2\",\n    \"hp_status\": \"cash\"\n  },\n  \"predicted_price\": 95500.0,\n  \"price_band_5k\": {\n    \"low\": 90500.0,\n    \"high\": 100500.0,\n    \"band_inr\": 5000\n  },\n  \"model_range\": {\n    \"low\": 57200.0,\n    \"high\": 148900.0,\n    \"level_pct\": 90,\n    \"age_band\": \"6-9 yrs\"\n  },\n  \"model_ranges\": {\n    \"80\": {\n      \"low\": 66900.0,\n      \"high\": 131900.0,\n      \"level_pct\": 80,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"90\": {\n      \"low\": 57200.0,\n      \"high\": 148900.0,\n      \"level_pct\": 90,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"95\": {\n      \"low\": 49400.0,\n      \"high\": 165400.0,\n      \"level_pct\": 95,\n      \"age_band\": \"6-9 yrs\"\n    }\n  },\n  \"price_steps\": {\n    \"one_owner_price\": 135500.0,\n    \"owner_multiplier\": 1.0,\n    \"model_price\": 135500.0,\n    \"correction_pct\": 0.0,\n    \"corrected_price\": 135500.0,\n    \"day1_cut\": -40000.0,\n    \"hp_cut\": 0.0,\n    \"predicted_price\": 95500.0\n  },\n  \"correction\": {\n    \"applied\": false,\n    \"correction_pct\": 0.0,\n    \"amount\": 0.0,\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"location\": \"Bangalore\",\n    \"age\": 6,\n    \"mfg_year\": 2020,\n    \"keyed_by\": \"age\",\n    \"key\": null,\n    \"file_line\": null,\n    \"file\": \"corrections.csv\"\n  },\n  \"rto\": {\n    \"registration_rto\": \"MH 2\",\n    \"passing\": \"Mumbai\",\n    \"passing_type\": \"other_state\",\n    \"passing_label\": \"Other state\",\n    \"passing_inputs\": {\n      \"pass_other_metro\": 0.0,\n      \"pass_rest_of_state\": 0.0,\n      \"pass_other_state\": 1.0\n    },\n    \"training_bikes_same_city_and_passing\": 0,\n    \"day1_sheet_row\": {\n      \"sheet\": \"Inter State\",\n      \"rule\": \"Inter State: bike in Bengaluru, Mumbai passing\",\n      \"applied\": true,\n      \"amounts_by_band\": {\n        \"Up to ₹75k\": -20000.0,\n        \"₹75k – ₹1.1L\": -30000.0,\n        \"₹1.1L – ₹1.6L\": -40000.0,\n        \"₹1.6L – ₹2.5L\": -65000.0,\n        \"₹2.5L – ₹5L\": -85000.0,\n        \"Above ₹5L\": -120000.0\n      }\n    }\n  },\n  \"day1\": {\n    \"cut\": -40000.0,\n    \"cut_before_rule\": -40000.0,\n    \"rule\": \"Inter State: bike in Bengaluru, Mumbai passing\",\n    \"price_band\": \"₹1.1L – ₹1.6L\",\n    \"covered\": true,\n    \"sheet\": \"Inter State\",\n    \"sheet_amount\": -40000.0,\n    \"sheet_rule\": \"Inter State: bike in Bengaluru, Mumbai passing\",\n    \"applies\": \"Inter State rows of Day 1 Logic.xlsx; Inter City rows are learned by the model (sheet amount shown only)\"\n  },\n  \"hp\": {\n    \"status\": \"cash\",\n    \"cut\": 0.0,\n    \"cut_before_rule\": 0.0,\n    \"rule\": \"cash: no cut; financed (hypothecation on the RC): −₹5,000, after the Day 1 cut\"\n  },\n  \"cut_rule\": {\n    \"cuts_dropped\": false,\n    \"why\": null,\n    \"no_cut_below_inr\": 10000.0,\n    \"rule\": \"the Day 1 and HP deductions are not taken when the corrected price is below ₹10,000, or when they would bring the price to ₹0 or below (a Day 1 addition is kept)\"\n  },\n  \"training_reference\": {\n    \"median_price\": 135076.0,\n    \"bikes\": 57,\n    \"matched_on\": \"year + model\"\n  },\n  \"training_bikes_for_model\": 652,\n  \"features\": {\n    \"v_ex_showroom\": 138644.0,\n    \"m_exsh_median\": 193865.0,\n    \"m_exsh_min\": 138644.0,\n    \"m_exsh_max\": 224755.0,\n    \"v_engine_cc\": 346.0,\n    \"v_power_bhp\": 20.0,\n    \"v_mileage_kmpl\": 37.0,\n    \"age_exact\": 6.299794661190965,\n    \"odometer_km\": 18000.0,\n    \"model_years_on_market\": 17,\n    \"years_since_discontinued\": 5.0,\n    \"v_year_start\": 2009,\n    \"make\": \"Royal Enfield\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"m2w_model_id\": \"BW-M78\",\n    \"category\": \"Bike\",\n    \"v_segment\": \"CRUISER\",\n    \"v_status\": \"Discontinued\",\n    \"m_on_sale\": true,\n    \"variant_basis\": \"matched_variant\",\n    \"popularity_class\": \"High\",\n    \"city_mumbai\": 0.0,\n    \"city_pune\": 0.0,\n    \"city_bangalore\": 1.0,\n    \"city_delhi\": 0.0,\n    \"pass_other_metro\": 0.0,\n    \"pass_rest_of_state\": 0.0,\n    \"pass_other_state\": 1.0\n  },\n  \"monotonic_rules_in_model\": {\n    \"odometer_km\": -1,\n    \"m_exsh_median\": 1,\n    \"age_exact\": -1,\n    \"v_ex_showroom\": 1\n  },\n  \"warnings\": [\n    \"Day 1 Inter State rule: cut −₹40,000 (bike in Bengaluru, Mumbai passing MH 2, band ₹1.1L – ₹1.6L of the model price ₹135,533). Few training bikes have other-state passing (0 in Bangalore), so the sheet amount sets this adjustment.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Predict price - Inter City passing (learned, no sheet cut)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('price inside the 90% range', () => {",
+                  "    pm.expect(j.predicted_price).to.be.a('number');",
+                  "    pm.expect(j.predicted_price).to.be.within(j.model_range.low, j.model_range.high);",
+                  "});",
+                  "pm.test('±5k band around the price', () => pm.expect(j.price_band_5k.high - j.price_band_5k.low).to.eql(2 * j.price_band_5k.band_inr));",
+                  "pm.test('price = model price x (1 + correction %) + Day 1 cut + HP cut', () => {",
+                  "    pm.expect(Math.abs(j.price_steps.model_price * (1 + j.correction.correction_pct / 100) - j.price_steps.corrected_price)).to.be.at.most(100);",
+                  "    pm.expect(Math.abs(j.price_steps.corrected_price + j.day1.cut + j.hp.cut - j.predicted_price)).to.be.at.most(100);",
+                  "    if (j.hp.status === 'financed') pm.expect(j.hp.cut_before_rule).to.be.below(0); else pm.expect(j.hp.cut_before_rule).to.eql(0);",
+                  "});",
+                  "pm.test('no-cut rule: all deductions or none, price above ₹0', () => {",
+                  "    pm.expect(j.predicted_price).to.be.above(0);",
+                  "    if (j.cut_rule.cuts_dropped) { pm.expect(j.hp.cut).to.eql(0); pm.expect(j.day1.cut).to.be.at.least(0); }",
+                  "    else { pm.expect(j.hp.cut).to.eql(j.hp.cut_before_rule); pm.expect(j.day1.cut).to.eql(j.day1.cut_before_rule); }",
+                  "    if (j.price_steps.corrected_price < j.cut_rule.no_cut_below_inr) pm.expect(j.predicted_price).to.be.at.least(j.price_steps.corrected_price);",
+                  "});",
+                  "if (j.warnings && j.warnings.length) console.log('warnings:', j.warnings);",
+                  "pm.test('Inter City amount shown, not taken off', () => { pm.expect(j.day1.sheet).to.eql('Inter City'); pm.expect(j.day1.cut).to.eql(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/predict",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "predict"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"MH04AB1234\",\n  \"hp_status\": \"{{hp_status}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "A Pune bike with a Mumbai registration: the model's passing inputs price it (learned from past purchases); the sheet's Inter City amount is returned as `day1.sheet_amount` but not taken off."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/predict",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "predict"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"MH04AB1234\",\n  \"hp_status\": \"{{hp_status}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"model\": \"COR15A\",\n  \"quote_date\": \"2026-12-03\",\n  \"bike\": {\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"variant\": \"Standard\",\n    \"variant_id\": \"BW-V136\",\n    \"variant_basis\": \"matched_variant\",\n    \"mfg_year\": 2020,\n    \"mfg_month\": 8,\n    \"owner_count\": 1,\n    \"odometer_km_entered\": 18000.0,\n    \"city\": \"Pune\",\n    \"registration_number\": \"MH04AB1234\",\n    \"registration_rto\": \"MH 4\",\n    \"hp_status\": \"cash\"\n  },\n  \"predicted_price\": 127200.0,\n  \"price_band_5k\": {\n    \"low\": 122200.0,\n    \"high\": 132200.0,\n    \"band_inr\": 5000\n  },\n  \"model_range\": {\n    \"low\": 91300.0,\n    \"high\": 177300.0,\n    \"level_pct\": 90,\n    \"age_band\": \"6-9 yrs\"\n  },\n  \"model_ranges\": {\n    \"80\": {\n      \"low\": 100300.0,\n      \"high\": 161300.0,\n      \"level_pct\": 80,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"90\": {\n      \"low\": 91300.0,\n      \"high\": 177300.0,\n      \"level_pct\": 90,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"95\": {\n      \"low\": 84000.0,\n      \"high\": 192800.0,\n      \"level_pct\": 95,\n      \"age_band\": \"6-9 yrs\"\n    }\n  },\n  \"price_steps\": {\n    \"one_owner_price\": 127200.0,\n    \"owner_multiplier\": 1.0,\n    \"model_price\": 127200.0,\n    \"correction_pct\": 0.0,\n    \"corrected_price\": 127200.0,\n    \"day1_cut\": 0.0,\n    \"hp_cut\": 0.0,\n    \"predicted_price\": 127200.0\n  },\n  \"correction\": {\n    \"applied\": false,\n    \"correction_pct\": 0.0,\n    \"amount\": 0.0,\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"location\": \"Pune\",\n    \"age\": 6,\n    \"mfg_year\": 2020,\n    \"keyed_by\": \"age\",\n    \"key\": null,\n    \"file_line\": null,\n    \"file\": \"corrections.csv\"\n  },\n  \"rto\": {\n    \"registration_rto\": \"MH 4\",\n    \"passing\": \"Mumbai\",\n    \"passing_type\": \"other_metro\",\n    \"passing_label\": \"Other big city, same state (Mumbai <-> Pune)\",\n    \"passing_inputs\": {\n      \"pass_other_metro\": 1.0,\n      \"pass_rest_of_state\": 0.0,\n      \"pass_other_state\": 0.0\n    },\n    \"training_bikes_same_city_and_passing\": 76,\n    \"day1_sheet_row\": {\n      \"sheet\": \"Inter City\",\n      \"rule\": \"Inter City: bike in Pune, MH 4 passing\",\n      \"applied\": false,\n      \"amounts_by_band\": {\n        \"Up to ₹75k\": -10000.0,\n        \"₹75k – ₹1.1L\": -20000.0,\n        \"₹1.1L – ₹1.6L\": -25000.0,\n        \"₹1.6L – ₹2.5L\": -30000.0,\n        \"₹2.5L – ₹5L\": -35000.0,\n        \"Above ₹5L\": -60000.0\n      }\n    }\n  },\n  \"day1\": {\n    \"cut\": 0.0,\n    \"cut_before_rule\": 0.0,\n    \"rule\": \"Inter City (learned by the model, no sheet cut): bike in Pune, MH 4 passing\",\n    \"price_band\": \"₹1.1L – ₹1.6L\",\n    \"covered\": true,\n    \"sheet\": \"Inter City\",\n    \"sheet_amount\": -25000.0,\n    \"sheet_rule\": \"Inter City: bike in Pune, MH 4 passing\",\n    \"applies\": \"Inter State rows of Day 1 Logic.xlsx; Inter City rows are learned by the model (sheet amount shown only)\"\n  },\n  \"hp\": {\n    \"status\": \"cash\",\n    \"cut\": 0.0,\n    \"cut_before_rule\": 0.0,\n    \"rule\": \"cash: no cut; financed (hypothecation on the RC): −₹5,000, after the Day 1 cut\"\n  },\n  \"cut_rule\": {\n    \"cuts_dropped\": false,\n    \"why\": null,\n    \"no_cut_below_inr\": 10000.0,\n    \"rule\": \"the Day 1 and HP deductions are not taken when the corrected price is below ₹10,000, or when they would bring the price to ₹0 or below (a Day 1 addition is kept)\"\n  },\n  \"training_reference\": {\n    \"median_price\": 135076.0,\n    \"bikes\": 57,\n    \"matched_on\": \"year + model\"\n  },\n  \"training_bikes_for_model\": 652,\n  \"features\": {\n    \"v_ex_showroom\": 138644.0,\n    \"m_exsh_median\": 193865.0,\n    \"m_exsh_min\": 138644.0,\n    \"m_exsh_max\": 224755.0,\n    \"v_engine_cc\": 346.0,\n    \"v_power_bhp\": 20.0,\n    \"v_mileage_kmpl\": 37.0,\n    \"age_exact\": 6.299794661190965,\n    \"odometer_km\": 18000.0,\n    \"model_years_on_market\": 17,\n    \"years_since_discontinued\": 5.0,\n    \"v_year_start\": 2009,\n    \"make\": \"Royal Enfield\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"m2w_model_id\": \"BW-M78\",\n    \"category\": \"Bike\",\n    \"v_segment\": \"CRUISER\",\n    \"v_status\": \"Discontinued\",\n    \"m_on_sale\": true,\n    \"variant_basis\": \"matched_variant\",\n    \"popularity_class\": \"High\",\n    \"city_mumbai\": 0.0,\n    \"city_pune\": 1.0,\n    \"city_bangalore\": 0.0,\n    \"city_delhi\": 0.0,\n    \"pass_other_metro\": 1.0,\n    \"pass_rest_of_state\": 0.0,\n    \"pass_other_state\": 0.0\n  },\n  \"monotonic_rules_in_model\": {\n    \"odometer_km\": -1,\n    \"m_exsh_median\": 1,\n    \"age_exact\": -1,\n    \"v_ex_showroom\": 1\n  },\n  \"warnings\": [\n    \"Inter City passing (Mumbai, MH 4) for a bike in Pune: the model's passing inputs price it, learned from 76 past purchases; the Day 1 sheet's Inter City amount (−₹25,000) is not taken off (day1.sheet_amount).\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Predict price - financed (HP −₹5,000)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('price inside the 90% range', () => {",
+                  "    pm.expect(j.predicted_price).to.be.a('number');",
+                  "    pm.expect(j.predicted_price).to.be.within(j.model_range.low, j.model_range.high);",
+                  "});",
+                  "pm.test('±5k band around the price', () => pm.expect(j.price_band_5k.high - j.price_band_5k.low).to.eql(2 * j.price_band_5k.band_inr));",
+                  "pm.test('price = model price x (1 + correction %) + Day 1 cut + HP cut', () => {",
+                  "    pm.expect(Math.abs(j.price_steps.model_price * (1 + j.correction.correction_pct / 100) - j.price_steps.corrected_price)).to.be.at.most(100);",
+                  "    pm.expect(Math.abs(j.price_steps.corrected_price + j.day1.cut + j.hp.cut - j.predicted_price)).to.be.at.most(100);",
+                  "    if (j.hp.status === 'financed') pm.expect(j.hp.cut_before_rule).to.be.below(0); else pm.expect(j.hp.cut_before_rule).to.eql(0);",
+                  "});",
+                  "pm.test('no-cut rule: all deductions or none, price above ₹0', () => {",
+                  "    pm.expect(j.predicted_price).to.be.above(0);",
+                  "    if (j.cut_rule.cuts_dropped) { pm.expect(j.hp.cut).to.eql(0); pm.expect(j.day1.cut).to.be.at.least(0); }",
+                  "    else { pm.expect(j.hp.cut).to.eql(j.hp.cut_before_rule); pm.expect(j.day1.cut).to.eql(j.day1.cut_before_rule); }",
+                  "    if (j.price_steps.corrected_price < j.cut_rule.no_cut_below_inr) pm.expect(j.predicted_price).to.be.at.least(j.price_steps.corrected_price);",
+                  "});",
+                  "if (j.warnings && j.warnings.length) console.log('warnings:', j.warnings);",
+                  "pm.test('HP cut taken off', () => { pm.expect(j.hp.status).to.eql('financed'); pm.expect(j.hp.cut).to.eql(-5000); pm.expect(j.price_steps.hp_cut).to.eql(-5000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/predict",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "predict"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"financed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "`hp_status` `financed`: the bike was bought on a loan (hypothecation / HP on the RC). ₹5,000 comes off the price, the ±5k band and the ranges, after the Day 1 cut (the Day 1 band is still picked from the corrected price). `cash` (default) = no cut."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/predict",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "predict"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"financed\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"model\": \"COR15A\",\n  \"quote_date\": \"2026-12-03\",\n  \"bike\": {\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"variant\": \"Standard\",\n    \"variant_id\": \"BW-V136\",\n    \"variant_basis\": \"matched_variant\",\n    \"mfg_year\": 2020,\n    \"mfg_month\": 8,\n    \"owner_count\": 1,\n    \"odometer_km_entered\": 18000.0,\n    \"city\": \"Pune\",\n    \"registration_number\": \"MH12AB1234\",\n    \"registration_rto\": \"MH 12\",\n    \"hp_status\": \"financed\"\n  },\n  \"predicted_price\": 127800.0,\n  \"price_band_5k\": {\n    \"low\": 122800.0,\n    \"high\": 132800.0,\n    \"band_inr\": 5000\n  },\n  \"model_range\": {\n    \"low\": 90300.0,\n    \"high\": 180100.0,\n    \"level_pct\": 90,\n    \"age_band\": \"6-9 yrs\"\n  },\n  \"model_ranges\": {\n    \"80\": {\n      \"low\": 99700.0,\n      \"high\": 163400.0,\n      \"level_pct\": 80,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"90\": {\n      \"low\": 90300.0,\n      \"high\": 180100.0,\n      \"level_pct\": 90,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"95\": {\n      \"low\": 82700.0,\n      \"high\": 196300.0,\n      \"level_pct\": 95,\n      \"age_band\": \"6-9 yrs\"\n    }\n  },\n  \"price_steps\": {\n    \"one_owner_price\": 132800.0,\n    \"owner_multiplier\": 1.0,\n    \"model_price\": 132800.0,\n    \"correction_pct\": 0.0,\n    \"corrected_price\": 132800.0,\n    \"day1_cut\": 0.0,\n    \"hp_cut\": -5000.0,\n    \"predicted_price\": 127800.0\n  },\n  \"correction\": {\n    \"applied\": false,\n    \"correction_pct\": 0.0,\n    \"amount\": 0.0,\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"location\": \"Pune\",\n    \"age\": 6,\n    \"mfg_year\": 2020,\n    \"keyed_by\": \"age\",\n    \"key\": null,\n    \"file_line\": null,\n    \"file\": \"corrections.csv\"\n  },\n  \"rto\": {\n    \"registration_rto\": \"MH 12\",\n    \"passing\": \"Pune\",\n    \"passing_type\": \"local\",\n    \"passing_label\": \"Local passing\",\n    \"passing_inputs\": {\n      \"pass_other_metro\": 0.0,\n      \"pass_rest_of_state\": 0.0,\n      \"pass_other_state\": 0.0\n    },\n    \"training_bikes_same_city_and_passing\": 2055,\n    \"day1_sheet_row\": {\n      \"sheet\": \"Inter City\",\n      \"rule\": \"Inter City: bike in Pune, MH 12 passing\",\n      \"applied\": false,\n      \"amounts_by_band\": {\n        \"Up to ₹75k\": 0.0,\n        \"₹75k – ₹1.1L\": 0.0,\n        \"₹1.1L – ₹1.6L\": 0.0,\n        \"₹1.6L – ₹2.5L\": 0.0,\n        \"₹2.5L – ₹5L\": 0.0,\n        \"Above ₹5L\": 0.0\n      }\n    }\n  },\n  \"day1\": {\n    \"cut\": 0.0,\n    \"cut_before_rule\": 0.0,\n    \"rule\": \"local passing (MH 12)\",\n    \"price_band\": \"₹1.1L – ₹1.6L\",\n    \"covered\": true,\n    \"sheet\": \"Inter City\",\n    \"sheet_amount\": 0.0,\n    \"sheet_rule\": \"Inter City: bike in Pune, MH 12 passing\",\n    \"applies\": \"Inter State rows of Day 1 Logic.xlsx; Inter City rows are learned by the model (sheet amount shown only)\"\n  },\n  \"hp\": {\n    \"status\": \"financed\",\n    \"cut\": -5000.0,\n    \"cut_before_rule\": -5000.0,\n    \"rule\": \"cash: no cut; financed (hypothecation on the RC): −₹5,000, after the Day 1 cut\"\n  },\n  \"cut_rule\": {\n    \"cuts_dropped\": false,\n    \"why\": null,\n    \"no_cut_below_inr\": 10000.0,\n    \"rule\": \"the Day 1 and HP deductions are not taken when the corrected price is below ₹10,000, or when they would bring the price to ₹0 or below (a Day 1 addition is kept)\"\n  },\n  \"training_reference\": {\n    \"median_price\": 135076.0,\n    \"bikes\": 57,\n    \"matched_on\": \"year + model\"\n  },\n  \"training_bikes_for_model\": 652,\n  \"features\": {\n    \"v_ex_showroom\": 138644.0,\n    \"m_exsh_median\": 193865.0,\n    \"m_exsh_min\": 138644.0,\n    \"m_exsh_max\": 224755.0,\n    \"v_engine_cc\": 346.0,\n    \"v_power_bhp\": 20.0,\n    \"v_mileage_kmpl\": 37.0,\n    \"age_exact\": 6.299794661190965,\n    \"odometer_km\": 18000.0,\n    \"model_years_on_market\": 17,\n    \"years_since_discontinued\": 5.0,\n    \"v_year_start\": 2009,\n    \"make\": \"Royal Enfield\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"m2w_model_id\": \"BW-M78\",\n    \"category\": \"Bike\",\n    \"v_segment\": \"CRUISER\",\n    \"v_status\": \"Discontinued\",\n    \"m_on_sale\": true,\n    \"variant_basis\": \"matched_variant\",\n    \"popularity_class\": \"High\",\n    \"city_mumbai\": 0.0,\n    \"city_pune\": 1.0,\n    \"city_bangalore\": 0.0,\n    \"city_delhi\": 0.0,\n    \"pass_other_metro\": 0.0,\n    \"pass_rest_of_state\": 0.0,\n    \"pass_other_state\": 0.0\n  },\n  \"monotonic_rules_in_model\": {\n    \"odometer_km\": -1,\n    \"m_exsh_median\": 1,\n    \"age_exact\": -1,\n    \"v_ex_showroom\": 1\n  },\n  \"warnings\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "Predict price - no-cut rule, price below ₹10,000",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('price inside the 90% range', () => {",
+                  "    pm.expect(j.predicted_price).to.be.a('number');",
+                  "    pm.expect(j.predicted_price).to.be.within(j.model_range.low, j.model_range.high);",
+                  "});",
+                  "pm.test('±5k band around the price', () => pm.expect(j.price_band_5k.high - j.price_band_5k.low).to.eql(2 * j.price_band_5k.band_inr));",
+                  "pm.test('price = model price x (1 + correction %) + Day 1 cut + HP cut', () => {",
+                  "    pm.expect(Math.abs(j.price_steps.model_price * (1 + j.correction.correction_pct / 100) - j.price_steps.corrected_price)).to.be.at.most(100);",
+                  "    pm.expect(Math.abs(j.price_steps.corrected_price + j.day1.cut + j.hp.cut - j.predicted_price)).to.be.at.most(100);",
+                  "    if (j.hp.status === 'financed') pm.expect(j.hp.cut_before_rule).to.be.below(0); else pm.expect(j.hp.cut_before_rule).to.eql(0);",
+                  "});",
+                  "pm.test('no-cut rule: all deductions or none, price above ₹0', () => {",
+                  "    pm.expect(j.predicted_price).to.be.above(0);",
+                  "    if (j.cut_rule.cuts_dropped) { pm.expect(j.hp.cut).to.eql(0); pm.expect(j.day1.cut).to.be.at.least(0); }",
+                  "    else { pm.expect(j.hp.cut).to.eql(j.hp.cut_before_rule); pm.expect(j.day1.cut).to.eql(j.day1.cut_before_rule); }",
+                  "    if (j.price_steps.corrected_price < j.cut_rule.no_cut_below_inr) pm.expect(j.predicted_price).to.be.at.least(j.price_steps.corrected_price);",
+                  "});",
+                  "if (j.warnings && j.warnings.length) console.log('warnings:', j.warnings);",
+                  "pm.test('no cut below ₹10,000', () => { pm.expect(j.cut_rule.why).to.eql('below_min_price'); pm.expect(j.day1.cut_before_rule).to.be.below(0); pm.expect(j.day1.cut).to.eql(0); pm.expect(j.hp.cut).to.eql(0); pm.expect(j.predicted_price).to.eql(j.price_steps.corrected_price); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/predict",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "predict"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"make\": \"Hero\",\n  \"model_key\": \"hero|splendor plus\",\n  \"variant_id\": null,\n  \"mfg_year\": 2008,\n  \"mfg_month\": null,\n  \"owner_count\": 4,\n  \"odometer_km\": 80000,\n  \"city\": \"Pune\",\n  \"registration_number\": \"KA01AB1234\",\n  \"hp_status\": \"financed\",\n  \"quote_date\": \"2026-12-03\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "No-cut rule: a 2008 Splendor Plus, 4 owners, in Pune with Bengaluru passing, financed. Its corrected price is below ₹10,000, so neither the Day 1 Inter State cut nor the HP cut is taken (`cut_rule.why` = `below_min_price`; the sheet's cut is in `day1.cut_before_rule`)."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/predict",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "predict"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"make\": \"Hero\",\n  \"model_key\": \"hero|splendor plus\",\n  \"variant_id\": null,\n  \"mfg_year\": 2008,\n  \"mfg_month\": null,\n  \"owner_count\": 4,\n  \"odometer_km\": 80000,\n  \"city\": \"Pune\",\n  \"registration_number\": \"KA01AB1234\",\n  \"hp_status\": \"financed\",\n  \"quote_date\": \"2026-12-03\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"model\": \"COR15A\",\n  \"quote_date\": \"2026-12-03\",\n  \"bike\": {\n    \"make\": \"Hero\",\n    \"model\": \"Splendor Plus\",\n    \"model_key\": \"hero|splendor plus\",\n    \"variant\": \"LTD EDITION\",\n    \"variant_id\": \"IBB214030010\",\n    \"variant_basis\": \"model_base_variant\",\n    \"mfg_year\": 2008,\n    \"mfg_month\": null,\n    \"owner_count\": 4,\n    \"odometer_km_entered\": 80000.0,\n    \"city\": \"Pune\",\n    \"registration_number\": \"KA01AB1234\",\n    \"registration_rto\": \"KA 1\",\n    \"hp_status\": \"financed\"\n  },\n  \"predicted_price\": 8600.0,\n  \"price_band_5k\": {\n    \"low\": 3600.0,\n    \"high\": 13600.0,\n    \"band_inr\": 5000\n  },\n  \"model_range\": {\n    \"low\": 6100.0,\n    \"high\": 12200.0,\n    \"level_pct\": 90,\n    \"age_band\": \"9+ yrs\"\n  },\n  \"model_ranges\": {\n    \"80\": {\n      \"low\": 6700.0,\n      \"high\": 11100.0,\n      \"level_pct\": 80,\n      \"age_band\": \"9+ yrs\"\n    },\n    \"90\": {\n      \"low\": 6100.0,\n      \"high\": 12200.0,\n      \"level_pct\": 90,\n      \"age_band\": \"9+ yrs\"\n    },\n    \"95\": {\n      \"low\": 5700.0,\n      \"high\": 13100.0,\n      \"level_pct\": 95,\n      \"age_band\": \"9+ yrs\"\n    }\n  },\n  \"price_steps\": {\n    \"one_owner_price\": 14000.0,\n    \"owner_multiplier\": 0.614125,\n    \"model_price\": 8600.0,\n    \"correction_pct\": 0.0,\n    \"corrected_price\": 8600.0,\n    \"day1_cut\": 0.0,\n    \"hp_cut\": 0.0,\n    \"predicted_price\": 8600.0\n  },\n  \"correction\": {\n    \"applied\": false,\n    \"correction_pct\": 0.0,\n    \"amount\": 0.0,\n    \"make\": \"Hero\",\n    \"model\": \"Splendor Plus\",\n    \"location\": \"Pune\",\n    \"age\": 18,\n    \"mfg_year\": 2008,\n    \"keyed_by\": \"age\",\n    \"key\": null,\n    \"file_line\": null,\n    \"file\": \"corrections.csv\"\n  },\n  \"rto\": {\n    \"registration_rto\": \"KA 1\",\n    \"passing\": \"Bengaluru\",\n    \"passing_type\": \"other_state\",\n    \"passing_label\": \"Other state\",\n    \"passing_inputs\": {\n      \"pass_other_metro\": 0.0,\n      \"pass_rest_of_state\": 0.0,\n      \"pass_other_state\": 1.0\n    },\n    \"training_bikes_same_city_and_passing\": 2,\n    \"day1_sheet_row\": {\n      \"sheet\": \"Inter State\",\n      \"rule\": \"Inter State: bike in Pune, Bengaluru passing\",\n      \"applied\": true,\n      \"amounts_by_band\": {\n        \"Up to ₹75k\": -10000.0,\n        \"₹75k – ₹1.1L\": -20000.0,\n        \"₹1.1L – ₹1.6L\": -30000.0,\n        \"₹1.6L – ₹2.5L\": -50000.0,\n        \"₹2.5L – ₹5L\": -70000.0,\n        \"Above ₹5L\": -100000.0\n      }\n    }\n  },\n  \"day1\": {\n    \"cut\": 0.0,\n    \"cut_before_rule\": -10000.0,\n    \"rule\": \"Inter State: bike in Pune, Bengaluru passing\",\n    \"price_band\": \"Up to ₹75k\",\n    \"covered\": true,\n    \"sheet\": \"Inter State\",\n    \"sheet_amount\": -10000.0,\n    \"sheet_rule\": \"Inter State: bike in Pune, Bengaluru passing\",\n    \"applies\": \"Inter State rows of Day 1 Logic.xlsx; Inter City rows are learned by the model (sheet amount shown only)\"\n  },\n  \"hp\": {\n    \"status\": \"financed\",\n    \"cut\": 0.0,\n    \"cut_before_rule\": -5000.0,\n    \"rule\": \"cash: no cut; financed (hypothecation on the RC): −₹5,000, after the Day 1 cut\"\n  },\n  \"cut_rule\": {\n    \"cuts_dropped\": true,\n    \"why\": \"below_min_price\",\n    \"no_cut_below_inr\": 10000.0,\n    \"rule\": \"the Day 1 and HP deductions are not taken when the corrected price is below ₹10,000, or when they would bring the price to ₹0 or below (a Day 1 addition is kept)\"\n  },\n  \"training_reference\": {\n    \"median_price\": null,\n    \"bikes\": 0,\n    \"matched_on\": \"no similar training bikes\"\n  },\n  \"training_bikes_for_model\": 68,\n  \"features\": {\n    \"v_ex_showroom\": 41250.0,\n    \"m_exsh_median\": 78190.0,\n    \"m_exsh_min\": 41250.0,\n    \"m_exsh_max\": 86051.0,\n    \"v_engine_cc\": 97.0,\n    \"v_power_bhp\": 8.0,\n    \"v_mileage_kmpl\": 81.0,\n    \"age_exact\": 18.42299794661191,\n    \"odometer_km\": 80000.0,\n    \"model_years_on_market\": 23,\n    \"years_since_discontinued\": 8.0,\n    \"v_year_start\": 2007,\n    \"make\": \"Hero\",\n    \"model_key\": \"hero|splendor plus\",\n    \"m2w_model_id\": \"IBB214030\",\n    \"category\": \"Bike\",\n    \"v_segment\": \"STREET\",\n    \"v_status\": \"Discontinued\",\n    \"m_on_sale\": true,\n    \"variant_basis\": \"model_base_variant\",\n    \"popularity_class\": \"High\",\n    \"city_mumbai\": 0.0,\n    \"city_pune\": 1.0,\n    \"city_bangalore\": 0.0,\n    \"city_delhi\": 0.0,\n    \"pass_other_metro\": 0.0,\n    \"pass_rest_of_state\": 0.0,\n    \"pass_other_state\": 1.0\n  },\n  \"monotonic_rules_in_model\": {\n    \"odometer_km\": -1,\n    \"m_exsh_median\": 1,\n    \"age_exact\": -1,\n    \"v_ex_showroom\": 1\n  },\n  \"warnings\": [\n    \"Variant not given: the model's base variant for 2008 is used ('LTD EDITION'), as in training.\",\n    \"Mfg month not given: the age counts from 1 July 2008 (mid-year), as in training for bikes without a Vahan month; give the month for a closer price.\",\n    \"Day 1 Inter State rule: −₹10,000 in the sheet, not taken off (no-cut rule) (bike in Pune, Bengaluru passing KA 1, band Up to ₹75k of the model price ₹8,628). Few training bikes have other-state passing (2 in Pune), so the sheet amount sets this adjustment.\",\n    \"No cuts taken (no-cut rule): the model price ₹8,600 is below ₹10,000, so Day 1 −₹10,000 and HP −₹5,000 are not taken off.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Predict price - no-cut rule, cuts would reach ₹0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('price inside the 90% range', () => {",
+                  "    pm.expect(j.predicted_price).to.be.a('number');",
+                  "    pm.expect(j.predicted_price).to.be.within(j.model_range.low, j.model_range.high);",
+                  "});",
+                  "pm.test('±5k band around the price', () => pm.expect(j.price_band_5k.high - j.price_band_5k.low).to.eql(2 * j.price_band_5k.band_inr));",
+                  "pm.test('price = model price x (1 + correction %) + Day 1 cut + HP cut', () => {",
+                  "    pm.expect(Math.abs(j.price_steps.model_price * (1 + j.correction.correction_pct / 100) - j.price_steps.corrected_price)).to.be.at.most(100);",
+                  "    pm.expect(Math.abs(j.price_steps.corrected_price + j.day1.cut + j.hp.cut - j.predicted_price)).to.be.at.most(100);",
+                  "    if (j.hp.status === 'financed') pm.expect(j.hp.cut_before_rule).to.be.below(0); else pm.expect(j.hp.cut_before_rule).to.eql(0);",
+                  "});",
+                  "pm.test('no-cut rule: all deductions or none, price above ₹0', () => {",
+                  "    pm.expect(j.predicted_price).to.be.above(0);",
+                  "    if (j.cut_rule.cuts_dropped) { pm.expect(j.hp.cut).to.eql(0); pm.expect(j.day1.cut).to.be.at.least(0); }",
+                  "    else { pm.expect(j.hp.cut).to.eql(j.hp.cut_before_rule); pm.expect(j.day1.cut).to.eql(j.day1.cut_before_rule); }",
+                  "    if (j.price_steps.corrected_price < j.cut_rule.no_cut_below_inr) pm.expect(j.predicted_price).to.be.at.least(j.price_steps.corrected_price);",
+                  "});",
+                  "if (j.warnings && j.warnings.length) console.log('warnings:', j.warnings);",
+                  "pm.test('no cut when the cuts would reach ₹0', () => { pm.expect(j.cut_rule.why).to.eql('zero_or_below'); pm.expect(j.price_steps.corrected_price + j.day1.cut_before_rule + j.hp.cut_before_rule).to.be.at.most(0); pm.expect(j.predicted_price).to.eql(j.price_steps.corrected_price); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/predict",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "predict"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"make\": \"Honda\",\n  \"model_key\": \"honda|activa 3g\",\n  \"variant_id\": null,\n  \"mfg_year\": 2014,\n  \"mfg_month\": null,\n  \"owner_count\": 3,\n  \"odometer_km\": 30000,\n  \"city\": \"Pune\",\n  \"registration_number\": \"KA01AB1234\",\n  \"hp_status\": \"financed\",\n  \"quote_date\": \"2026-12-03\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "No-cut rule: a 2014 Activa 3G, 3 owners, in Pune with Bengaluru passing, financed. Day 1 −₹10,000 + HP −₹5,000 would bring its price to ₹0 or below, so neither is taken (`cut_rule.why` = `zero_or_below`)."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/predict",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "predict"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"make\": \"Honda\",\n  \"model_key\": \"honda|activa 3g\",\n  \"variant_id\": null,\n  \"mfg_year\": 2014,\n  \"mfg_month\": null,\n  \"owner_count\": 3,\n  \"odometer_km\": 30000,\n  \"city\": \"Pune\",\n  \"registration_number\": \"KA01AB1234\",\n  \"hp_status\": \"financed\",\n  \"quote_date\": \"2026-12-03\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"model\": \"COR15A\",\n  \"quote_date\": \"2026-12-03\",\n  \"bike\": {\n    \"make\": \"Honda\",\n    \"model\": \"Activa 3G\",\n    \"model_key\": \"honda|activa 3g\",\n    \"variant\": \"Standard (BS III)\",\n    \"variant_id\": \"BW-V806\",\n    \"variant_basis\": \"model_base_variant\",\n    \"mfg_year\": 2014,\n    \"mfg_month\": null,\n    \"owner_count\": 3,\n    \"odometer_km_entered\": 30000.0,\n    \"city\": \"Pune\",\n    \"registration_number\": \"KA01AB1234\",\n    \"registration_rto\": \"KA 1\",\n    \"hp_status\": \"financed\"\n  },\n  \"predicted_price\": 11800.0,\n  \"price_band_5k\": {\n    \"low\": 6800.0,\n    \"high\": 16800.0,\n    \"band_inr\": 5000\n  },\n  \"model_range\": {\n    \"low\": 8300.0,\n    \"high\": 16700.0,\n    \"level_pct\": 90,\n    \"age_band\": \"9+ yrs\"\n  },\n  \"model_ranges\": {\n    \"80\": {\n      \"low\": 9100.0,\n      \"high\": 15200.0,\n      \"level_pct\": 80,\n      \"age_band\": \"9+ yrs\"\n    },\n    \"90\": {\n      \"low\": 8300.0,\n      \"high\": 16700.0,\n      \"level_pct\": 90,\n      \"age_band\": \"9+ yrs\"\n    },\n    \"95\": {\n      \"low\": 7800.0,\n      \"high\": 17900.0,\n      \"level_pct\": 95,\n      \"age_band\": \"9+ yrs\"\n    }\n  },\n  \"price_steps\": {\n    \"one_owner_price\": 16300.0,\n    \"owner_multiplier\": 0.7225,\n    \"model_price\": 11800.0,\n    \"correction_pct\": 0.0,\n    \"corrected_price\": 11800.0,\n    \"day1_cut\": 0.0,\n    \"hp_cut\": 0.0,\n    \"predicted_price\": 11800.0\n  },\n  \"correction\": {\n    \"applied\": false,\n    \"correction_pct\": 0.0,\n    \"amount\": 0.0,\n    \"make\": \"Honda\",\n    \"model\": \"Activa 3G\",\n    \"location\": \"Pune\",\n    \"age\": 12,\n    \"mfg_year\": 2014,\n    \"keyed_by\": \"age\",\n    \"key\": null,\n    \"file_line\": null,\n    \"file\": \"corrections.csv\"\n  },\n  \"rto\": {\n    \"registration_rto\": \"KA 1\",\n    \"passing\": \"Bengaluru\",\n    \"passing_type\": \"other_state\",\n    \"passing_label\": \"Other state\",\n    \"passing_inputs\": {\n      \"pass_other_metro\": 0.0,\n      \"pass_rest_of_state\": 0.0,\n      \"pass_other_state\": 1.0\n    },\n    \"training_bikes_same_city_and_passing\": 2,\n    \"day1_sheet_row\": {\n      \"sheet\": \"Inter State\",\n      \"rule\": \"Inter State: bike in Pune, Bengaluru passing\",\n      \"applied\": true,\n      \"amounts_by_band\": {\n        \"Up to ₹75k\": -10000.0,\n        \"₹75k – ₹1.1L\": -20000.0,\n        \"₹1.1L – ₹1.6L\": -30000.0,\n        \"₹1.6L – ₹2.5L\": -50000.0,\n        \"₹2.5L – ₹5L\": -70000.0,\n        \"Above ₹5L\": -100000.0\n      }\n    }\n  },\n  \"day1\": {\n    \"cut\": 0.0,\n    \"cut_before_rule\": -10000.0,\n    \"rule\": \"Inter State: bike in Pune, Bengaluru passing\",\n    \"price_band\": \"Up to ₹75k\",\n    \"covered\": true,\n    \"sheet\": \"Inter State\",\n    \"sheet_amount\": -10000.0,\n    \"sheet_rule\": \"Inter State: bike in Pune, Bengaluru passing\",\n    \"applies\": \"Inter State rows of Day 1 Logic.xlsx; Inter City rows are learned by the model (sheet amount shown only)\"\n  },\n  \"hp\": {\n    \"status\": \"financed\",\n    \"cut\": 0.0,\n    \"cut_before_rule\": -5000.0,\n    \"rule\": \"cash: no cut; financed (hypothecation on the RC): −₹5,000, after the Day 1 cut\"\n  },\n  \"cut_rule\": {\n    \"cuts_dropped\": true,\n    \"why\": \"zero_or_below\",\n    \"no_cut_below_inr\": 10000.0,\n    \"rule\": \"the Day 1 and HP deductions are not taken when the corrected price is below ₹10,000, or when they would bring the price to ₹0 or below (a Day 1 addition is kept)\"\n  },\n  \"training_reference\": {\n    \"median_price\": null,\n    \"bikes\": 0,\n    \"matched_on\": \"no similar training bikes\"\n  },\n  \"training_bikes_for_model\": 83,\n  \"features\": {\n    \"v_ex_showroom\": 52309.0,\n    \"m_exsh_median\": 52309.0,\n    \"m_exsh_min\": 52309.0,\n    \"m_exsh_max\": 52309.0,\n    \"v_engine_cc\": 109.2,\n    \"v_power_bhp\": 8.0,\n    \"v_mileage_kmpl\": 61.0,\n    \"age_exact\": 12.424366872005475,\n    \"odometer_km\": 30000.0,\n    \"model_years_on_market\": 11,\n    \"years_since_discontinued\": 0.0,\n    \"v_year_start\": 2015,\n    \"make\": \"Honda\",\n    \"model_key\": \"honda|activa 3g\",\n    \"m2w_model_id\": \"BW-M615\",\n    \"category\": \"Scooter\",\n    \"v_segment\": \"SCOOTER\",\n    \"v_status\": \"Discontinued\",\n    \"m_on_sale\": false,\n    \"variant_basis\": \"model_base_variant\",\n    \"popularity_class\": \"High\",\n    \"city_mumbai\": 0.0,\n    \"city_pune\": 1.0,\n    \"city_bangalore\": 0.0,\n    \"city_delhi\": 0.0,\n    \"pass_other_metro\": 0.0,\n    \"pass_rest_of_state\": 0.0,\n    \"pass_other_state\": 1.0\n  },\n  \"monotonic_rules_in_model\": {\n    \"odometer_km\": -1,\n    \"m_exsh_median\": 1,\n    \"age_exact\": -1,\n    \"v_ex_showroom\": 1\n  },\n  \"warnings\": [\n    \"Variant not given: the model's base variant for 2014 is used ('Standard (BS III)'), as in training.\",\n    \"Mfg month not given: the age counts from 1 July 2014 (mid-year), as in training for bikes without a Vahan month; give the month for a closer price.\",\n    \"Day 1 Inter State rule: −₹10,000 in the sheet, not taken off (no-cut rule) (bike in Pune, Bengaluru passing KA 1, band Up to ₹75k of the model price ₹11,801). Few training bikes have other-state passing (2 in Pune), so the sheet amount sets this adjustment.\",\n    \"No cuts taken (no-cut rule): Day 1 −₹10,000 + HP −₹5,000 would bring the model price ₹11,800 to ₹0 or below, so they are not taken off.\"\n  ]\n}"
             }
           ]
         },
@@ -1020,6 +1905,17 @@
                   "    pm.expect(j.predicted_price).to.be.within(j.model_range.low, j.model_range.high);",
                   "});",
                   "pm.test('±5k band around the price', () => pm.expect(j.price_band_5k.high - j.price_band_5k.low).to.eql(2 * j.price_band_5k.band_inr));",
+                  "pm.test('price = model price x (1 + correction %) + Day 1 cut + HP cut', () => {",
+                  "    pm.expect(Math.abs(j.price_steps.model_price * (1 + j.correction.correction_pct / 100) - j.price_steps.corrected_price)).to.be.at.most(100);",
+                  "    pm.expect(Math.abs(j.price_steps.corrected_price + j.day1.cut + j.hp.cut - j.predicted_price)).to.be.at.most(100);",
+                  "    if (j.hp.status === 'financed') pm.expect(j.hp.cut_before_rule).to.be.below(0); else pm.expect(j.hp.cut_before_rule).to.eql(0);",
+                  "});",
+                  "pm.test('no-cut rule: all deductions or none, price above ₹0', () => {",
+                  "    pm.expect(j.predicted_price).to.be.above(0);",
+                  "    if (j.cut_rule.cuts_dropped) { pm.expect(j.hp.cut).to.eql(0); pm.expect(j.day1.cut).to.be.at.least(0); }",
+                  "    else { pm.expect(j.hp.cut).to.eql(j.hp.cut_before_rule); pm.expect(j.day1.cut).to.eql(j.day1.cut_before_rule); }",
+                  "    if (j.price_steps.corrected_price < j.cut_rule.no_cut_below_inr) pm.expect(j.predicted_price).to.be.at.least(j.price_steps.corrected_price);",
+                  "});",
                   "if (j.warnings && j.warnings.length) console.log('warnings:', j.warnings);"
                 ]
               }
@@ -1045,7 +1941,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"quote_date\": \"2026-11-02\"\n}",
+              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"{{hp_status}}\",\n  \"quote_date\": \"2026-11-26\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1077,7 +1973,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"quote_date\": \"2026-11-02\"\n}",
+                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"{{hp_status}}\",\n  \"quote_date\": \"2026-11-26\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1095,14 +1991,14 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"model\": \"Pure MAXFIT + Optuna settings\",\n  \"quote_date\": \"2026-11-02\",\n  \"bike\": {\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"variant\": \"Standard\",\n    \"variant_id\": \"BW-V136\",\n    \"variant_basis\": \"matched_variant\",\n    \"mfg_year\": 2020,\n    \"owner_count\": 1,\n    \"odometer_km_entered\": 18000.0,\n    \"city\": \"Pune\"\n  },\n  \"predicted_price\": 135800.0,\n  \"price_band_5k\": {\n    \"low\": 130800.0,\n    \"high\": 140800.0,\n    \"band_inr\": 5000\n  },\n  \"model_range\": {\n    \"low\": 97500.0,\n    \"high\": 189300.0,\n    \"level_pct\": 90,\n    \"age_band\": \"6-9 yrs\"\n  },\n  \"model_ranges\": {\n    \"80\": {\n      \"low\": 107500.0,\n      \"high\": 171700.0,\n      \"level_pct\": 80,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"90\": {\n      \"low\": 97500.0,\n      \"high\": 189300.0,\n      \"level_pct\": 90,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"95\": {\n      \"low\": 84700.0,\n      \"high\": 218000.0,\n      \"level_pct\": 95,\n      \"age_band\": \"6-9 yrs\"\n    }\n  },\n  \"training_reference\": {\n    \"median_price\": 131080.44444444444,\n    \"bikes\": 56,\n    \"matched_on\": \"year + model\"\n  },\n  \"training_bikes_for_model\": 634,\n  \"features\": {\n    \"v_ex_showroom\": 138644.0,\n    \"m_exsh_median\": 193865.0,\n    \"m_exsh_min\": 138644.0,\n    \"m_exsh_max\": 224755.0,\n    \"v_engine_cc\": 346.0,\n    \"v_power_bhp\": 20.0,\n    \"v_mileage_kmpl\": 37.0,\n    \"vehicle_age\": 6.3333333333332575,\n    \"mfg_year\": 2020.0,\n    \"owner_count\": 1.0,\n    \"odometer_km\": 18000.0,\n    \"model_years_on_market\": 17,\n    \"years_since_discontinued\": 5.0,\n    \"v_year_start\": 2009,\n    \"make\": \"Royal Enfield\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"m2w_model_id\": \"BW-M78\",\n    \"category\": \"Bike\",\n    \"city\": \"Pune\",\n    \"v_segment\": \"CRUISER\",\n    \"v_status\": \"Discontinued\",\n    \"m_on_sale\": true,\n    \"variant_basis\": \"matched_variant\",\n    \"popularity_class\": \"High\"\n  },\n  \"monotonic_rules_in_model\": {\n    \"mfg_year\": 1,\n    \"owner_count\": -1,\n    \"m_exsh_median\": 1,\n    \"vehicle_age\": -1,\n    \"odometer_km\": -1,\n    \"v_ex_showroom\": 1\n  },\n  \"warnings\": []\n}"
+              "body": "{\n  \"model\": \"COR15A\",\n  \"quote_date\": \"2026-11-26\",\n  \"bike\": {\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"variant\": \"Standard\",\n    \"variant_id\": \"BW-V136\",\n    \"variant_basis\": \"matched_variant\",\n    \"mfg_year\": 2020,\n    \"mfg_month\": 8,\n    \"owner_count\": 1,\n    \"odometer_km_entered\": 18000.0,\n    \"city\": \"Pune\",\n    \"registration_number\": \"MH12AB1234\",\n    \"registration_rto\": \"MH 12\",\n    \"hp_status\": \"cash\"\n  },\n  \"predicted_price\": 132800.0,\n  \"price_band_5k\": {\n    \"low\": 127800.0,\n    \"high\": 137800.0,\n    \"band_inr\": 5000\n  },\n  \"model_range\": {\n    \"low\": 95300.0,\n    \"high\": 185100.0,\n    \"level_pct\": 90,\n    \"age_band\": \"6-9 yrs\"\n  },\n  \"model_ranges\": {\n    \"80\": {\n      \"low\": 104700.0,\n      \"high\": 168400.0,\n      \"level_pct\": 80,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"90\": {\n      \"low\": 95300.0,\n      \"high\": 185100.0,\n      \"level_pct\": 90,\n      \"age_band\": \"6-9 yrs\"\n    },\n    \"95\": {\n      \"low\": 87700.0,\n      \"high\": 201300.0,\n      \"level_pct\": 95,\n      \"age_band\": \"6-9 yrs\"\n    }\n  },\n  \"price_steps\": {\n    \"one_owner_price\": 132800.0,\n    \"owner_multiplier\": 1.0,\n    \"model_price\": 132800.0,\n    \"correction_pct\": 0.0,\n    \"corrected_price\": 132800.0,\n    \"day1_cut\": 0.0,\n    \"hp_cut\": 0.0,\n    \"predicted_price\": 132800.0\n  },\n  \"correction\": {\n    \"applied\": false,\n    \"correction_pct\": 0.0,\n    \"amount\": 0.0,\n    \"make\": \"Royal Enfield\",\n    \"model\": \"Classic 350\",\n    \"location\": \"Pune\",\n    \"age\": 6,\n    \"mfg_year\": 2020,\n    \"keyed_by\": \"age\",\n    \"key\": null,\n    \"file_line\": null,\n    \"file\": \"corrections.csv\"\n  },\n  \"rto\": {\n    \"registration_rto\": \"MH 12\",\n    \"passing\": \"Pune\",\n    \"passing_type\": \"local\",\n    \"passing_label\": \"Local passing\",\n    \"passing_inputs\": {\n      \"pass_other_metro\": 0.0,\n      \"pass_rest_of_state\": 0.0,\n      \"pass_other_state\": 0.0\n    },\n    \"training_bikes_same_city_and_passing\": 2055,\n    \"day1_sheet_row\": {\n      \"sheet\": \"Inter City\",\n      \"rule\": \"Inter City: bike in Pune, MH 12 passing\",\n      \"applied\": false,\n      \"amounts_by_band\": {\n        \"Up to ₹75k\": 0.0,\n        \"₹75k – ₹1.1L\": 0.0,\n        \"₹1.1L – ₹1.6L\": 0.0,\n        \"₹1.6L – ₹2.5L\": 0.0,\n        \"₹2.5L – ₹5L\": 0.0,\n        \"Above ₹5L\": 0.0\n      }\n    }\n  },\n  \"day1\": {\n    \"cut\": 0.0,\n    \"cut_before_rule\": 0.0,\n    \"rule\": \"local passing (MH 12)\",\n    \"price_band\": \"₹1.1L – ₹1.6L\",\n    \"covered\": true,\n    \"sheet\": \"Inter City\",\n    \"sheet_amount\": 0.0,\n    \"sheet_rule\": \"Inter City: bike in Pune, MH 12 passing\",\n    \"applies\": \"Inter State rows of Day 1 Logic.xlsx; Inter City rows are learned by the model (sheet amount shown only)\"\n  },\n  \"hp\": {\n    \"status\": \"cash\",\n    \"cut\": 0.0,\n    \"cut_before_rule\": 0.0,\n    \"rule\": \"cash: no cut; financed (hypothecation on the RC): −₹5,000, after the Day 1 cut\"\n  },\n  \"cut_rule\": {\n    \"cuts_dropped\": false,\n    \"why\": null,\n    \"no_cut_below_inr\": 10000.0,\n    \"rule\": \"the Day 1 and HP deductions are not taken when the corrected price is below ₹10,000, or when they would bring the price to ₹0 or below (a Day 1 addition is kept)\"\n  },\n  \"training_reference\": {\n    \"median_price\": 135076.0,\n    \"bikes\": 57,\n    \"matched_on\": \"year + model\"\n  },\n  \"training_bikes_for_model\": 652,\n  \"features\": {\n    \"v_ex_showroom\": 138644.0,\n    \"m_exsh_median\": 193865.0,\n    \"m_exsh_min\": 138644.0,\n    \"m_exsh_max\": 224755.0,\n    \"v_engine_cc\": 346.0,\n    \"v_power_bhp\": 20.0,\n    \"v_mileage_kmpl\": 37.0,\n    \"age_exact\": 6.28062970568104,\n    \"odometer_km\": 18000.0,\n    \"model_years_on_market\": 17,\n    \"years_since_discontinued\": 5.0,\n    \"v_year_start\": 2009,\n    \"make\": \"Royal Enfield\",\n    \"model_key\": \"royalenfield|classic 350\",\n    \"m2w_model_id\": \"BW-M78\",\n    \"category\": \"Bike\",\n    \"v_segment\": \"CRUISER\",\n    \"v_status\": \"Discontinued\",\n    \"m_on_sale\": true,\n    \"variant_basis\": \"matched_variant\",\n    \"popularity_class\": \"High\",\n    \"city_mumbai\": 0.0,\n    \"city_pune\": 1.0,\n    \"city_bangalore\": 0.0,\n    \"city_delhi\": 0.0,\n    \"pass_other_metro\": 0.0,\n    \"pass_rest_of_state\": 0.0,\n    \"pass_other_state\": 0.0\n  },\n  \"monotonic_rules_in_model\": {\n    \"odometer_km\": -1,\n    \"m_exsh_median\": 1,\n    \"age_exact\": -1,\n    \"v_ex_showroom\": 1\n  },\n  \"warnings\": []\n}"
             }
           ]
         }
       ]
     },
     {
-      "name": "4. Error cases",
+      "name": "5. Error cases",
       "item": [
         {
           "name": "No token → 401",
@@ -1300,7 +2196,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"Chennai\"\n}",
+              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"Chennai\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"{{hp_status}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1332,7 +2228,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"Chennai\"\n}",
+                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"Chennai\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"{{hp_status}}\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1388,7 +2284,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"royalenfield|bullet 350\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\"\n}",
+              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"royalenfield|bullet 350\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"{{hp_status}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1420,7 +2316,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"royalenfield|bullet 350\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\"\n}",
+                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"royalenfield|bullet 350\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"{{hp_status}}\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1439,6 +2335,94 @@
               ],
               "cookie": [],
               "body": "{\n  \"detail\": \"variant 'BW-V136' is not a variant of 'royalenfield|bullet 350'\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "HP status not cash / financed → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));",
+                  "pm.test('error message', () => pm.expect(JSON.stringify(pm.response.json().detail)).to.include('hp_status'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/predict",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "predict"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"loan\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "`hp_status` must be `cash` or `financed` (any case)."
+          },
+          "response": [
+            {
+              "name": "422 Unprocessable Content",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/predict",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "predict"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"loan\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": [\n    {\n      \"type\": \"literal_error\",\n      \"loc\": [\n        \"body\",\n        \"hp_status\"\n      ],\n      \"msg\": \"Input should be 'cash' or 'financed'\",\n      \"input\": \"loan\",\n      \"ctx\": {\n        \"expected\": \"'cash' or 'financed'\"\n      }\n    }\n  ]\n}"
             }
           ]
         },
@@ -1476,7 +2460,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"owner_count\": 1,\n  \"city\": \"{{city}}\"\n}",
+              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"{{hp_status}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1508,7 +2492,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"owner_count\": 1,\n  \"city\": \"{{city}}\"\n}",
+                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": {{mfg_year}},\n  \"mfg_month\": {{mfg_month}},\n  \"owner_count\": 1,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"{{hp_status}}\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1526,7 +2510,95 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"detail\": [\n    {\n      \"type\": \"missing\",\n      \"loc\": [\n        \"body\",\n        \"odometer_km\"\n      ],\n      \"msg\": \"Field required\",\n      \"input\": {\n        \"make\": \"Royal Enfield\",\n        \"model_key\": \"royalenfield|classic 350\",\n        \"variant_id\": \"BW-V136\",\n        \"mfg_year\": 2020,\n        \"owner_count\": 1,\n        \"city\": \"Pune\"\n      }\n    }\n  ]\n}"
+              "body": "{\n  \"detail\": [\n    {\n      \"type\": \"missing\",\n      \"loc\": [\n        \"body\",\n        \"odometer_km\"\n      ],\n      \"msg\": \"Field required\",\n      \"input\": {\n        \"make\": \"Royal Enfield\",\n        \"model_key\": \"royalenfield|classic 350\",\n        \"variant_id\": \"BW-V136\",\n        \"mfg_year\": 2020,\n        \"mfg_month\": 8,\n        \"owner_count\": 1,\n        \"city\": \"Pune\",\n        \"registration_number\": \"MH12AB1234\",\n        \"hp_status\": \"cash\"\n      }\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mfg month after the quote date → 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));",
+                  "pm.test('error message', () => pm.expect(JSON.stringify(pm.response.json().detail)).to.include('is after the quote date'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/predict",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "predict"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": 2026,\n  \"mfg_month\": 12,\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"{{hp_status}}\",\n  \"quote_date\": \"2026-11-26\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "A manufacture month after the quote date."
+          },
+          "response": [
+            {
+              "name": "422 Unprocessable Content",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/predict",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "predict"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"make\": \"{{make}}\",\n  \"model_key\": \"{{model_key}}\",\n  \"variant_id\": \"{{variant_id}}\",\n  \"mfg_year\": 2026,\n  \"mfg_month\": 12,\n  \"owner_count\": 1,\n  \"odometer_km\": 18000,\n  \"city\": \"{{city}}\",\n  \"registration_number\": \"{{registration_number}}\",\n  \"hp_status\": \"{{hp_status}}\",\n  \"quote_date\": \"2026-11-26\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"mfg month 2026-12 is after the quote date 2026-11-26\"\n}"
             }
           ]
         }

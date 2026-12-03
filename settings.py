@@ -9,8 +9,13 @@ them (e.g. a mounted volume in a container):
   TWR_JWT_SECRET     token signing secret; overrides STATE_DIR/.jwt_secret
   TWR_TOKEN_MINUTES  login lifetime                                              (default 480)
   TWR_ADMIN_USER / TWR_ADMIN_PASSWORD   create this user at start-up when there are no users yet (first deployment)
+  TWR_CORRECTIONS_FILE   correction factors CSV (make, model, age or mfg_year, location, correction_factor %)
+                                                                                 (default DATA_DIR/corrections.csv); re-read when
+                                                                                 the file changes, no restart needed
+  TWR_HP_FINANCED_CUT    rupees taken off a financed bike (hp_status 'financed'; cash = no cut)     (default 5000)
+  TWR_NO_CUT_BELOW       no Day 1 / HP deduction when the price before them is below this (rupees) (default 10000)
 
-To serve another model, replace the model folder (scripts/export_app_bundle.py writes it) and restart.
+To serve another model, replace the model folder (scripts/export_app_bundle_cor15a.py writes it) and restart.
 """
 from __future__ import annotations
 
@@ -31,6 +36,8 @@ MODEL_DIR = _dir("TWR_MODEL_DIR", APP_DIR / "model")
 DATA_DIR = _dir("TWR_DATA_DIR", APP_DIR / "data")
 STATE_DIR = _dir("TWR_STATE_DIR", APP_DIR)
 TOKEN_MINUTES = int(os.environ.get("TWR_TOKEN_MINUTES", "480"))
+HP_FINANCED_CUT = abs(float(os.environ.get("TWR_HP_FINANCED_CUT", "5000")))   # ₹ off a financed (hypothecated) bike
+NO_CUT_BELOW = abs(float(os.environ.get("TWR_NO_CUT_BELOW", "10000")))        # ₹: below this price no Day 1 / HP deduction
 
 
 @lru_cache(maxsize=1)
@@ -44,3 +51,9 @@ def manifest() -> dict:
 
 def data_file(key: str) -> Path:
     return DATA_DIR / manifest()["data"][key]
+
+
+def corrections_file() -> Path:
+    """The correction factors CSV: TWR_CORRECTIONS_FILE, else data/corrections.csv (business-edited, not part of the model bundle)."""
+    v = os.environ.get("TWR_CORRECTIONS_FILE")
+    return Path(v).expanduser().resolve() if v else DATA_DIR / manifest()["data"].get("corrections", "corrections.csv")

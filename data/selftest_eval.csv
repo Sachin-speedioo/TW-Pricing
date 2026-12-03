@@ -1,197 +1,201 @@
-model_key,variant_id,variant_basis,mfg_year,owner_count,odometer_km,city,pickup_date,category,m2w_model_id,expected_price
-ktm|390 duke,BW-V10843,model_base_variant,2024.0,1.0,,Pune,2026-09-25,Bike,BW-M2013,198586.3228818588
-hero|hf dlx,IBB214051002,model_base_variant,2022.0,1.0,12407.0,Pune,2026-09-25,Bike,IBB214051,42712.10892072939
-royalenfield|hunter 350,BD-V4785,model_base_variant,2024.0,1.0,24472.0,Pune,2026-09-25,Bike,BD-M1292,132617.38481939316
-royalenfield|classic 350,BW-V8657,model_base_variant,2021.0,1.0,11249.0,Pune,2026-09-25,Bike,BW-M1529,147650.18374985937
-royalenfield|classic 350,BW-V4542,model_base_variant,2018.0,1.0,5885.0,Pune,2026-09-25,Bike,BW-M78,126168.6489160298
-royalenfield|classic 350,BW-V4542,model_base_variant,2017.0,1.0,19982.0,Pune,2026-09-25,Bike,BW-M78,116170.03940490192
-hero|splendor pro,BW-V78,matched_variant,2012.0,1.0,30002.0,Pune,2026-09-27,Bike,BW-M41,17531.798141489
-kawasaki|ninja 300,BW-V14311,matched_variant,2024.0,1.0,,Pune,2026-09-27,Bike,BW-M2515,245232.5199996216
-honda|shine,BD-V4637,model_base_variant,2021.0,1.0,52099.0,Pune,2026-09-27,Bike,BD-M1294,44346.106513307175
-royalenfield|classic 350,BW-V4542,model_base_variant,2016.0,1.0,,Pune,2026-09-27,Bike,BW-M78,103379.1934469616
-honda|activa,BD-V4655,matched_variant,2023.0,1.0,21388.0,Pune,2026-09-28,Scooter,BD-M1027,51237.97439764912
-royalenfield|guerrilla 450,BD-V5362,model_base_variant,2026.0,1.0,,Pune,2026-09-28,Bike,BD-M1751,222558.97127189167
-honda|shine,BD-V4638,matched_variant,2024.0,1.0,28407.0,Pune,2026-09-28,Bike,BD-M1294,56547.692924881696
-tvs|raider,BD-V2639,model_base_variant,2026.0,1.0,7318.0,Pune,2026-09-28,Bike,BD-M1480,61603.81468906596
-yamaha|fz 25,BW-V4981,matched_variant,2019.0,1.0,64776.0,Pune,2026-09-28,Bike,BW-M1038,38945.42788517592
-ktm|200 duke,BW-V127,model_base_variant,2020.0,1.0,33185.0,Pune,2026-09-28,Bike,BW-M72,89427.42899548606
-royalenfield|classic 350,BW-V4542,model_base_variant,2018.0,1.0,76526.0,Pune,2026-09-28,Bike,BW-M78,118793.19966985076
-yamaha|mt 15,IBB238075005,model_base_variant,2023.0,1.0,37183.0,Pune,2026-09-28,Bike,IBB238075,104459.02946762169
-ktm|390 duke,BW-V4508,model_base_variant,2017.0,1.0,23093.0,Pune,2026-09-28,Bike,BW-M1004,96381.72296532606
-royalenfield|bullet 350,BD-V2678,model_base_variant,2025.0,1.0,10036.0,Pune,2026-09-29,Bike,BD-M1501,167844.34043610544
-honda|dio,IBB217069002,closest_variant_unconfirmed,2021.0,1.0,38314.0,Pune,2026-09-29,Scooter,IBB217069,39056.33159286923
-honda|activa 3g,BW-V806,matched_variant,2015.0,1.0,69339.0,Pune,2026-09-29,Scooter,BW-M615,18740.395067062345
-hero|splendor plus i3s,BW-V5021,closest_variant_unconfirmed,2023.0,1.0,32626.0,Pune,2026-09-29,Bike,BW-M1057,49659.688658627616
-suzuki|access 125,IBB231002006,model_base_variant,2019.0,1.0,,Pune,2026-09-29,Scooter,IBB231002,33924.03619182682
-suzuki|hayabusa,IBB231037001,model_base_variant,2019.0,3.0,,Pune,2026-09-29,Bike,IBB231037,214218.4064789488
-ktm|rc 125,BW-V8695,model_base_variant,2021.0,2.0,31377.0,Pune,2026-09-29,Bike,BW-M1641,73488.62990358108
-bajaj|avenger street 160,BW-V5082,model_base_variant,2022.0,1.0,23600.0,Pune,2026-09-30,Bike,BW-M1278,49444.55811009365
-royalenfield|classic signals,BW-V4839,matched_variant,2023.0,1.0,19767.0,Pune,2026-09-30,Bike,BW-M1177,152777.1651976367
-honda|activa 3g,BW-V806,matched_variant,2016.0,1.0,67657.0,Pune,2026-09-30,Scooter,BW-M615,20834.21980780372
-honda|hornet 160 r,BW-V4480,model_base_variant,2017.0,1.0,41436.0,Pune,2026-09-30,Bike,BW-M631,31257.413507138037
-bajaj|pulsar ns 125,IBB206086001,model_base_variant,2022.0,1.0,71180.0,Pune,2026-09-30,Bike,IBB206086,44206.95187299511
-royalenfield|bullet 350,BW-V5147,model_base_variant,2015.0,1.0,37973.0,Pune,2026-09-30,Bike,BW-M81,84699.97719529847
-royalenfield|classic 350,BW-V4542,model_base_variant,2016.0,1.0,76686.0,Pune,2026-09-30,Bike,BW-M78,97726.53296921136
-honda|cb 350,BD-V4031,matched_variant,2024.0,1.0,32647.0,Pune,2026-09-25,Bike,BD-M2095,136387.45808415825
-triumph|speed 400,BW-V11437,matched_variant,2023.0,1.0,,Pune,2026-10-01,Bike,BW-M2233,158026.52892796183
-jawa|42,IBB240008001,matched_variant,2024.0,1.0,17325.0,Pune,2026-10-01,Bike,IBB240008,102490.76351663214
-harleydavidson|x 440 t,BD-V5252,matched_variant,2026.0,1.0,,Pune,2026-10-04,Bike,BD-M2662,220528.36169291136
-yamaha|fz s v2,BW-V4491,model_base_variant,2014.0,1.0,81894.0,Pune,2026-10-04,Bike,BW-M578,17944.88646807856
-honda|dio 125,BD-V4765,matched_variant,2024.0,1.0,27803.0,Pune,2026-10-04,Scooter,BD-M2039,52622.60053262437
-hero|splendor plus xtec,BD-V4744,model_base_variant,2022.0,1.0,38234.0,Pune,2026-10-04,Bike,BD-M1957,38318.7111962416
-tvs|jupiter 125,IBB235069001,model_base_variant,2022.0,2.0,42858.0,Pune,2026-10-04,Scooter,IBB235069,39493.96351736714
-bajaj|chetak,BW-V16047,matched_variant,2022.0,1.0,17344.0,Pune,2026-10-04,EV,BW-M1285,35539.347153298535
-royalenfield|hunter 350,BW-V10677,model_base_variant,2022.0,1.0,5395.0,Pune,2026-10-04,Bike,BW-M1885,121719.33104815066
-royalenfield|classic 350,BW-V4542,model_base_variant,2014.0,1.0,4648.0,Pune,2026-10-04,Bike,BW-M78,82200.4038790032
-hero|hf dlx,IBB214051004,matched_variant,2021.0,1.0,29622.0,Pune,2026-10-04,Bike,IBB214051,37947.95248629852
-royalenfield|bullet 350,BW-V5147,model_base_variant,2016.0,1.0,31982.0,Pune,2026-10-04,Bike,BW-M81,92551.86932838046
-royalenfield|classic 350,BW-V8657,model_base_variant,2021.0,1.0,4448.0,Pune,2026-10-04,Bike,BW-M1529,145675.76171388937
-hero|splendor plus,IBB214056001,model_base_variant,2022.0,1.0,17310.0,Pune,2026-10-05,Bike,IBB214056,43707.32970412564
-tvs|jupiter,IBB235014009,model_base_variant,2019.0,1.0,96402.0,Pune,2026-10-05,Scooter,IBB235014,28188.047886036788
-bajaj|pulsar ns 200,BD-V3775,model_base_variant,2022.0,1.0,32146.0,Pune,2026-10-05,Bike,BD-M340,67302.57852243626
-honda|activa,BD-V4562,matched_variant,2023.0,1.0,55593.0,Pune,2026-10-05,Scooter,BD-M1027,47572.27275702707
-royalenfield|classic 350,BD-V2937,model_base_variant,2024.0,1.0,24515.0,Pune,2026-10-05,Bike,BD-M1030,171806.8131304532
-yamaha|fz s v2,BW-V4491,model_base_variant,2018.0,1.0,10089.0,Pune,2026-09-30,Bike,BW-M578,34837.22092646599
-royalenfield|classic 350,BW-V4542,model_base_variant,2016.0,1.0,49558.0,Pune,2026-10-06,Bike,BW-M78,98971.04662859596
-honda|activa 125,IBB217001002,model_base_variant,2019.0,1.0,50265.0,Pune,2026-10-06,Scooter,IBB217001,30049.589703970243
-royalenfield|classic 350,BW-V4542,model_base_variant,2016.0,1.0,37108.0,Pune,2026-10-06,Bike,BW-M78,100450.04545797144
-kawasaki|ninja 300,BW-V20936,matched_variant,2026.0,1.0,,Pune,2026-10-06,Bike,BW-M3334,263462.9616729729
-ktm|rc 200,BW-V523,model_base_variant,2015.0,2.0,,Pune,2026-10-07,Bike,BW-M408,49552.80061364602
-royalenfield|classic 350,BW-V4542,model_base_variant,2018.0,1.0,12367.0,Pune,2026-10-07,Bike,BW-M78,125586.97416188184
-hero|hf dlx,IBB214051002,model_base_variant,2022.0,1.0,23152.0,Pune,2026-10-07,Bike,IBB214051,42501.92793031067
-honda|activa 5g,BW-V4747,model_base_variant,2018.0,1.0,90016.0,Pune,2026-10-07,Scooter,BW-M1142,27068.518093773597
-triumph|scrambler 400 x,BW-V11439,matched_variant,2023.0,1.0,,Pune,2026-10-07,Bike,BW-M2235,185603.3446229986
-jawa|42 bobber,BW-V13767,model_base_variant,2023.0,1.0,,Pune,2026-10-07,Bike,BW-M2089,115017.83700021834
-hero|splendor plus xtec,BD-V4744,model_base_variant,2022.0,1.0,48196.0,Pune,2026-10-07,Bike,BD-M1957,37309.02831015129
-triumph|speed t 4,BW-V18355,matched_variant,2024.0,1.0,,Pune,2026-10-08,Bike,BW-M2999,141417.13213134007
-yamaha|mt 15 v2,BD-V4974,model_base_variant,2025.0,1.0,3159.0,Pune,2026-10-08,Bike,BD-M2535,111352.03614435343
-honda|dio,IBB217060001,model_base_variant,2018.0,2.0,48819.0,Pune,2026-10-08,Scooter,IBB217060,24691.33772150465
-hero|splendor plus,IBB214056001,model_base_variant,2024.0,1.0,9819.0,Pune,2026-10-08,Bike,IBB214056,51280.82913074167
-tvs|jupiter,IBB235046002,model_base_variant,2024.0,1.0,8412.0,Pune,2026-10-08,Scooter,IBB235046,53400.72234978784
-hero|super splendor,BW-V5347,matched_variant,2021.0,1.0,73499.0,Pune,2026-10-08,Bike,BW-M44,34353.397139087654
-yezdi|adventure,BW-V17783,model_base_variant,2022.0,1.0,24049.0,Pune,2026-10-08,Bike,BW-M1687,92953.36402498576
-yamaha|r 15,IBB238077001,model_base_variant,2023.0,1.0,31564.0,Pune,2026-10-09,Bike,IBB238077,112067.01566910908
-honda|dio,BD-V4517,matched_variant,2023.0,1.0,41214.0,Pune,2026-10-09,Scooter,BD-M2317,48482.07206802793
-royalenfield|classic 350,BW-V4542,model_base_variant,2015.0,2.0,33562.0,Pune,2026-10-09,Bike,BW-M78,88534.39013658109
-suzuki|access 125,IBB231057001,model_base_variant,2024.0,1.0,,Pune,2026-10-09,Scooter,IBB231057,65961.70431056952
-hero|splendor plus,IBB214056001,model_base_variant,2023.0,1.0,24787.0,Pune,2026-10-11,Bike,IBB214056,46600.46719553039
-royalenfield|hunter 350,BD-V4785,model_base_variant,2024.0,2.0,20833.0,Pune,2026-10-11,Bike,BD-M1292,126979.8316442242
-yamaha|fz s v3,IBB238055001,model_base_variant,2019.0,1.0,53298.0,Pune,2026-10-11,Bike,IBB238055,39395.68315846471
-royalenfield|classic 350 signals,IBB230004001,matched_variant,2022.0,1.0,31281.0,Pune,2026-10-11,Bike,IBB230004,135857.56505651947
-yamaha|fz s v3,IBB238055001,model_base_variant,2019.0,1.0,48501.0,Pune,2026-10-11,Bike,IBB238055,39659.73455557061
-royalenfield|meteor 350,BW-V5402,model_base_variant,2023.0,1.0,6189.0,Pune,2026-10-11,Bike,BW-M1374,142235.8208276072
-royalenfield|hunter 350,BD-V4785,model_base_variant,2025.0,1.0,18565.0,Pune,2026-10-11,Bike,BD-M1292,139768.51015681538
-tvs|scooty streak,BW-V497,matched_variant,2013.0,1.0,52145.0,Pune,2026-10-11,Scooter,BW-M381,13427.667408380428
-hero|splendor plus,IBB214056001,model_base_variant,2020.0,1.0,16676.0,Pune,2026-10-11,Bike,IBB214056,36919.307948516696
-royalenfield|classic 350,BW-V4542,model_base_variant,2016.0,1.0,,Pune,2026-10-11,Bike,BW-M78,103379.1934469616
-bmw|g 310 rr,BD-V3181,model_base_variant,2024.0,1.0,,Pune,2026-10-11,Bike,BD-M1762,199078.01480331065
-triumph|speed 400,BW-V11437,matched_variant,2023.0,1.0,,Pune,2026-10-11,Bike,BW-M2233,158026.52892796183
-royalenfield|himalayan,BW-V892,model_base_variant,2020.0,1.0,52281.0,Pune,2026-10-12,Bike,BW-M673,97237.13120246716
-honda|activa 5g,BW-V4747,model_base_variant,2019.0,1.0,3132.0,Pune,2026-10-12,Scooter,BW-M1142,32901.797815210004
-royalenfield|classic 350,IBB230025001,model_base_variant,2020.0,1.0,59343.0,Pune,2026-10-12,Bike,IBB230025,133066.8647271167
-hero|splendor ismart,BW-V755,model_base_variant,2015.0,1.0,82531.0,Pune,2026-10-12,Bike,BW-M402,15278.48348825311
-hero|splendor plus,IBB214056001,model_base_variant,2022.0,1.0,28307.0,Pune,2026-10-12,Bike,IBB214056,43612.5123311731
-yamaha|fz s v3,IBB238055001,model_base_variant,2021.0,1.0,29461.0,Pune,2026-10-12,Bike,IBB238055,51106.6928636399
-honda|activa 125,IBB217097003,matched_variant,2023.0,1.0,26007.0,Pune,2026-10-12,Scooter,IBB217097,50682.0867502086
-yamaha|r 15 v3,BW-V4833,model_base_variant,2018.0,1.0,18878.0,Pune,2026-10-12,Bike,BW-M1089,66369.87343530248
-royalenfield|himalayan,IBB230031001,model_base_variant,2024.0,1.0,,Pune,2026-09-27,Bike,IBB230031,151670.63277335968
-honda|activa,BD-V4655,matched_variant,2024.0,1.0,,Pune,2026-10-13,Bike,BD-M1027,55486.94708224489
-royalenfield|bullet 350,BW-V5370,matched_variant,2018.0,1.0,20948.0,Pune,2026-10-13,Bike,BW-M81,101761.49623379429
-honda|activa 6g,IBB217067003,model_base_variant,2022.0,1.0,52005.0,Pune,2026-10-13,Bike,IBB217067,44054.79912136822
-bajaj|pulsar n 160,IBB206089001,model_base_variant,2023.0,1.0,45000.0,Pune,2026-10-13,Bike,IBB206089,59967.10030210228
-yezdi|adventure,BD-V5548,closest_variant_unconfirmed,2026.0,1.0,,Pune,2026-10-13,Bike,BD-M2436,153197.99867296222
-suzuki|access 125,IBB231057001,model_base_variant,2023.0,1.0,38448.0,Pune,2026-10-13,Scooter,IBB231057,55319.79309798394
-triumph|scrambler 400 x,BW-V11439,matched_variant,2024.0,1.0,9436.0,Pune,2026-10-13,Bike,BW-M2235,203539.18539853816
-royalenfield|bullet 350,IBB230029002,matched_variant,2021.0,1.0,2887.0,Pune,2026-10-13,Bike,IBB230029,125646.67656874465
-hero|pleasure,BW-V98,model_base_variant,2012.0,1.0,12730.0,Pune,2026-10-13,Scooter,BW-M52,13486.057653059072
-royalenfield|classic 350,BW-V4542,model_base_variant,2018.0,1.0,25678.0,Pune,2026-10-13,Bike,BW-M78,125030.1941970022
-royalenfield|classic 350,BW-V5035,closest_variant_unconfirmed,2016.0,1.0,58902.0,Pune,2026-10-14,Bike,BW-M78,90076.08802483205
-honda|dream yuga,BW-V108,model_base_variant,2016.0,1.0,40877.0,Pune,2026-10-14,Bike,BW-M58,20616.76729183991
-royalenfield|classic 350,BW-V5035,closest_variant_unconfirmed,2018.0,1.0,18193.0,Pune,2026-10-14,Bike,BW-M78,112623.32327109376
-ktm|390 duke,BW-V4508,model_base_variant,2017.0,1.0,17805.0,Pune,2026-10-14,Bike,BW-M1004,97462.74037033698
-bajaj|avenger street 160,BW-V5082,model_base_variant,2022.0,1.0,27729.0,Pune,2026-10-14,Bike,BW-M1278,49048.293976771085
-honda|activa i,BW-V465,model_base_variant,2017.0,1.0,16425.0,Pune,2026-10-15,Scooter,BW-M349,22811.119031685324
-royalenfield|himalayan,IBB230031001,model_base_variant,2024.0,1.0,23535.0,Pune,2026-10-15,Bike,IBB230031,149483.954066712
-tvs|jupiter 125,BD-V2962,model_base_variant,2023.0,1.0,29727.0,Pune,2026-10-15,Scooter,BD-M1503,48822.42413228124
-tvs|jupiter 125,IBB235069001,model_base_variant,2022.0,1.0,26414.0,Pune,2026-10-15,Scooter,IBB235069,45196.96835796622
-royalenfield|himalayan,IBB230031001,model_base_variant,2024.0,1.0,30204.0,Pune,2026-10-15,Bike,IBB230031,148407.05808765153
-yamaha|mt 15,IBB238075005,model_base_variant,2022.0,1.0,31751.0,Pune,2026-10-15,Bike,IBB238075,99506.5151382946
-tvs|ntorq 125,IBB235017002,model_base_variant,2018.0,1.0,47681.0,Pune,2026-10-15,Scooter,IBB235017,24341.11158312694
-bajaj|pulsar ns 200,IBB206076001,model_base_variant,2020.0,1.0,61538.0,Pune,2026-10-15,Bike,IBB206076,54584.903178206434
-royalenfield|interceptor 650,BD-V2805,model_base_variant,2022.0,1.0,35695.0,Pune,2026-10-15,Bike,BD-M845,195383.76560751811
-bajaj|dominar 250,IBB206068001,matched_variant,2020.0,2.0,36066.0,Pune,2026-10-15,Bike,IBB206068,61336.104814666585
-honda|activa 5g,BW-V4747,model_base_variant,2018.0,1.0,17356.0,Pune,2026-10-16,Scooter,BW-M1142,29695.341108205062
-tvs|jupiter grande,BW-V4858,model_base_variant,2018.0,1.0,57916.0,Pune,2026-10-16,Scooter,BW-M1184,23976.56272092774
-hero|splendor plus,IBB214056001,model_base_variant,2023.0,1.0,24246.0,Pune,2026-10-16,Bike,IBB214056,46600.46719553039
-hero|splendor plus,IBB214056001,model_base_variant,2023.0,1.0,21285.0,Pune,2026-10-16,Bike,IBB214056,46657.10758004856
-bajaj|pulsar 180,BW-V5649,model_base_variant,2020.0,1.0,95565.0,Pune,2026-10-18,Bike,BW-M1507,35917.51285560245
-hero|splendor plus,IBB214030010,model_base_variant,2015.0,1.0,30665.0,Pune,2026-10-18,Bike,IBB214030,23387.1350866764
-honda|activa 6g,IBB217067003,model_base_variant,2021.0,1.0,20019.0,Pune,2026-10-18,Bike,IBB217067,42922.13431012764
-royalenfield|continental gt 650,BW-V4667,model_base_variant,2024.0,1.0,17038.0,Pune,2026-10-18,Bike,BW-M1086,286771.2707297297
-honda|activa 3g,BW-V806,matched_variant,2016.0,1.0,44827.0,Pune,2026-10-18,Scooter,BW-M615,21393.936678639177
-royalenfield|hunter 350,BD-V4785,model_base_variant,2024.0,1.0,8866.0,Pune,2026-10-18,Bike,BD-M1292,133472.77331652743
-royalenfield|hunter 350,BW-V10677,model_base_variant,2023.0,1.0,13440.0,Pune,2026-10-18,Bike,BW-M1885,125216.20943308112
-royalenfield|classic 350,BD-V2937,model_base_variant,2023.0,1.0,25877.0,Pune,2026-10-18,Bike,BD-M1030,161788.90890351872
-ktm|200 duke,IBB222026001,model_base_variant,2022.0,1.0,38222.0,Pune,2026-10-18,Bike,IBB222026,110420.63162267824
-tvs|apache rtr 160 4v,IBB235070006,model_base_variant,2021.0,1.0,59124.0,Pune,2026-10-18,Bike,IBB235070,45876.98502419419
-bajaj|avenger 220 cruise,IBB206077001,model_base_variant,2022.0,1.0,2367.0,Pune,2026-10-19,Bike,IBB206077,56165.18752237801
-bajaj|pulsar rs 200,IBB206070001,model_base_variant,2022.0,1.0,9038.0,Pune,2026-10-19,Bike,IBB206070,83389.23383359326
-honda|activa,BD-V4655,matched_variant,2024.0,1.0,20968.0,Pune,2026-10-19,Scooter,BD-M1027,55369.83709297637
-yamaha|r 15 v4,IBB238070005,model_base_variant,2022.0,1.0,23178.0,Pune,2026-10-19,Bike,IBB238070,104086.21737365786
-honda|activa,BD-V4656,matched_variant,2023.0,1.0,14200.0,Pune,2026-10-19,Scooter,BD-M1027,51264.125053197175
-hero|xpulse 200,BW-V539,model_base_variant,2023.0,1.0,39285.0,Pune,2026-10-19,Bike,BW-M424,69306.17221049716
-royalenfield|thunderbird 350,BW-V4931,matched_variant,2018.0,1.0,35825.0,Pune,2026-10-19,Bike,BW-M215,51882.8561799125
-triumph|speed 400,BW-V11437,matched_variant,2023.0,1.0,17514.0,Pune,2026-10-19,Bike,BW-M2233,156333.56075267994
-jawa|42,BW-V5352,matched_variant,2021.0,1.0,9258.0,Pune,2026-09-27,Bike,BW-M1232,67967.01751317162
-honda|activa 125,BW-V484,model_base_variant,2017.0,1.0,42284.0,Pune,2026-10-20,Bike,BW-M354,26026.17247201269
-honda|activa 125,IBB217097001,matched_variant,2022.0,1.0,51112.0,Pune,2026-10-20,Scooter,IBB217097,43212.1113011601
-tvs|jupiter,BW-V10987,matched_variant,2019.0,1.0,59348.0,Pune,2026-10-20,Bike,BW-M389,32410.10825825003
-ktm|200 duke,IBB222026001,model_base_variant,2023.0,1.0,18747.0,Pune,2026-10-20,Bike,IBB222026,120765.15238300076
-ktm|200 duke,BW-V127,model_base_variant,2013.0,1.0,55241.0,Pune,2026-10-20,Bike,BW-M72,36863.338964418384
-royalenfield|bullet 350,BD-V2678,model_base_variant,2023.0,1.0,16097.0,Pune,2026-10-21,Bike,BD-M1501,149051.23226161647
-honda|shine,BD-V4637,matched_variant,2022.0,1.0,38900.0,Pune,2026-10-21,Bike,BD-M1294,48275.699097755554
-triumph|scrambler 400 x,BW-V11439,matched_variant,2025.0,1.0,16945.0,Pune,2026-10-21,Bike,BW-M2235,210062.62256419184
-hero|splendor plus,IBB214056001,model_base_variant,2024.0,1.0,10724.0,Pune,2026-10-21,Bike,IBB214056,51265.7995266015
-royalenfield|classic 350,BW-V4542,model_base_variant,2018.0,1.0,54671.0,Pune,2026-10-22,Bike,BW-M78,120246.19523793412
-royalenfield|classic 350,BW-V4542,model_base_variant,2018.0,1.0,36886.0,Pune,2026-10-22,Bike,BW-M78,122553.41369392347
-suzuki|access 125,IBB231047007,matched_variant,2021.0,1.0,35309.0,Pune,2026-10-22,Scooter,IBB231047,43660.79089674896
-suzuki|burgman street 125,IBB231043001,model_base_variant,2022.0,1.0,37741.0,Pune,2026-10-22,Scooter,IBB231043,58529.87419817331
-hero|splendor plus xtec,BD-V4744,model_base_variant,2024.0,1.0,30760.0,Pune,2026-10-22,Bike,BD-M1957,46652.6543991101
-royalenfield|classic 350,IBB230023002,matched_variant,2019.0,1.0,54149.0,Pune,2026-10-22,Bike,IBB230023,127160.36702158436
-bajaj|avenger street 150,BW-V853,matched_variant,2016.0,1.0,,Pune,2026-10-22,Bike,BW-M643,20858.593159818676
-triumph|scrambler 400 x,BW-V11439,matched_variant,2024.0,1.0,3501.0,Pune,2026-10-23,Bike,BW-M2235,203829.1223016984
-triumph|speed t 4,BW-V18355,matched_variant,2024.0,1.0,14215.0,Pune,2026-10-23,Bike,BW-M2999,139785.64986386316
-royalenfield|meteor 350,BW-V5402,model_base_variant,2021.0,2.0,26112.0,Pune,2026-10-23,Bike,BW-M1374,120723.16328139653
-royalenfield|hunter 350,BW-V10677,model_base_variant,2023.0,1.0,27954.0,Pune,2026-10-23,Bike,BW-M1885,124198.85656740647
-royalenfield|interceptor 650,BD-V2805,model_base_variant,2023.0,1.0,,Pune,2026-10-23,Bike,BD-M845,222575.24358969263
-royalenfield|hunter 350,BD-V4785,model_base_variant,2025.0,1.0,13239.0,Pune,2026-10-23,Bike,BD-M1292,140026.25453760338
-royalenfield|classic 350,BD-V2937,model_base_variant,2024.0,1.0,17229.0,Pune,2026-10-23,Bike,BD-M1030,172822.49485342024
-honda|activa 3g,BW-V806,matched_variant,2016.0,1.0,54554.0,Pune,2026-10-25,Scooter,BW-M615,21022.63195785308
-suzuki|vstrom sx,BD-V4508,matched_variant,2023.0,1.0,,Pune,2026-10-25,Bike,BD-M2310,112152.38682919164
-ktm|390 adventure,BW-V9507,model_base_variant,2023.0,1.0,10652.0,Pune,2026-10-25,Bike,BW-M1805,201961.30553935905
-hero|maestro,BW-V751,closest_variant_unconfirmed,2016.0,1.0,36807.0,Pune,2026-10-25,Scooter,BW-M51,17521.216508776135
-suzuki|burgman street 125,IBB231043001,model_base_variant,2025.0,1.0,19345.0,Pune,2026-10-25,Bike,IBB231043,69568.94175233548
-royalenfield|classic 350,BD-V2937,model_base_variant,2026.0,1.0,15.0,Pune,2026-10-25,Bike,BD-M1030,188541.48180519897
-honda|activa 3g,BW-V806,matched_variant,2015.0,1.0,30127.0,Pune,2026-10-25,Scooter,BW-M615,19932.59741058204
-hero|xpulse 200 4v,BD-V2957,model_base_variant,2022.0,1.0,15479.0,Pune,2026-10-26,Bike,BD-M902,82311.72522188508
-tvs|jupiter,IBB235014004,matched_variant,2023.0,1.0,,Pune,2026-10-26,Scooter,IBB235014,51594.77976157325
-hero|maestro,BW-V751,closest_variant_unconfirmed,2014.0,1.0,,Pune,2026-10-26,Scooter,BW-M51,15286.969649833129
-royalenfield|hunter 350,BW-V10677,model_base_variant,2023.0,1.0,19077.0,Pune,2026-10-27,Bike,BW-M1885,124902.00091050209
-royalenfield|classic 350,BD-V2937,model_base_variant,2025.0,1.0,22359.0,Pune,2026-10-27,Bike,BD-M1030,180728.23768446565
-yamaha|r 15,IBB238077001,matched_variant,2023.0,1.0,,Pune,2026-10-27,Bike,IBB238077,116767.21164424693
-bajaj|pulsar ns 200,IBB206076001,model_base_variant,2024.0,1.0,5715.0,Pune,2026-10-27,Bike,IBB206076,88674.47785981532
-royalenfield|hunter 350,BD-V4785,model_base_variant,2025.0,1.0,,Pune,2026-10-27,Bike,BD-M1292,141047.2238093104
-honda|activa,BD-V4655,matched_variant,2024.0,1.0,57254.0,Pune,2026-10-27,Scooter,BD-M1027,52053.32840433436
-yamaha|fz s fi v4,BD-V3993,model_base_variant,2023.0,1.0,,Pune,2026-10-28,Bike,BD-M2045,63372.272480985455
-royalenfield|bullet 350,IBB230029003,model_base_variant,2021.0,1.0,18085.0,Pune,2026-10-28,Bike,IBB230029,126638.46131247672
-royalenfield|meteor 350,BW-V5402,model_base_variant,2024.0,1.0,,Pune,2026-10-28,Bike,BW-M1374,152448.26198071637
-honda|activa,BD-V4562,matched_variant,2023.0,1.0,38935.0,Pune,2026-10-28,Bike,BD-M1027,48520.76671037895
-tvs|jupiter,BW-V10987,matched_variant,2019.0,1.0,23378.0,Pune,2026-10-28,Scooter,BW-M389,33033.509965301666
-royalenfield|classic 350,IBB230023002,matched_variant,2019.0,1.0,,Pune,2026-10-29,Bike,IBB230023,132306.74777389193
-yamaha|fz s fi v4,BD-V3993,model_base_variant,2024.0,1.0,21444.0,Pune,2026-10-29,Bike,BD-M2045,68482.64242106088
-jawa|42,BW-V5352,matched_variant,2021.0,1.0,40477.0,Pune,2026-10-29,Bike,BW-M1232,64948.63840594551
-triumph|speed 400,BW-V18357,matched_variant,2024.0,1.0,11832.0,Pune,2026-10-29,Bike,BW-M3001,174314.34824850116
-royalenfield|hunter 350,BD-V4785,model_base_variant,2024.0,1.0,19968.0,Pune,2026-10-29,Bike,BD-M1292,132955.7714289991
-tvs|jupiter,IBB235046002,model_base_variant,2022.0,1.0,,Pune,2026-10-29,Scooter,IBB235046,44419.39725734519
-tvs|jupiter 125,IBB235069001,model_base_variant,2022.0,1.0,53290.0,Pune,2026-10-29,Scooter,IBB235069,42223.29002292756
-royalenfield|interceptor 650,BD-V2805,model_base_variant,2021.0,1.0,,Pune,2026-10-26,Bike,BD-M845,179723.5100542342
+set,row,model_key,variant_id,variant_basis,mfg_year,mfg_month,owner_count,odometer_km,city,quote_date,registration_rto,category,m2w_model_id,expected_pass_type,expected_model_price,expected_day1_cut,expected_day1_rule,expected_price,expected_sheet_cut,expected_sheet_rule
+Evaluation Sheet 2,1,royalenfield|interceptor 650,BD-V2805,model_base_variant,2021.0,,1.0,,Pune,2026-10-26,MH12,Bike,BD-M845,local,184539.0,0.0,local passing (MH 12),184539.0,0.0,"Inter City: bike in Pune, MH 12 passing"
+Evaluation Sheet 2,2,harleydavidson|street 750,IBB213034002,model_base_variant,2018.0,,2.0,,Mumbai,2026-10-26,MH47,Bike,IBB213034,local,193735.0,0.0,local passing (MH 47),193735.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Evaluation Sheet 2,3,suzuki|access 125,IBB231002006,model_base_variant,2019.0,,1.0,4426.0,Mumbai,2026-09-25,MH05,Scooter,IBB231002,local,29861.0,0.0,local passing (MH 5),29861.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Evaluation Sheet 2,4,royalenfield|meteor 350,BW-V5402,model_base_variant,2022.0,,1.0,36219.0,Mumbai,2026-09-25,MH03,Bike,BW-M1374,local,128814.0,0.0,local passing (MH 3),128814.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,5,tvs|jupiter,IBB235014009,model_base_variant,2018.0,,1.0,10428.0,Mumbai,2026-09-27,MH03,Scooter,IBB235014,local,22704.0,0.0,local passing (MH 3),22704.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,6,yamaha|r 15 v4,IBB238070005,model_base_variant,2022.0,,1.0,23211.0,Mumbai,2026-09-27,MH05,Bike,IBB238070,local,94552.0,0.0,local passing (MH 5),94552.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Evaluation Sheet 2,7,ktm|250 duke,BD-V3962,model_base_variant,2024.0,,1.0,22265.0,Mumbai,2026-09-27,MH43,Bike,BD-M2065,rest_of_state,130986.0,0.0,"Inter City (learned by the model, no sheet cut): bike in Mumbai, Rest of Maharashtra passing",130986.0,-15000.0,"Inter City: bike in Mumbai, Rest of Maharashtra passing"
+Evaluation Sheet 2,8,ktm|200 duke,BW-V127,model_base_variant,2018.0,,1.0,28486.0,Pune,2026-09-27,MH12,Bike,BW-M72,local,72703.0,0.0,local passing (MH 12),72703.0,0.0,"Inter City: bike in Pune, MH 12 passing"
+Evaluation Sheet 2,9,royalenfield|classic 350,IBB230025001,model_base_variant,2020.0,,1.0,31032.0,Mumbai,2026-09-27,MH47,Bike,IBB230025,local,120845.0,0.0,local passing (MH 47),120845.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Evaluation Sheet 2,10,royalenfield|classic 350,BW-V4542,model_base_variant,2016.0,,1.0,49672.0,Mumbai,2026-09-27,MH04,Bike,BW-M78,local,80181.0,0.0,local passing (MH 4),80181.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,11,royalenfield|classic 350,BW-V4542,model_base_variant,2018.0,,2.0,5200.0,Mumbai,2026-09-27,MH47,Bike,BW-M78,local,90107.0,0.0,local passing (MH 47),90107.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Evaluation Sheet 2,12,yamaha|r 15 v4,IBB238070005,model_base_variant,2022.0,,2.0,44229.0,Mumbai,2026-09-28,MH03,Bike,IBB238070,local,76913.0,0.0,local passing (MH 3),76913.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,13,suzuki|access 125,IBB231002006,model_base_variant,2019.0,,1.0,16921.0,Mumbai,2026-09-28,MH46,Scooter,IBB231002,local,29790.0,0.0,local passing (MH 46),29790.0,0.0,"Inter City: bike in Mumbai, MH 46 passing"
+Evaluation Sheet 2,14,royalenfield|classic 350,BW-V4542,model_base_variant,2018.0,,1.0,34887.0,Mumbai,2026-09-28,MH03,Bike,BW-M78,local,103115.0,0.0,local passing (MH 3),103115.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,15,jawa|perak,BD-V1646,matched_variant,2022.0,,1.0,10679.0,Mumbai,2026-09-28,MH03,Bike,BD-M980,local,89401.0,0.0,local passing (MH 3),89401.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,16,royalenfield|classic 350,IBB230023002,matched_variant,2019.0,,1.0,13133.0,Mumbai,2026-09-28,MH04,Bike,IBB230023,local,113954.0,0.0,local passing (MH 4),113954.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,17,yamaha|r 15,IBB238077001,matched_variant,2024.0,,2.0,30221.0,Mumbai,2026-09-29,MH04,Bike,IBB238077,local,95060.0,0.0,local passing (MH 4),95060.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,18,olaelectric|s 1 air,BW-V11147,model_base_variant,2024.0,,1.0,,Mumbai,2026-09-29,MH47,EV,BW-M2119,local,35486.0,0.0,local passing (MH 47),35486.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Evaluation Sheet 2,19,honda|activa 6g,IBB217067005,matched_variant,2020.0,,1.0,41676.0,Mumbai,2026-09-29,MH05,Scooter,IBB217067,local,33851.0,0.0,local passing (MH 5),33851.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Evaluation Sheet 2,20,honda|unicorn 150,BW-V906,model_base_variant,2021.0,,1.0,27106.0,Mumbai,2026-09-29,MH05,Bike,BW-M693,local,50671.0,0.0,local passing (MH 5),50671.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Evaluation Sheet 2,21,suzuki|access 125,IBB231057001,model_base_variant,2023.0,,1.0,16211.0,Mumbai,2026-09-30,MH47,Scooter,IBB231057,local,55799.0,0.0,local passing (MH 47),55799.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Evaluation Sheet 2,22,royalenfield|bullet 350,BD-V2678,model_base_variant,2024.0,,1.0,10480.0,Mumbai,2026-09-30,MH05,Bike,BD-M1501,local,151428.0,0.0,local passing (MH 5),151428.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Evaluation Sheet 2,23,jawa|42 bobber,BW-V13767,model_base_variant,2022.0,,1.0,10211.0,Mumbai,2026-09-30,MH01,Bike,BW-M2089,local,99729.0,0.0,local passing (MH 1),99729.0,0.0,"Inter City: bike in Mumbai, MH 1 passing"
+Evaluation Sheet 2,24,royalenfield|classic 350,IBB230025001,model_base_variant,2020.0,,1.0,24270.0,Mumbai,2026-09-30,MH05,Bike,IBB230025,local,122405.0,0.0,local passing (MH 5),122405.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Evaluation Sheet 2,25,suzuki|burgman street 125,IBB231043002,matched_variant,2022.0,,1.0,50486.0,Mumbai,2026-10-01,MH01,Scooter,IBB231043,local,53406.0,0.0,local passing (MH 1),53406.0,0.0,"Inter City: bike in Mumbai, MH 1 passing"
+Evaluation Sheet 2,26,tvs|raider,BD-V2639,model_base_variant,2023.0,,2.0,44026.0,Mumbai,2026-10-01,MH04,Bike,BD-M1480,local,35483.0,0.0,local passing (MH 4),35483.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,27,yamaha|fz s v3,IBB238055001,model_base_variant,2020.0,,1.0,13776.0,Mumbai,2026-10-01,MH43,Bike,IBB238055,rest_of_state,41687.0,0.0,"Inter City (learned by the model, no sheet cut): bike in Mumbai, Rest of Maharashtra passing",41687.0,-5000.0,"Inter City: bike in Mumbai, Rest of Maharashtra passing"
+Evaluation Sheet 2,28,ktm|125 duke,BW-V4866,model_base_variant,2019.0,,1.0,31960.0,Mumbai,2026-10-04,MH03,Bike,BW-M1191,local,54158.0,0.0,local passing (MH 3),54158.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,29,royalenfield|classic 350,BW-V8657,model_base_variant,2021.0,,1.0,37192.0,Mumbai,2026-10-04,MH04,Bike,BW-M1529,local,130686.0,0.0,local passing (MH 4),130686.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,30,hero|xtreme 160 r,IBB214071004,model_base_variant,2022.0,,1.0,20304.0,Mumbai,2026-10-04,MH03,Bike,IBB214071,local,44007.0,0.0,local passing (MH 3),44007.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,31,bajaj|dominar 400,BW-V4956,model_base_variant,2021.0,,1.0,21787.0,Mumbai,2026-10-04,MH04,Bike,BW-M1249,local,95279.0,0.0,local passing (MH 4),95279.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,32,triumph|scrambler 400 x,BW-V11439,matched_variant,2025.0,,1.0,13419.0,Mumbai,2026-10-04,MH01,Bike,BW-M2235,local,200306.0,0.0,local passing (MH 1),200306.0,0.0,"Inter City: bike in Mumbai, MH 1 passing"
+Evaluation Sheet 2,33,royalenfield|classic 350,IBB230023001,model_base_variant,2019.0,,1.0,20987.0,Mumbai,2026-10-04,MH04,Bike,IBB230023,local,115174.0,0.0,local passing (MH 4),115174.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,34,tvs|ntorq 125,BD-V1995,matched_variant,2021.0,,1.0,53292.0,Mumbai,2026-10-05,MH02,Scooter,BD-M890,local,35899.0,0.0,local passing (MH 2),35899.0,0.0,"Inter City: bike in Mumbai, MH 2 passing"
+Evaluation Sheet 2,35,tvs|apache rtr 200 4v,IBB235006003,model_base_variant,2017.0,,1.0,31755.0,Mumbai,2026-10-05,MH04,Bike,IBB235006,local,26230.0,0.0,local passing (MH 4),26230.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,36,suzuki|access,BW-V912,model_base_variant,2017.0,,1.0,,Mumbai,2026-10-05,MH43,Scooter,BW-M699,rest_of_state,22745.0,0.0,"Inter City (learned by the model, no sheet cut): bike in Mumbai, Rest of Maharashtra passing",22745.0,-5000.0,"Inter City: bike in Mumbai, Rest of Maharashtra passing"
+Evaluation Sheet 2,37,honda|unicorn 150,BW-V906,model_base_variant,2020.0,,1.0,44389.0,Mumbai,2026-10-05,MH03,Bike,BW-M693,local,43571.0,0.0,local passing (MH 3),43571.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,38,royalenfield|meteor 350,BW-V5402,model_base_variant,2020.0,,1.0,,Mumbai,2026-10-06,MH03,Bike,BW-M1374,local,113942.0,0.0,local passing (MH 3),113942.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,39,royalenfield|classic 350 signals,IBB230004001,matched_variant,2022.0,,1.0,,Mumbai,2026-10-06,MH06,Bike,IBB230004,local,130221.0,0.0,local passing (MH 6),130221.0,0.0,"Inter City: bike in Mumbai, MH 6 passing"
+Evaluation Sheet 2,40,royalenfield|classic 350,BW-V4542,model_base_variant,2016.0,,1.0,,Mumbai,2026-10-06,MH02,Bike,BW-M78,local,84794.0,0.0,local passing (MH 2),84794.0,0.0,"Inter City: bike in Mumbai, MH 2 passing"
+Evaluation Sheet 2,41,honda|shine,BD-V4638,matched_variant,2022.0,,1.0,84119.0,Mumbai,2026-10-07,MH04,Bike,BD-M1294,local,40693.0,0.0,local passing (MH 4),40693.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,42,royalenfield|classic 350,BW-V4542,model_base_variant,2012.0,,1.0,31710.0,Mumbai,2026-10-07,MH02,Bike,BW-M78,local,53217.0,0.0,local passing (MH 2),53217.0,0.0,"Inter City: bike in Mumbai, MH 2 passing"
+Evaluation Sheet 2,43,honda|activa 6g,IBB217067005,matched_variant,2022.0,,1.0,35263.0,Mumbai,2026-10-07,MH04,Bike,IBB217067,local,43121.0,0.0,local passing (MH 4),43121.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,44,royalenfield|classic 350,BD-V2937,model_base_variant,2024.0,,1.0,782.0,Mumbai,2026-10-07,MH47,Bike,BD-M1030,local,165535.0,0.0,local passing (MH 47),165535.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Evaluation Sheet 2,45,royalenfield|bullet 350,BW-V4496,closest_variant_unconfirmed,2015.0,,1.0,5751.0,Mumbai,2026-10-07,MH06,Bike,BW-M81,local,74098.0,0.0,local passing (MH 6),74098.0,0.0,"Inter City: bike in Mumbai, MH 6 passing"
+Evaluation Sheet 2,46,triumph|speed 400,BW-V18357,matched_variant,2024.0,,1.0,19284.0,Mumbai,2026-10-07,MH05,Bike,BW-M3001,local,165762.0,0.0,local passing (MH 5),165762.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Evaluation Sheet 2,47,ktm|390 duke,BW-V4508,model_base_variant,2018.0,,2.0,,Mumbai,2026-10-07,MH47,Bike,BW-M1004,local,85291.0,0.0,local passing (MH 47),85291.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Evaluation Sheet 2,48,royalenfield|classic 350,BW-V4542,model_base_variant,2014.0,,1.0,85686.0,Mumbai,2026-10-08,MH43,Bike,BW-M78,rest_of_state,63345.0,0.0,"Inter City (learned by the model, no sheet cut): bike in Mumbai, Rest of Maharashtra passing",63345.0,-5000.0,"Inter City: bike in Mumbai, Rest of Maharashtra passing"
+Evaluation Sheet 2,49,bmw|g 310 rr,BD-V3181,model_base_variant,2022.0,,1.0,4505.0,Mumbai,2026-10-08,MH02,Bike,BD-M1762,local,161901.0,0.0,local passing (MH 2),161901.0,0.0,"Inter City: bike in Mumbai, MH 2 passing"
+Evaluation Sheet 2,50,royalenfield|classic 500,BW-V133,model_base_variant,2018.0,,1.0,21673.0,Mumbai,2026-10-08,MH43,Bike,BW-M77,rest_of_state,74804.0,0.0,"Inter City (learned by the model, no sheet cut): bike in Mumbai, Rest of Maharashtra passing",74804.0,-5000.0,"Inter City: bike in Mumbai, Rest of Maharashtra passing"
+Evaluation Sheet 2,51,honda|cb 200 x,IBB217104001,model_base_variant,2025.0,,1.0,37883.0,Mumbai,2026-10-08,MH01,Bike,IBB217104,local,87033.0,0.0,local passing (MH 1),87033.0,0.0,"Inter City: bike in Mumbai, MH 1 passing"
+Evaluation Sheet 2,52,bajaj|dominar 400,BW-V4956,model_base_variant,2023.0,,1.0,45588.0,Mumbai,2026-10-08,MH01,Bike,BW-M1249,local,104623.0,0.0,local passing (MH 1),104623.0,0.0,"Inter City: bike in Mumbai, MH 1 passing"
+Evaluation Sheet 2,53,triumph|scrambler 400 x,BW-V11439,matched_variant,2024.0,,1.0,15171.0,Mumbai,2026-10-09,MH04,Bike,BW-M2235,local,190126.0,0.0,local passing (MH 4),190126.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,54,yamaha|r 15 v4,BD-V5110,model_base_variant,2025.0,,1.0,11846.0,Pune,2026-10-09,MH50,Bike,BD-M1633,rest_of_state,123441.0,0.0,"Inter City (learned by the model, no sheet cut): bike in Pune, Rest of Maharashtra passing",123441.0,-15000.0,"Inter City: bike in Pune, Rest of Maharashtra passing"
+Evaluation Sheet 2,55,royalenfield|classic 350,IBB230025001,model_base_variant,2020.0,,1.0,45138.0,Mumbai,2026-10-09,MH48,Bike,IBB230025,local,115375.0,0.0,local passing (MH 48),115375.0,0.0,"Inter City: bike in Mumbai, MH 48 passing"
+Evaluation Sheet 2,56,bajaj|pulsar ns 200,BD-V3775,model_base_variant,2018.0,,1.0,27093.0,Mumbai,2026-10-09,MH03,Bike,BD-M340,local,40942.0,0.0,local passing (MH 3),40942.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,57,yamaha|aerox 155,IBB238071002,model_base_variant,2024.0,,1.0,,Pune,2026-10-09,MH50,Scooter,IBB238071,rest_of_state,105933.0,0.0,"Inter City (learned by the model, no sheet cut): bike in Pune, Rest of Maharashtra passing",105933.0,-10000.0,"Inter City: bike in Pune, Rest of Maharashtra passing"
+Evaluation Sheet 2,58,suzuki|vstrom sx,BD-V4508,matched_variant,2024.0,,1.0,19389.0,Mumbai,2026-10-11,MH05,Bike,BD-M2310,local,104440.0,0.0,local passing (MH 5),104440.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Evaluation Sheet 2,59,ktm|250 duke,BW-V4562,model_base_variant,2017.0,,1.0,16176.0,Mumbai,2026-10-11,MH03,Bike,BW-M1043,local,63810.0,0.0,local passing (MH 3),63810.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,60,royalenfield|himalayan,BW-V5641,matched_variant,2021.0,,1.0,39283.0,Mumbai,2026-10-11,MH47,Bike,BW-M673,local,95363.0,0.0,local passing (MH 47),95363.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Evaluation Sheet 2,61,royalenfield|hunter 350,BW-V10677,model_base_variant,2023.0,,1.0,25605.0,Mumbai,2026-10-11,MH05,Bike,BW-M1885,local,119223.0,0.0,local passing (MH 5),119223.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Evaluation Sheet 2,62,ktm|390 duke,BW-V4508,model_base_variant,2017.0,,1.0,,Mumbai,2026-10-11,MH05,Bike,BW-M1004,local,85943.0,0.0,local passing (MH 5),85943.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Evaluation Sheet 2,63,tvs|jupiter,BW-V5317,matched_variant,2019.0,,1.0,37340.0,Pune,2026-10-11,MH14,Scooter,BW-M389,local,30433.0,0.0,local passing (MH 14),30433.0,0.0,"Inter City: bike in Pune, MH 14 passing"
+Evaluation Sheet 2,64,tvs|ntorq 125,BD-V2865,matched_variant,2023.0,,1.0,31306.0,Mumbai,2026-10-11,MH03,Scooter,BD-M890,local,45676.0,0.0,local passing (MH 3),45676.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,65,honda|activa 5g,BW-V4747,model_base_variant,2019.0,,2.0,15402.0,Mumbai,2026-10-11,MH04,Scooter,BW-M1142,local,24928.0,0.0,local passing (MH 4),24928.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,66,suzuki|avenis,BD-V3137,model_base_variant,2022.0,,1.0,12059.0,Mumbai,2026-10-11,MH03,Scooter,BD-M1650,local,35819.0,0.0,local passing (MH 3),35819.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,67,royalenfield|hunter 350,BW-V10677,model_base_variant,2023.0,,1.0,39363.0,Mumbai,2026-10-11,MH04,Bike,BW-M1885,local,116297.0,0.0,local passing (MH 4),116297.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,68,royalenfield|himalayan,BW-V4841,matched_variant,2018.0,,2.0,28307.0,Mumbai,2026-10-11,MH01,Bike,BW-M673,local,65990.0,0.0,local passing (MH 1),65990.0,0.0,"Inter City: bike in Mumbai, MH 1 passing"
+Evaluation Sheet 2,69,royalenfield|classic 350,BW-V4542,model_base_variant,2018.0,,1.0,,Mumbai,2026-10-11,MH04,Bike,BW-M78,local,104217.0,0.0,local passing (MH 4),104217.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,70,honda|unicorn,IBB217070002,model_base_variant,2023.0,,1.0,20141.0,Mumbai,2026-10-12,MH05,Bike,IBB217070,local,61753.0,0.0,local passing (MH 5),61753.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Evaluation Sheet 2,71,royalenfield|meteor 350,BW-V5402,model_base_variant,2021.0,,1.0,,Mumbai,2026-10-12,MH03,Bike,BW-M1374,local,123938.0,0.0,local passing (MH 3),123938.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,72,honda|hornet 2,IBB217076002,model_base_variant,2021.0,,1.0,58730.0,Mumbai,2026-10-13,MH47,Bike,IBB217076,local,42494.0,0.0,local passing (MH 47),42494.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Evaluation Sheet 2,73,royalenfield|electra twinspark,BW-V682,closest_variant_unconfirmed,2015.0,,1.0,3814.0,Mumbai,2026-10-13,MH03,Bike,BW-M526,local,58635.0,0.0,local passing (MH 3),58635.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,74,hero|splendor plus xtec,BD-V4744,model_base_variant,2023.0,,1.0,5477.0,Mumbai,2026-10-13,MH47,Bike,BD-M1957,local,43673.0,0.0,local passing (MH 47),43673.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Evaluation Sheet 2,75,royalenfield|bullet 350,IBB230029002,matched_variant,2019.0,,1.0,37843.0,Mumbai,2026-10-13,MH48,Bike,IBB230029,local,93358.0,0.0,local passing (MH 48),93358.0,0.0,"Inter City: bike in Mumbai, MH 48 passing"
+Evaluation Sheet 2,76,hero|passion plus,BD-V4741,model_base_variant,2024.0,,1.0,53010.0,Mumbai,2026-10-13,MH03,Bike,BD-M1986,local,36108.0,0.0,local passing (MH 3),36108.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,77,jawa|42 bobber,BW-V13767,model_base_variant,2023.0,,1.0,7660.0,Mumbai,2026-10-14,MH02,Bike,BW-M2089,local,107291.0,0.0,local passing (MH 2),107291.0,0.0,"Inter City: bike in Mumbai, MH 2 passing"
+Evaluation Sheet 2,78,bajaj|pulsar ns 200,BD-V3775,model_base_variant,2022.0,,1.0,21453.0,Mumbai,2026-10-14,MH05,Bike,BD-M340,local,63047.0,0.0,local passing (MH 5),63047.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Evaluation Sheet 2,79,royalenfield|continental gt 650,BW-V4667,model_base_variant,2020.0,,1.0,,Mumbai,2026-10-14,MH04,Bike,BW-M1086,local,189245.0,0.0,local passing (MH 4),189245.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,80,royalenfield|himalayan,IBB230031001,model_base_variant,2024.0,,1.0,,Mumbai,2026-10-14,MH47,Bike,IBB230031,local,159667.0,0.0,local passing (MH 47),159667.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Evaluation Sheet 2,81,royalenfield|bullet 350,BW-V5147,model_base_variant,2018.0,,1.0,23088.0,Mumbai,2026-10-14,MH04,Bike,BW-M81,local,97156.0,0.0,local passing (MH 4),97156.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,82,ktm|125 duke,BW-V4866,model_base_variant,2019.0,,1.0,14295.0,Mumbai,2026-10-15,MH04,Bike,BW-M1191,local,55444.0,0.0,local passing (MH 4),55444.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,83,tvs|apache rtr 200 4v,IBB235060002,model_base_variant,2020.0,,1.0,55349.0,Mumbai,2026-10-15,MH03,Bike,IBB235060,local,36229.0,0.0,local passing (MH 3),36229.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,84,yamaha|r 15 v3,BW-V4833,model_base_variant,2018.0,,1.0,80752.0,Mumbai,2026-10-15,MH05,Bike,BW-M1089,local,50435.0,0.0,local passing (MH 5),50435.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Evaluation Sheet 2,85,royalenfield|classic 350,BW-V4542,model_base_variant,2018.0,,1.0,36462.0,Mumbai,2026-10-16,MH03,Bike,BW-M78,local,101000.0,0.0,local passing (MH 3),101000.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,86,royalenfield|interceptor 650,BD-V2805,model_base_variant,2021.0,,1.0,27908.0,Mumbai,2026-10-16,MH03,Bike,BD-M845,local,168229.0,0.0,local passing (MH 3),168229.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Evaluation Sheet 2,87,tvs|jupiter,IBB235014004,matched_variant,2023.0,,1.0,9757.0,Mumbai,2026-10-18,MH04,Scooter,IBB235014,local,42937.0,0.0,local passing (MH 4),42937.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,88,honda|cb 350 rs,BW-V5699,matched_variant,2022.0,,1.0,6625.0,Mumbai,2026-10-18,MH01,Bike,BW-M1509,local,116244.0,0.0,local passing (MH 1),116244.0,0.0,"Inter City: bike in Mumbai, MH 1 passing"
+Evaluation Sheet 2,89,bmw|g 310 r,BW-V5480,matched_variant,2020.0,,1.0,6837.0,Mumbai,2026-10-18,MH48,Bike,BW-M1424,local,119063.0,0.0,local passing (MH 48),119063.0,0.0,"Inter City: bike in Mumbai, MH 48 passing"
+Evaluation Sheet 2,90,honda|shine,IBB217055002,matched_variant,2020.0,,1.0,69633.0,Mumbai,2026-10-18,MH43,Bike,IBB217055,rest_of_state,32470.0,0.0,"Inter City (learned by the model, no sheet cut): bike in Mumbai, Rest of Maharashtra passing",32470.0,-5000.0,"Inter City: bike in Mumbai, Rest of Maharashtra passing"
+Evaluation Sheet 2,91,royalenfield|classic 350,IBB230023002,matched_variant,2018.0,,1.0,19284.0,Mumbai,2026-10-18,MH04,Bike,IBB230023,local,104006.0,0.0,local passing (MH 4),104006.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,92,ktm|250 duke,BW-V4562,model_base_variant,2018.0,,1.0,29048.0,Mumbai,2026-10-18,MH48,Bike,BW-M1043,local,72320.0,0.0,local passing (MH 48),72320.0,0.0,"Inter City: bike in Mumbai, MH 48 passing"
+Evaluation Sheet 2,93,royalenfield|hunter 350,BW-V10677,model_base_variant,2023.0,,1.0,38018.0,Mumbai,2026-10-18,MH04,Bike,BW-M1885,local,116656.0,0.0,local passing (MH 4),116656.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,94,royalenfield|classic 350,IBB230023002,matched_variant,2019.0,,1.0,12004.0,Mumbai,2026-10-19,MH04,Bike,IBB230023,local,113598.0,0.0,local passing (MH 4),113598.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Evaluation Sheet 2,95,suzuki|access 125,IBB231047003,model_base_variant,2021.0,,1.0,,Mumbai,2026-10-19,MH48,Scooter,IBB231047,local,41731.0,0.0,local passing (MH 48),41731.0,0.0,"Inter City: bike in Mumbai, MH 48 passing"
+Evaluation Sheet 2,96,ktm|390 duke,BW-V10843,model_base_variant,2024.0,,1.0,28539.0,Mumbai,2026-10-19,MH01,Bike,BW-M2013,local,173935.0,0.0,local passing (MH 1),173935.0,0.0,"Inter City: bike in Mumbai, MH 1 passing"
+Evaluation Sheet 2,97,bajaj|dominar 400,BW-V4956,model_base_variant,2021.0,,1.0,83782.0,Mumbai,2026-10-19,MH46,Bike,BW-M1249,local,84667.0,0.0,local passing (MH 46),84667.0,0.0,"Inter City: bike in Mumbai, MH 46 passing"
+Evaluation Sheet 2,98,honda|hness cb 350,BD-V2606,matched_variant,2022.0,,1.0,47844.0,Mumbai,2026-10-20,MH04,Bike,BD-M1467,local,103435.0,0.0,local passing (MH 4),103435.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Data Sheet 2,11,tvs|ntorq 125,BD-V1995,matched_variant,2022.0,,1.0,13611.0,Pune,2026-11-20,MH12,Scooter,BD-M890,local,45563.0,0.0,local passing (MH 12),45563.0,0.0,"Inter City: bike in Pune, MH 12 passing"
+Data Sheet 2,18,royalenfield|hunter 350,BW-V10243,matched_variant,2023.0,,1.0,10000.0,Pune,2026-11-20,MH12,Bike,BW-M1885,local,125495.0,0.0,local passing (MH 12),125495.0,0.0,"Inter City: bike in Pune, MH 12 passing"
+Data Sheet 2,7,royalenfield|interceptor 650,IBB230019001,matched_variant,2019.0,,1.0,19083.0,Mumbai,2026-11-20,MH03,Bike,IBB230019,local,136059.0,0.0,local passing (MH 3),136059.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Data Sheet 2,11,royalenfield|classic 350,BD-V2935,matched_variant,2025.0,,2.0,10000.0,Mumbai,2026-11-20,MH04,Bike,BD-M1030,local,146178.0,0.0,local passing (MH 4),146178.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Data Sheet 2,12,honda|activa,BD-V4655,matched_variant,2024.0,,1.0,20000.0,Mumbai,2026-11-20,MH03,Scooter,BD-M1027,local,51760.0,0.0,local passing (MH 3),51760.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Data Sheet 2,14,bajaj|dominar 400,BW-V21192,matched_variant,2020.0,,1.0,50000.0,Mumbai,2026-11-20,MH48,Bike,BW-M1249,local,77975.0,0.0,local passing (MH 48),77975.0,0.0,"Inter City: bike in Mumbai, MH 48 passing"
+Data Sheet 2,16,bajaj|pulsar 135 ls,BW-V264,matched_variant,2014.0,,1.0,,Mumbai,2026-11-20,MH03,Bike,BW-M186,local,12737.0,0.0,local passing (MH 3),12737.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Data Sheet 2,17,bmw|g 310 gs,BW-V14527,matched_variant,2022.0,,3.0,12400.0,Mumbai,2026-11-20,MH04,Bike,BW-M1941,local,129546.0,0.0,local passing (MH 4),129546.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Data Sheet 2,20,bmw|g 310 r,BW-V5480,matched_variant,2021.0,,2.0,6500.0,Mumbai,2026-11-20,MH02,Bike,BW-M1424,local,112158.0,0.0,local passing (MH 2),112158.0,0.0,"Inter City: bike in Mumbai, MH 2 passing"
+Data Sheet 2,21,honda|trigger,BW-V304,matched_variant,2014.0,,1.0,25000.0,Mumbai,2026-11-20,MH01,Bike,BW-M220,local,13190.0,0.0,local passing (MH 1),13190.0,0.0,"Inter City: bike in Mumbai, MH 1 passing"
+Data Sheet 2,22,ktm|200 duke,IBB222026001,matched_variant,2022.0,,1.0,15000.0,Mumbai,2026-11-20,MH47,Bike,IBB222026,local,97081.0,0.0,local passing (MH 47),97081.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Data Sheet 2,24,honda|shine,BD-V4638,matched_variant,2021.0,,2.0,3300.0,Mumbai,2026-11-20,MH43,Bike,BD-M1294,rest_of_state,35254.0,0.0,"Inter City (learned by the model, no sheet cut): bike in Mumbai, Rest of Maharashtra passing",35254.0,-5000.0,"Inter City: bike in Mumbai, Rest of Maharashtra passing"
+Data Sheet 2,25,bajaj|dominar 400,BW-V21192,matched_variant,2022.0,,1.0,38000.0,Mumbai,2026-11-20,MH47,Bike,BW-M1249,local,99737.0,0.0,local passing (MH 47),99737.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Data Sheet 2,26,royalenfield|classic 350,BD-V4346,matched_variant,2023.0,,1.0,,Mumbai,2026-11-20,MH03,Bike,BD-M1030,local,147058.0,0.0,local passing (MH 3),147058.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Data Sheet 2,27,royalenfield|classic 350,BW-V136,matched_variant,2016.0,,1.0,28000.0,Mumbai,2026-11-20,MH43,Bike,BW-M78,rest_of_state,85303.0,0.0,"Inter City (learned by the model, no sheet cut): bike in Mumbai, Rest of Maharashtra passing",85303.0,-10000.0,"Inter City: bike in Mumbai, Rest of Maharashtra passing"
+Data Sheet 2,29,royalenfield|meteor 350,BD-V5133,matched_variant,2026.0,,1.0,2000.0,Mumbai,2026-11-20,MH03,Bike,BD-M2593,local,169862.0,0.0,local passing (MH 3),169862.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Data Sheet 2,30,yamaha|r 15 s,BW-V847,matched_variant,2015.0,,1.0,57000.0,Mumbai,2026-11-20,MH03,Bike,BW-M642,local,24186.0,0.0,local passing (MH 3),24186.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Data Sheet 2,31,honda|activa 125,IBB217097003,matched_variant,2023.0,,1.0,30000.0,Mumbai,2026-11-20,MH47,Scooter,IBB217097,local,45282.0,0.0,local passing (MH 47),45282.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Data Sheet 2,33,tvs|ronin,BD-V4376,matched_variant,2025.0,,1.0,22500.0,Mumbai,2026-11-20,MH46,Bike,BD-M1504,local,85341.0,0.0,local passing (MH 46),85341.0,0.0,"Inter City: bike in Mumbai, MH 46 passing"
+Data Sheet 2,37,hero|passion xtec,BW-V10617,matched_variant,2022.0,,1.0,39000.0,Mumbai,2026-11-20,MH04,Bike,BW-M1969,local,30575.0,0.0,local passing (MH 4),30575.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Data Sheet 2,38,yamaha|r 15 v4,BD-V2947,matched_variant,2025.0,,1.0,20000.0,Mumbai,2026-11-20,MH05,Bike,BD-M1633,local,113843.0,0.0,local passing (MH 5),113843.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Data Sheet 2,39,royalenfield|classic 350,BD-V2935,matched_variant,2024.0,,2.0,13000.0,Mumbai,2026-11-20,MH03,Bike,BD-M1030,local,137171.0,0.0,local passing (MH 3),137171.0,0.0,"Inter City: bike in Mumbai, MH 3 passing"
+Data Sheet 2,43,bajaj|pulsar as 200,BW-V804,matched_variant,2016.0,,1.0,30000.0,Mumbai,2026-11-20,MH46,Bike,BW-M613,local,16347.0,0.0,local passing (MH 46),16347.0,0.0,"Inter City: bike in Mumbai, MH 46 passing"
+Data Sheet 2,45,royalenfield|himalayan 450,IBB230038003,matched_variant,2024.0,,1.0,7000.0,Mumbai,2026-11-20,MH02,Bike,IBB230038,local,223425.0,0.0,local passing (MH 2),223425.0,0.0,"Inter City: bike in Mumbai, MH 2 passing"
+Data Sheet 2,62,benelli|502 c,BD-V1728,matched_variant,2023.0,,1.0,10000.0,Mumbai,2026-11-20,MH47,Bike,BD-M1011,local,278179.0,0.0,local passing (MH 47),278179.0,0.0,"Inter City: bike in Mumbai, MH 47 passing"
+Data Sheet 2,64,royalenfield|hunter 350,BD-V4786,matched_variant,2024.0,,1.0,18030.0,Mumbai,2026-11-20,MH46,Bike,BD-M1292,local,130688.0,0.0,local passing (MH 46),130688.0,0.0,"Inter City: bike in Mumbai, MH 46 passing"
+Data Sheet 2,66,ktm|250 duke,BD-V3962,matched_variant,2026.0,,1.0,2600.0,Mumbai,2026-11-20,MH43,Bike,BD-M2065,rest_of_state,149855.0,0.0,"Inter City (learned by the model, no sheet cut): bike in Mumbai, Rest of Maharashtra passing",149855.0,-15000.0,"Inter City: bike in Mumbai, Rest of Maharashtra passing"
+Data Sheet 2,67,yezdi|adventure,BD-V4838,matched_variant,2025.0,,1.0,9000.0,Mumbai,2026-11-20,MH48,Bike,BD-M2436,local,132323.0,0.0,local passing (MH 48),132323.0,0.0,"Inter City: bike in Mumbai, MH 48 passing"
+Data Sheet 2,69,triumph|speed 400,BW-V11437,matched_variant,2023.0,,1.0,4904.0,Mumbai,2026-11-20,MH46,Bike,BW-M2233,local,149366.0,0.0,local passing (MH 46),149366.0,0.0,"Inter City: bike in Mumbai, MH 46 passing"
+Data Sheet 2,71,hero|xtreme 125 r,IBB214083005,matched_variant,2026.0,,1.0,5500.0,Mumbai,2026-11-20,MH04,Bike,IBB214083,local,60825.0,0.0,local passing (MH 4),60825.0,0.0,"Inter City: bike in Mumbai, MH 4 passing"
+Data Sheet 2,72,ktm|250 duke,BD-V3962,matched_variant,2024.0,,1.0,5000.0,Mumbai,2026-11-20,MH05,Bike,BD-M2065,local,133248.0,0.0,local passing (MH 5),133248.0,0.0,"Inter City: bike in Mumbai, MH 5 passing"
+Data Sheet 2,77,bajaj|platina 110,BD-V3064,matched_variant,2026.0,,1.0,4600.0,Mumbai,2026-11-20,MH48,Bike,BD-M6,local,48993.0,0.0,local passing (MH 48),48993.0,0.0,"Inter City: bike in Mumbai, MH 48 passing"
+Data Sheet 2,78,tvs|ntorq 125,BD-V1995,matched_variant,2024.0,,1.0,,Mumbai,2026-11-20,MH46,Scooter,BD-M890,local,53316.0,0.0,local passing (MH 46),53316.0,0.0,"Inter City: bike in Mumbai, MH 46 passing"
+Data Sheet 2,79,royalenfield|classic 350,BD-V2937,matched_variant,2022.0,,1.0,14590.0,Mumbai,2026-11-20,MH43,Bike,BD-M1030,rest_of_state,131744.0,0.0,"Inter City (learned by the model, no sheet cut): bike in Mumbai, Rest of Maharashtra passing",131744.0,-15000.0,"Inter City: bike in Mumbai, Rest of Maharashtra passing"
+Data Sheet 2,3,royalenfield|hunter 350,BD-V4787,matched_variant,2024.0,,1.0,10000.0,Delhi,2026-11-20,DL9,Bike,BD-M1292,local,120519.0,0.0,local passing (DL 9),120519.0,0.0,local passing (DL 9)
+Data Sheet 2,5,royalenfield|bullet 350,BD-V3966,matched_variant,2024.0,,1.0,14000.0,Delhi,2026-11-20,DL9,Bike,BD-M1501,local,134784.0,0.0,local passing (DL 9),134784.0,0.0,local passing (DL 9)
+Data Sheet 2,7,bajaj|platina 110,BD-V3064,matched_variant,2026.0,,1.0,4500.0,Delhi,2026-11-20,DL6,Bike,BD-M6,local,47339.0,0.0,local passing (DL 6),47339.0,0.0,local passing (DL 6)
+Data Sheet 2,9,royalenfield|bullet 350,BD-V3966,matched_variant,2025.0,,1.0,10000.0,Delhi,2026-11-20,DL3,Bike,BD-M1501,local,141894.0,0.0,local passing (DL 3),141894.0,0.0,local passing (DL 3)
+Data Sheet 2,17,bajaj|avenger,BW-V22,matched_variant,2014.0,,1.0,5000.0,Delhi,2026-11-20,DL9,Bike,BW-M9,local,12425.0,0.0,local passing (DL 9),12425.0,0.0,local passing (DL 9)
+Data Sheet 2,4,jawa|42 bobber,BD-V5666,matched_variant,2025.0,,1.0,2500.0,Bangalore,2026-11-20,KA04,Bike,BD-M1854,local,141577.0,0.0,local passing (KA 4),141577.0,0.0,local passing (KA 4)
+Data Sheet 2,6,royalenfield|classic 350,BW-V136,matched_variant,2014.0,,1.0,40023.0,Bangalore,2026-11-20,KA51,Bike,BW-M78,local,72528.0,0.0,local passing (KA 51),72528.0,0.0,local passing (KA 51)
+Data Sheet 2,7,ktm|200 duke,BW-V127,matched_variant,2018.0,,1.0,80000.0,Bangalore,2026-11-20,KA02,Bike,BW-M72,local,68224.0,0.0,local passing (KA 2),68224.0,0.0,local passing (KA 2)
+Data Sheet 2,10,jawa|perak,BD-V1646,matched_variant,2020.0,,1.0,12000.0,Bangalore,2026-11-20,KA02,Bike,BD-M980,local,85404.0,0.0,local passing (KA 2),85404.0,0.0,local passing (KA 2)
+Data Sheet 2,12,honda|activa 3g,BW-V806,matched_variant,2016.0,,1.0,72000.0,Bangalore,2026-11-20,KA03,Scooter,BW-M615,local,21410.0,0.0,local passing (KA 3),21410.0,0.0,local passing (KA 3)
+Data Sheet 2,13,yamaha|xsr 155,BD-V1921,matched_variant,2026.0,,1.0,4800.0,Bangalore,2026-11-20,KA59,Bike,BD-M1126,local,123845.0,0.0,local passing (KA 59),123845.0,0.0,local passing (KA 59)
+Data Sheet 2,15,royalenfield|hunter 350,BW-V10243,matched_variant,2024.0,,1.0,5000.0,Bangalore,2026-11-20,KA05,Bike,BW-M1885,local,134323.0,0.0,local passing (KA 5),134323.0,0.0,local passing (KA 5)
+Data Sheet 2,16,royalenfield|thunderbird 500,BW-V286,matched_variant,2015.0,,2.0,15000.0,Bangalore,2026-11-20,,Bike,BW-M206,unknown,35304.0,0.0,"no Day 1 rule: bike in Bengaluru, unknown (no registration) passing",35304.0,0.0,"no Day 1 rule: bike in Bengaluru, unknown (no registration) passing"
+Data Sheet 2,17,honda|dio 125,BD-V4765,matched_variant,2024.0,,1.0,17875.0,Bangalore,2026-11-20,KA01,Scooter,BD-M2039,local,52615.0,0.0,local passing (KA 1),52615.0,0.0,local passing (KA 1)
+Data Sheet 2,18,honda|cb 300 r,BW-V15395,matched_variant,2024.0,,1.0,6500.0,Bangalore,2026-11-20,KA01,Bike,BW-M2637,local,145761.0,0.0,local passing (KA 1),145761.0,0.0,local passing (KA 1)
+Data Sheet 2,19,jawa|42,IBB240002001,matched_variant,2022.0,,1.0,6000.0,Bangalore,2026-11-20,KA03,Bike,IBB240002,local,78988.0,0.0,local passing (KA 3),78988.0,0.0,local passing (KA 3)
+Data Sheet 2,20,honda|activa 4g,BW-V4566,matched_variant,2017.0,,1.0,18439.0,Bangalore,2026-11-20,KA04,Scooter,BW-M1044,local,28663.0,0.0,local passing (KA 4),28663.0,0.0,local passing (KA 4)
+Data Sheet 2,21,hero|destini 125,BW-V4867,matched_variant,2019.0,,1.0,30033.0,Bangalore,2026-11-20,KA04,Scooter,BW-M1192,local,29131.0,0.0,local passing (KA 4),29131.0,0.0,local passing (KA 4)
+Data Sheet 2,23,yamaha|fz 25,BW-V9443,matched_variant,2022.0,,1.0,10656.0,Bangalore,2026-11-20,KA04,Bike,BW-M1038,local,65875.0,0.0,local passing (KA 4),65875.0,0.0,local passing (KA 4)
+Data Sheet 2,24,triumph|speed 400,BW-V11437,matched_variant,2023.0,,2.0,19000.0,Bangalore,2026-11-20,KA01,Bike,BW-M2233,local,131741.0,0.0,local passing (KA 1),131741.0,0.0,local passing (KA 1)
+Data Sheet 2,25,tvs|ntorq 125,BD-V2865,matched_variant,2023.0,,1.0,36000.0,Bangalore,2026-11-20,KA05,Scooter,BD-M890,local,49696.0,0.0,local passing (KA 5),49696.0,0.0,local passing (KA 5)
+Data Sheet 2,27,bajaj|pulsar 180,IBB206037001,matched_variant,2013.0,,1.0,79000.0,Bangalore,2026-11-20,KA05,Bike,IBB206037,local,15238.0,0.0,local passing (KA 5),15238.0,0.0,local passing (KA 5)
+Data Sheet 2,29,royalenfield|interceptor 650,BD-V2805,matched_variant,2023.0,,1.0,21000.0,Bangalore,2026-11-20,KA51,Bike,BD-M845,local,212605.0,0.0,local passing (KA 51),212605.0,0.0,local passing (KA 51)
+Data Sheet 2,33,honda|activa 3g,BW-V806,matched_variant,2015.0,,1.0,50473.2,Bangalore,2026-11-20,KA53,Scooter,BW-M615,local,19555.0,0.0,local passing (KA 53),19555.0,0.0,local passing (KA 53)
+Data Sheet 2,34,bajaj|avenger street 150,BW-V853,matched_variant,2016.0,,1.0,52927.0,Bangalore,2026-11-20,KA03,Bike,BW-M643,local,19592.0,0.0,local passing (KA 3),19592.0,0.0,local passing (KA 3)
+Data Sheet 2,35,royalenfield|scram 411,BW-V9645,matched_variant,2024.0,,1.0,1743.0,Bangalore,2026-11-20,KA50,Bike,BW-M1607,local,137051.0,0.0,local passing (KA 50),137051.0,0.0,local passing (KA 50)
+Data Sheet 2,36,bajaj|pulsar ns 125,IBB206086001,matched_variant,2022.0,,1.0,44000.0,Bangalore,2026-11-20,KA53,Bike,IBB206086,local,42436.0,0.0,local passing (KA 53),42436.0,0.0,local passing (KA 53)
+Data Sheet 2,38,royalenfield|thunderbird 350,BW-V684,matched_variant,2015.0,,1.0,19049.0,Bangalore,2026-11-20,KA03,Bike,BW-M215,local,38509.0,0.0,local passing (KA 3),38509.0,0.0,local passing (KA 3)
+Data Sheet 2,42,honda|cb 500 x,BW-V11601,matched_variant,2025.0,,1.0,3429.0,Bangalore,2026-11-20,KA04,Bike,BW-M2289,local,173904.0,0.0,local passing (KA 4),173904.0,0.0,local passing (KA 4)
+Data Sheet 2,43,ktm|390 duke,BW-V4508,matched_variant,2021.0,,1.0,5490.0,Bangalore,2026-11-20,KA50,Bike,BW-M1004,local,146422.0,0.0,local passing (KA 50),146422.0,0.0,local passing (KA 50)
+Data Sheet 2,44,honda|activa 5g,BW-V4747,matched_variant,2019.0,,2.0,25986.0,Bangalore,2026-11-20,KA05,Scooter,BW-M1142,local,29523.0,0.0,local passing (KA 5),29523.0,0.0,local passing (KA 5)
+Data Sheet 2,45,honda|activa 3g,BW-V806,matched_variant,2015.0,,1.0,47000.0,Bangalore,2026-11-20,KA01,Scooter,BW-M615,local,19625.0,0.0,local passing (KA 1),19625.0,0.0,local passing (KA 1)
+Data Sheet 2,47,triumph|speed 400,BW-V18357,matched_variant,2025.0,,1.0,2000.0,Bangalore,2026-11-20,KA09,Bike,BW-M3001,rest_of_state,176622.0,0.0,"no Day 1 rule: bike in Bengaluru, Karnataka outside Bengaluru passing (KA 9)",176622.0,0.0,"no Day 1 rule: bike in Bengaluru, Karnataka outside Bengaluru passing (KA 9)"
+Data Sheet 2,48,honda|activa,BD-V4656,matched_variant,2024.0,,1.0,34000.0,Bangalore,2026-11-20,KA04,Scooter,BD-M1027,local,50910.0,0.0,local passing (KA 4),50910.0,0.0,local passing (KA 4)
+Data Sheet 2,49,ktm|250 duke,BD-V3962,matched_variant,2025.0,,1.0,27000.0,Bangalore,2026-11-20,KA41,Bike,BD-M2065,local,140007.0,0.0,local passing (KA 41),140007.0,0.0,local passing (KA 41)
+Data Sheet 2,50,honda|cb 300 r,BW-V5513,matched_variant,2022.0,,2.0,65000.0,Bangalore,2026-11-20,KA05,Bike,BW-M1453,local,98237.0,0.0,local passing (KA 5),98237.0,0.0,local passing (KA 5)
+Data Sheet 2,51,hero|xpulse 200 4v,BD-V3845,matched_variant,2024.0,,1.0,28000.0,Bangalore,2026-11-20,KA04,Bike,BD-M902,local,96882.0,0.0,local passing (KA 4),96882.0,0.0,local passing (KA 4)
+Data Sheet 2,52,tvs|apache rtr 200 4v,IBB235006001,matched_variant,2018.0,,1.0,36930.0,Bangalore,2026-11-20,KA01,Bike,IBB235006,local,38044.0,0.0,local passing (KA 1),38044.0,0.0,local passing (KA 1)
+Data Sheet 2,56,tvs|ntorq 125,BD-V2631,matched_variant,2022.0,,1.0,5500.0,Bangalore,2026-11-20,KA01,Scooter,BD-M890,local,47679.0,0.0,local passing (KA 1),47679.0,0.0,local passing (KA 1)
+Data Sheet 2,60,honda|activa,BD-V4655,matched_variant,2023.0,,1.0,28000.0,Bangalore,2026-11-20,KA64,Scooter,BD-M1027,rest_of_state,47774.0,0.0,"no Day 1 rule: bike in Bengaluru, Karnataka outside Bengaluru passing (KA 64)",47774.0,0.0,"no Day 1 rule: bike in Bengaluru, Karnataka outside Bengaluru passing (KA 64)"
+Data Sheet 2,61,honda|shine 100,BD-V4708,matched_variant,2026.0,,1.0,4000.0,Bangalore,2026-11-20,KA04,Bike,BD-M1958,local,49367.0,0.0,local passing (KA 4),49367.0,0.0,local passing (KA 4)
+Data Sheet 2,69,royalenfield|continental gt 650,BD-V5625,matched_variant,2026.0,,1.0,1600.0,Bangalore,2026-11-20,KA01,Bike,BD-M2775,local,322209.0,0.0,local passing (KA 1),322209.0,0.0,local passing (KA 1)
+Data Sheet 2,70,royalenfield|hunter 350,BD-V4786,matched_variant,2025.0,,1.0,5000.0,Bangalore,2026-11-20,KA41,Bike,BD-M1292,local,141302.0,0.0,local passing (KA 41),141302.0,0.0,local passing (KA 41)
+Data Sheet 2,73,hero|xtreme 160 r,IBB214059001,matched_variant,2021.0,,1.0,87000.0,Bangalore,2026-11-20,MH02,Bike,IBB214059,other_state,36875.0,-20000.0,"Inter State: bike in Bengaluru, Mumbai passing",16875.0,-20000.0,"Inter State: bike in Bengaluru, Mumbai passing"
+Data Sheet 2,75,yamaha|fz 16,BW-V174,matched_variant,2014.0,,1.0,65000.0,Bangalore,2026-11-20,KA20,Bike,BW-M107,rest_of_state,15082.0,0.0,"no Day 1 rule: bike in Bengaluru, Karnataka outside Bengaluru passing (KA 20)",15082.0,0.0,"no Day 1 rule: bike in Bengaluru, Karnataka outside Bengaluru passing (KA 20)"
+Data Sheet 2,77,ultraviolette|x 47 crossover,BD-V5161,matched_variant,2026.0,,1.0,359.0,Bangalore,2026-11-20,KA01,Bike,BD-M2255,local,177024.0,0.0,local passing (KA 1),177024.0,0.0,local passing (KA 1)
+Data Sheet 2,81,honda|hness cb 350,BD-V2619,matched_variant,2020.0,,1.0,21000.0,Bangalore,2026-11-20,KA05,Bike,BD-M1467,local,103604.0,0.0,local passing (KA 5),103604.0,0.0,local passing (KA 5)
+Data Sheet 2,82,yezdi|roadster,BW-V9323,matched_variant,2024.0,,2.0,18000.0,Bangalore,2026-11-20,KA01,Bike,BW-M1793,local,100990.0,0.0,local passing (KA 1),100990.0,0.0,local passing (KA 1)
+Data Sheet 2,83,honda|dio,IBB217060002,matched_variant,2022.0,,1.0,69747.0,Bangalore,2026-11-20,KA51,Scooter,IBB217060,local,38526.0,0.0,local passing (KA 51),38526.0,0.0,local passing (KA 51)
+Data Sheet 2,86,bajaj|pulsar n 250,BD-V4149,matched_variant,2023.0,,1.0,4800.0,Bangalore,2026-11-20,KA53,Bike,BD-M1646,local,78164.0,0.0,local passing (KA 53),78164.0,0.0,local passing (KA 53)
+Data Sheet 2,87,triumph|bonneville t 100,BW-V5405,matched_variant,2021.0,,1.0,11000.0,Bangalore,2026-11-20,KA05,Bike,BW-M997,local,476029.0,0.0,local passing (KA 5),476029.0,0.0,local passing (KA 5)
+Data Sheet 2,90,honda|sp 125,IBB217099002,matched_variant,2023.0,,1.0,58000.0,Bangalore,2026-11-20,KA01,Bike,IBB217099,local,40719.0,0.0,local passing (KA 1),40719.0,0.0,local passing (KA 1)
+Data Sheet 2,92,honda|cb 350,BD-V4031,matched_variant,2023.0,,1.0,2700.0,Bangalore,2026-11-20,KA04,Bike,BD-M2095,local,128632.0,0.0,local passing (KA 4),128632.0,0.0,local passing (KA 4)
+Data Sheet 2,94,royalenfield|hunter 350,BW-V10243,matched_variant,2023.0,,1.0,12000.0,Bangalore,2026-11-20,KA01,Bike,BW-M1885,local,125789.0,0.0,local passing (KA 1),125789.0,0.0,local passing (KA 1)
+Data Sheet 2,99,honda|activa 5g,BW-V4747,matched_variant,2019.0,,1.0,22589.0,Bangalore,2026-11-20,KA01,Scooter,BW-M1142,local,35168.0,0.0,local passing (KA 1),35168.0,0.0,local passing (KA 1)
+Data Sheet 2,101,honda|cb 300 f,BW-V10683,matched_variant,2024.0,,1.0,22963.0,Bangalore,2026-11-20,KA17,Bike,BW-M1981,rest_of_state,118299.0,0.0,"no Day 1 rule: bike in Bengaluru, Karnataka outside Bengaluru passing (KA 17)",118299.0,0.0,"no Day 1 rule: bike in Bengaluru, Karnataka outside Bengaluru passing (KA 17)"
+Data Sheet 2,104,jawa|42 fj,BW-V18173,matched_variant,2024.0,,1.0,1342.0,Bangalore,2026-11-20,KA04,Bike,BW-M2985,local,130063.0,0.0,local passing (KA 4),130063.0,0.0,local passing (KA 4)
+Data Sheet 2,108,honda|activa,BD-V4655,matched_variant,2023.0,,1.0,46309.0,Bangalore,2026-11-20,KA05,Scooter,BD-M1027,local,44960.0,0.0,local passing (KA 5),44960.0,0.0,local passing (KA 5)
+Data Sheet 2,109,bajaj|pulsar as 200,BW-V804,matched_variant,2016.0,,2.0,28844.0,Bangalore,2026-11-20,KA03,Bike,BW-M613,local,19749.0,0.0,local passing (KA 3),19749.0,0.0,local passing (KA 3)
+Data Sheet 2,110,royalenfield|guerrilla 450,BD-V5364,matched_variant,2026.0,,1.0,3200.0,Bangalore,2026-11-20,KA05,Bike,BD-M1751,local,205586.0,0.0,local passing (KA 5),205586.0,0.0,local passing (KA 5)
+Data Sheet 2,112,honda|activa,BD-V4655,matched_variant,2023.0,,1.0,30000.0,Bangalore,2026-11-20,KA05,Scooter,BD-M1027,local,47631.0,0.0,local passing (KA 5),47631.0,0.0,local passing (KA 5)
+Data Sheet 2,113,tvs|ntorq 125,BD-V1995,matched_variant,2024.0,,1.0,35935.0,Bangalore,2026-11-20,KA51,Scooter,BD-M890,local,55043.0,0.0,local passing (KA 51),55043.0,0.0,local passing (KA 51)
+Data Sheet 2,116,honda|activa 3g,BW-V806,matched_variant,2015.0,,1.0,30000.0,Bangalore,2026-11-20,KA01,Scooter,BW-M615,local,20303.0,0.0,local passing (KA 1),20303.0,0.0,local passing (KA 1)
+Data Sheet 2,117,royalenfield|meteor 350,BW-V5575,matched_variant,2022.0,,2.0,40000.0,Bangalore,2026-11-20,KA03,Bike,BW-M1374,local,109202.0,0.0,local passing (KA 3),109202.0,0.0,local passing (KA 3)
+Data Sheet 2,119,kawasaki|z 900,BW-V16459,matched_variant,2024.0,,1.0,18000.0,Bangalore,2026-11-20,KA41,Bike,BW-M2771,local,723242.0,0.0,local passing (KA 41),723242.0,0.0,local passing (KA 41)
+Data Sheet 2,122,tvs|apache rr 310,BD-V4777,matched_variant,2025.0,,1.0,8500.0,Bangalore,2026-11-20,KA01,Bike,BD-M527,local,172896.0,0.0,local passing (KA 1),172896.0,0.0,local passing (KA 1)
+Data Sheet 2,124,royalenfield|meteor 350,BW-V5575,matched_variant,2021.0,,1.0,34000.0,Bangalore,2026-11-20,KA02,Bike,BW-M1374,local,126313.0,0.0,local passing (KA 2),126313.0,0.0,local passing (KA 2)
+Data Sheet 2,126,tvs|ntorq 125,BD-V1995,matched_variant,2020.0,,1.0,37506.0,Bangalore,2026-11-20,KA51,Scooter,BD-M890,local,37017.0,0.0,local passing (KA 51),37017.0,0.0,local passing (KA 51)
