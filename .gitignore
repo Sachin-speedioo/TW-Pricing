@@ -4,5 +4,11 @@ users.json
 __pycache__/
 *.pyc
 catboost_info/
-# local settings for docker compose (copy of .env.example with real values)
+# server / local settings (copy of .env.example with real values): never committed, so a git pull never touches them
 .env
+.env.*
+!.env.example
+*.env
+# local virtual environments
+.venv/
+venv/
